@@ -606,62 +606,6 @@ COMMENT ON COLUMN raw.src_10_iklh_provinsi.indeks_kualitas_ekosistem_gambut_ikeg
 COMMENT ON COLUMN raw.src_10_iklh_provinsi.indeks_kualitas_air_laut_ikal IS 'sumber: Indeks Kualitas Air Laut (IKAL)';
 COMMENT ON COLUMN raw.src_10_iklh_provinsi.tahun IS 'sumber: tahun';
 
-CREATE TABLE IF NOT EXISTS raw.src_11_adm1 (
-    _batch_id   bigint      NOT NULL,           -- = ops.pipeline_runs.run_id
-    _src_id     text        NOT NULL DEFAULT 'SRC-11',
-    _src_file   text        NOT NULL,
-    _row_no     bigint      NOT NULL,           -- nomor baris pada file sumber
-    _loaded_at  timestamptz NOT NULL DEFAULT now(),
-    adm1_name text,
-    adm1_name1 text,
-    adm1_name2 text,
-    adm1_name3 text,
-    adm1_pcode text,
-    adm0_name text,
-    adm0_name1 text,
-    adm0_name2 text,
-    adm0_name3 text,
-    adm0_pcode text,
-    valid_on text,
-    valid_to text,
-    area_sqkm text,
-    version text,
-    lang text,
-    lang1 text,
-    lang2 text,
-    lang3 text,
-    adm1_ref_name text,
-    center_lat text,
-    center_lon text,
-    geom_geojson text,
-    geometry_type text,
-    PRIMARY KEY (_batch_id, _src_file, _row_no)
-);
-COMMENT ON TABLE raw.src_11_adm1 IS 'SRC-11 idn_admin1; contoh file idn_admin1.geojson';
-COMMENT ON COLUMN raw.src_11_adm1.adm1_name IS 'sumber: adm1_name';
-COMMENT ON COLUMN raw.src_11_adm1.adm1_name1 IS 'sumber: adm1_name1';
-COMMENT ON COLUMN raw.src_11_adm1.adm1_name2 IS 'sumber: adm1_name2';
-COMMENT ON COLUMN raw.src_11_adm1.adm1_name3 IS 'sumber: adm1_name3';
-COMMENT ON COLUMN raw.src_11_adm1.adm1_pcode IS 'sumber: adm1_pcode';
-COMMENT ON COLUMN raw.src_11_adm1.adm0_name IS 'sumber: adm0_name';
-COMMENT ON COLUMN raw.src_11_adm1.adm0_name1 IS 'sumber: adm0_name1';
-COMMENT ON COLUMN raw.src_11_adm1.adm0_name2 IS 'sumber: adm0_name2';
-COMMENT ON COLUMN raw.src_11_adm1.adm0_name3 IS 'sumber: adm0_name3';
-COMMENT ON COLUMN raw.src_11_adm1.adm0_pcode IS 'sumber: adm0_pcode';
-COMMENT ON COLUMN raw.src_11_adm1.valid_on IS 'sumber: valid_on';
-COMMENT ON COLUMN raw.src_11_adm1.valid_to IS 'sumber: valid_to';
-COMMENT ON COLUMN raw.src_11_adm1.area_sqkm IS 'sumber: area_sqkm';
-COMMENT ON COLUMN raw.src_11_adm1.version IS 'sumber: version';
-COMMENT ON COLUMN raw.src_11_adm1.lang IS 'sumber: lang';
-COMMENT ON COLUMN raw.src_11_adm1.lang1 IS 'sumber: lang1';
-COMMENT ON COLUMN raw.src_11_adm1.lang2 IS 'sumber: lang2';
-COMMENT ON COLUMN raw.src_11_adm1.lang3 IS 'sumber: lang3';
-COMMENT ON COLUMN raw.src_11_adm1.adm1_ref_name IS 'sumber: adm1_ref_name';
-COMMENT ON COLUMN raw.src_11_adm1.center_lat IS 'sumber: center_lat';
-COMMENT ON COLUMN raw.src_11_adm1.center_lon IS 'sumber: center_lon';
-COMMENT ON COLUMN raw.src_11_adm1.geom_geojson IS 'sumber: geom_geojson';
-COMMENT ON COLUMN raw.src_11_adm1.geometry_type IS 'sumber: _geometry_type';
-
 CREATE TABLE IF NOT EXISTS raw.src_11_adm2 (
     _batch_id   bigint      NOT NULL,           -- = ops.pipeline_runs.run_id
     _src_id     text        NOT NULL DEFAULT 'SRC-11',

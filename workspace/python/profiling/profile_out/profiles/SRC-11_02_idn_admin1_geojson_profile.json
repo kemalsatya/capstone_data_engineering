@@ -583,7 +583,7 @@
       "swapped": 0
     }
   },
-  "role": null,
+  "role": "di luar cakupan model (atribut provinsi sudah ada di ADM2: adm1_pcode, adm1_name)",
   "expect_rows": 34,
   "rows_tol": 0,
   "spec_keys": [
@@ -594,8 +594,8 @@
   "elapsed": 6.7,
   "from_zip": null,
   "spec_defs": null,
-  "table": "src_11_adm1",
+  "table": "adm1",
   "group_first": true,
   "group_n": 1,
-  "skip_ddl": false
+  "skip_ddl": true
 }

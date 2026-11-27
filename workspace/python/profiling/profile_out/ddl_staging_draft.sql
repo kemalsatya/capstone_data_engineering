@@ -607,63 +607,6 @@ COMMENT ON COLUMN stg.src_10_iklh_provinsi.indeks_kualitas_ekosistem_gambut_ikeg
 COMMENT ON COLUMN stg.src_10_iklh_provinsi.indeks_kualitas_air_laut_ikal IS 'sumber: Indeks Kualitas Air Laut (IKAL); tipe terdeteksi: numeric; null 0.0%; maks 2 digit desimal';
 COMMENT ON COLUMN stg.src_10_iklh_provinsi.tahun IS 'sumber: tahun; tipe terdeteksi: integer; null 0.0%; tahun';
 
-CREATE TABLE IF NOT EXISTS stg.src_11_adm1 (
-    _batch_id   bigint      NOT NULL,           -- = ops.pipeline_runs.run_id
-    _src_id     text        NOT NULL DEFAULT 'SRC-11',
-    _src_file   text        NOT NULL,
-    _row_no     bigint      NOT NULL,           -- nomor baris pada file sumber
-    _loaded_at  timestamptz NOT NULL DEFAULT now(),
-    adm1_name text,
-    adm1_name1 text,
-    adm1_name2 text,
-    adm1_name3 text,
-    adm1_pcode text,
-    adm0_name text,
-    adm0_name1 text,
-    adm0_name2 text,
-    adm0_name3 text,
-    adm0_pcode text,
-    valid_on date,
-    valid_to text,
-    area_sqkm numeric,
-    version text,
-    lang text,
-    lang1 text,
-    lang2 text,
-    lang3 text,
-    adm1_ref_name text,
-    center_lat numeric(10,7),
-    center_lon numeric(10,7),
-    geom_geojson text,
-    geometry_type text,
-    geom geometry(Geometry, 4326),
-    PRIMARY KEY (_batch_id, _src_file, _row_no)
-);
-CREATE INDEX IF NOT EXISTS idx_stg_src_11_adm1_geom ON stg.src_11_adm1 USING GIST (geom);
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name IS 'sumber: adm1_name; tipe terdeteksi: text; null 0.0%; panjang 4-26';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name1 IS 'sumber: adm1_name1; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name2 IS 'sumber: adm1_name2; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name3 IS 'sumber: adm1_name3; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_pcode IS 'sumber: adm1_pcode; tipe terdeteksi: text; null 0.0%; panjang 4-4';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name IS 'sumber: adm0_name; tipe terdeteksi: text; null 0.0%; panjang 9-9';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name1 IS 'sumber: adm0_name1; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name2 IS 'sumber: adm0_name2; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name3 IS 'sumber: adm0_name3; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_pcode IS 'sumber: adm0_pcode; tipe terdeteksi: text; null 0.0%; panjang 2-2';
-COMMENT ON COLUMN stg.src_11_adm1.valid_on IS 'sumber: valid_on; tipe terdeteksi: date; null 0.0%';
-COMMENT ON COLUMN stg.src_11_adm1.valid_to IS 'sumber: valid_to; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.area_sqkm IS 'sumber: area_sqkm; tipe terdeteksi: numeric; null 0.0%; maks 8 digit desimal';
-COMMENT ON COLUMN stg.src_11_adm1.version IS 'sumber: version; tipe terdeteksi: text; null 0.0%; panjang 3-3';
-COMMENT ON COLUMN stg.src_11_adm1.lang IS 'sumber: lang; tipe terdeteksi: text; null 0.0%; panjang 2-2';
-COMMENT ON COLUMN stg.src_11_adm1.lang1 IS 'sumber: lang1; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.lang2 IS 'sumber: lang2; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.lang3 IS 'sumber: lang3; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_ref_name IS 'sumber: adm1_ref_name; tipe terdeteksi: text; null 0.0%; panjang 4-26';
-COMMENT ON COLUMN stg.src_11_adm1.center_lat IS 'sumber: center_lat; tipe terdeteksi: numeric; null 0.0%; lintang';
-COMMENT ON COLUMN stg.src_11_adm1.center_lon IS 'sumber: center_lon; tipe terdeteksi: numeric; null 0.0%; bujur';
-COMMENT ON COLUMN stg.src_11_adm1.geom_geojson IS 'sumber: geom_geojson; tipe terdeteksi: geometry_geojson; null 0.0%';
-COMMENT ON COLUMN stg.src_11_adm1.geometry_type IS 'sumber: _geometry_type; tipe terdeteksi: text; null 0.0%; panjang 12-12';
-
 CREATE TABLE IF NOT EXISTS stg.src_11_adm2 (
     _batch_id   bigint      NOT NULL,           -- = ops.pipeline_runs.run_id
     _src_id     text        NOT NULL DEFAULT 'SRC-11',

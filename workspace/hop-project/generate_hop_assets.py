@@ -676,7 +676,7 @@ def build_master_workflow_xml(manifest: dict) -> str:
 <workflow>
   <name>wf_stg_master</name>
   <name_sync_with_filename>Y</name_sync_with_filename>
-  <description>Master workflow staging, DQ, dan PostGIS untuk 15 tabel SRC-01..SRC-12</description>
+  <description>Master workflow staging, DQ, dan PostGIS untuk 14 tabel SRC-01..SRC-12</description>
   <extended_description/>
   <workflow_version/>
   <created_user>generate_hop_assets</created_user>

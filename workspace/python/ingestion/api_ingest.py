@@ -129,6 +129,21 @@ def fetch(url: str, *, method: str = "get", attempts: int = 3, timeout: int = 18
             time.sleep(5 * attempt)
 
 
+def mendeley_download_url(dataset_id: str, entry: dict) -> str:
+    """URL unduh berkas Mendeley: pakai tautan resmi, atau susun dari ID berkas.
+
+    Format lama `/public-api/files/{id}/downloaded` sudah tidak berlaku (404);
+    format yang benar menyertakan dataset: `/public-files/datasets/{ds}/files/{id}/file_downloaded`.
+    """
+    url = entry.get("content_details", {}).get("download_url")
+    if url:
+        return url
+    return (
+        f"https://data.mendeley.com/public-files/datasets/{dataset_id}"
+        f"/files/{entry['id']}/file_downloaded"
+    )
+
+
 # ---------------------------------------------------------------------------
 # SRC-01 & SRC-04: Mendeley Data Public API
 # ---------------------------------------------------------------------------
@@ -139,9 +154,11 @@ def ingest_mendeley(dataset_id: str, src_id: str, target_filename: str, force: b
         print(f"[SKIP] {src_id}: {target_filename} sudah ada.")
         return
 
-    meta_url = f"https://data.mendeley.com/public-api/datasets/{dataset_id}/files"
+    meta_url = f"https://data.mendeley.com/api/datasets/{dataset_id}/files"
     resp = fetch(meta_url, timeout=30)
     files = resp.json()
+    if not isinstance(files, list):
+        raise RuntimeError(f"respons Mendeley bukan daftar berkas: {str(files)[:200]}")
 
     # Cari file utama (.csv) dan file kamus data opsional (jika ada)
     csv_candidates = [f for f in files if f.get("filename", "").lower().endswith(".csv")]
@@ -150,11 +167,8 @@ def ingest_mendeley(dataset_id: str, src_id: str, target_filename: str, force: b
         csv_candidates[0] if csv_candidates else files[0],
     )
 
-    dl_url = (
-        main_file.get("content_details", {}).get("download_url")
-        or f"https://data.mendeley.com/public-api/files/{main_file['id']}/downloaded"
-    )
-    with fetch(dl_url, stream=True, timeout=120) as r, atomic_write(out_path) as f:
+    dl_url = mendeley_download_url(dataset_id, main_file)
+    with fetch(dl_url, stream=True, timeout=300) as r, atomic_write(out_path) as f:
         shutil.copyfileobj(r.raw, f)
     print(f"[OK]   {src_id}: {out_path.name} ({out_path.stat().st_size / 1e6:.2f} MB)")
 
@@ -163,10 +177,7 @@ def ingest_mendeley(dataset_id: str, src_id: str, target_filename: str, force: b
         if "dictionary" in extra["filename"].lower():
             dict_path = target_dir / extra["filename"]
             if not is_ready(dict_path, force):
-                d_url = (
-                    extra.get("content_details", {}).get("download_url")
-                    or f"https://data.mendeley.com/public-api/files/{extra['id']}/downloaded"
-                )
+                d_url = mendeley_download_url(dataset_id, extra)
                 r = fetch(d_url, timeout=60)
                 with atomic_write(dict_path) as fh:
                     fh.write(r.content)
@@ -391,6 +402,130 @@ def ingest_src08_overpass(force: bool = False):
 # ---------------------------------------------------------------------------
 # SRC-11: COD-AB Indonesia via HDX CKAN API
 # ---------------------------------------------------------------------------
+class HttpRangeFile(io.RawIOBase):
+    """Berkas read-only seekable di atas HTTP Range.
+
+    HDX menyajikan satu ZIP 456 MB berisi ADM0..ADM4; membaca langsung lewat Range
+    membuat kita hanya mengunduh entri yang diperlukan (ADM1 ~29 MB, ADM2 ~43 MB)
+    alih-alih seluruh arsip.
+    """
+
+    def __init__(self, url: str, headers: dict | None = None, timeout: int = 300,
+                 chunk: int = 1 << 20):
+        self.url = url
+        self.headers = dict(headers or {})
+        self.timeout = timeout
+        self.chunk = chunk
+        self.pos = 0
+        self.session = requests.Session()
+        probe = self.session.get(url, headers={**self.headers, "Range": "bytes=0-1"},
+                                 timeout=timeout)
+        probe.raise_for_status()
+        content_range = probe.headers.get("content-range")
+        if not content_range or "/" not in content_range:
+            raise RuntimeError("server tidak mendukung HTTP Range; tidak bisa baca ZIP parsial")
+        self.size = int(content_range.split("/")[1])
+        self._buf = probe.content
+        self._buf_start = 0
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, offset, whence=io.SEEK_SET):
+        if whence == io.SEEK_SET:
+            self.pos = offset
+        elif whence == io.SEEK_CUR:
+            self.pos += offset
+        elif whence == io.SEEK_END:
+            self.pos = self.size + offset
+        return self.pos
+
+    def _fill(self):
+        if self._buf_start <= self.pos < self._buf_start + len(self._buf):
+            return
+        end = min(self.pos + self.chunk, self.size) - 1
+        r = self.session.get(self.url, headers={**self.headers, "Range": f"bytes={self.pos}-{end}"},
+                             timeout=self.timeout)
+        r.raise_for_status()
+        self._buf = r.content
+        self._buf_start = self.pos
+
+    def read(self, n=-1):
+        if n is None or n < 0:
+            n = self.size - self.pos
+        n = min(n, self.size - self.pos)
+        if n <= 0:
+            return b""
+        out = bytearray()
+        while len(out) < n:
+            self._fill()
+            off = self.pos - self._buf_start
+            take = min(n - len(out), len(self._buf) - off)
+            out += self._buf[off:off + take]
+            self.pos += take
+        return bytes(out)
+
+    def readinto(self, b):
+        data = self.read(len(b))
+        b[:len(data)] = data
+        return len(data)
+
+
+def _hdx_fetch_json(url: str, timeout: int = 60) -> dict:
+    """GET JSON dari API HDX.
+
+    Endpoint CKAN HDX membalas 202 + body kosong untuk UA kustom seperti HEADERS,
+    sementara UA bawaan requests/curl diterima. Coba UA kustom dulu, lalu mundur.
+    """
+    attempts = [HEADERS, {"User-Agent": "python-requests"}]
+    last = None
+    for hdrs in attempts:
+        try:
+            resp = requests.get(url, headers=hdrs, timeout=timeout)
+            if resp.status_code == 202 or not resp.content.strip():
+                last = f"HTTP {resp.status_code} dengan body kosong"
+                print(f"[WARN] SRC-11: HDX membalas {last}; mencoba User-Agent lain.")
+                continue
+            resp.raise_for_status()
+            return resp.json()
+        except requests.RequestException as exc:
+            last = f"{type(exc).__name__}: {exc}"
+    raise RuntimeError(f"gagal mengambil metadata HDX ({last})")
+
+
+def _hdx_geojson_resource(resources: list[dict]) -> dict | None:
+    """Pilih resource GeoJSON dari HDX: utamakan yang langsung .geojson, lalu ZIP."""
+    geo = [
+        r for r in resources
+        if "geojson" in f"{r.get('format', '')} {r.get('name', '')} {r.get('url', '')}".lower()
+    ]
+    for r in geo:
+        if r.get("url", "").lower().endswith(".geojson"):
+            return r
+    return geo[0] if geo else None
+
+
+def _extract_zip_member(dl_url: str, member_suffix: str, out_file: Path) -> bool:
+    """Ambil satu anggota ZIP ke out_file; True bila anggota ditemukan."""
+    with zipfile.ZipFile(HttpRangeFile(dl_url, headers=HEADERS)) as zf:
+        member = next(
+            (n for n in zf.namelist() if Path(n).name.lower().startswith(member_suffix)),
+            None,
+        )
+        if member is None:
+            print(f"[WARN] SRC-11: arsip tidak memuat {member_suffix}*.geojson; isi: {zf.namelist()}")
+            return False
+        with zf.open(member) as src, atomic_write(out_file) as dst:
+            shutil.copyfileobj(src, dst)
+    return True
+
+
 def ingest_src11_hdx(force: bool = False):
     target_dir = ensure_dir("SRC-11")
     f_adm1 = target_dir / "idn_admin1.geojson"
@@ -400,40 +535,28 @@ def ingest_src11_hdx(force: bool = False):
         return
 
     meta_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-idn"
-    resp = fetch(meta_url, timeout=30)
-    resources = resp.json()["result"]["resources"]
+    resources = _hdx_fetch_json(meta_url, timeout=60)["result"]["resources"]
 
-    for level, out_file in (("admin1", f_adm1), ("admin2", f_adm2)):
+    cand = _hdx_geojson_resource(resources)
+    if cand is None:
+        raise FileNotFoundError(
+            f"resource GeoJSON tidak ditemukan di HDX; tersedia: "
+            f"{[(r.get('format'), r.get('name')) for r in resources]}"
+        )
+    dl_url = cand["url"]
+
+    for level, out_file in (("idn_admin1", f_adm1), ("idn_admin2", f_adm2)):
         if is_ready(out_file, force):
             continue
-        # Prioritaskan GeoJSON langsung atau arsip ZIP GeoJSON
-        cand = next(
-            (r for r in resources if level in (r.get("name", "") + r.get("url", "")).lower() and "geojson" in (r.get("format", "") + r.get("name", "") + r.get("url", "")).lower()),
-            None,
-        )
-        if not cand:
-            print(f"[WARN] SRC-11: resource GeoJSON {level} tidak ditemukan otomatis di HDX.")
-            continue
-
-        dl_url = cand["url"]
-        r = fetch(dl_url, timeout=180)
-
-        if dl_url.lower().endswith(".zip") or zipfile.is_zipfile(io.BytesIO(r.content)):
-            with zipfile.ZipFile(io.BytesIO(r.content)) as zf:
-                gj_member = next(
-                    (n for n in zf.namelist() if n.lower().endswith(".geojson")),
-                    None,
-                )
-                if gj_member is None:
-                    raise FileNotFoundError(
-                        f"Tidak ada .geojson di arsip {dl_url}; isi: {zf.namelist()}"
-                    )
-                with zf.open(gj_member) as src, atomic_write(out_file) as dst:
-                    shutil.copyfileobj(src, dst)
+        print(f"[INFO] SRC-11: mengambil {level}.geojson dari {Path(dl_url).name}...")
+        if dl_url.lower().endswith(".zip"):
+            ok = _extract_zip_member(dl_url, level, out_file)
         else:
-            with atomic_write(out_file) as dst:
-                dst.write(r.content)
-        print(f"[OK]   SRC-11: {out_file.name} ({out_file.stat().st_size / 1e6:.2f} MB)")
+            with fetch(dl_url, timeout=300) as r, atomic_write(out_file) as dst:
+                shutil.copyfileobj(r.raw, dst)
+            ok = True
+        if ok:
+            print(f"[OK]   SRC-11: {out_file.name} ({out_file.stat().st_size / 1e6:.2f} MB)")
 
 
 # ---------------------------------------------------------------------------

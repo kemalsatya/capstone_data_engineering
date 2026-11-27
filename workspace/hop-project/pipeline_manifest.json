@@ -340,29 +340,6 @@
       ]
     },
     {
-      "table": "src_11_adm1",
-      "record_id_expr": "COALESCE(adm1_pcode, _row_no::text)",
-      "spatial": { "type": "geojson_makevalid", "geojson_col": "geom_geojson", "pcode_col": "adm1_pcode" },
-      "dq_rules": [
-        {
-          "rule_id": "DQ-KEY-13",
-          "severity": "CRITICAL",
-          "column": "adm1_pcode,geom_geojson",
-          "value_expr": "adm1_pcode",
-          "condition": "adm1_pcode IS NULL OR geom_geojson IS NULL",
-          "reason": "adm1_pcode atau geom_geojson kosong"
-        },
-        {
-          "rule_id": "DQ-DOM-13",
-          "severity": "WARNING",
-          "column": "area_sqkm",
-          "value_expr": "area_sqkm::text",
-          "condition": "area_sqkm IS NULL OR area_sqkm <= 0",
-          "reason": "Luas area ADM1 <= 0 atau kosong"
-        }
-      ]
-    },
-    {
       "table": "src_11_adm2",
       "record_id_expr": "COALESCE(adm2_pcode, _row_no::text)",
       "spatial": { "type": "geojson_makevalid", "geojson_col": "geom_geojson", "pcode_col": "adm2_pcode" },

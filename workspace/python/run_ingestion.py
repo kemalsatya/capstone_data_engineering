@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-run_ingestion.py - Runner CLI untuk memuat seluruh sumber SRC-01..SRC-12 ke 15 tabel raw.src_*
+run_ingestion.py - Runner CLI untuk memuat seluruh sumber SRC-01..SRC-12 ke 14 tabel raw.src_*
 Contoh:
   python3 /config/workspace/python/run_ingestion.py --root "/config/workspace/data/Sumber Data" --only SRC-09
   python3 /config/workspace/python/run_ingestion.py --root "/config/workspace/data/Sumber Data"

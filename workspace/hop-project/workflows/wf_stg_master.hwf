@@ -585,63 +585,6 @@ DELETE FROM dq.capstone_quality_issues WHERE source_table IN ('raw.src_10_iklh_p
       <yloc>1070</yloc>
     </action>
     <action>
-      <name>Clean src_11_adm1</name>
-      <type>SQL</type>
-      <sql>DELETE FROM stg.src_11_adm1 WHERE _batch_id IN (SELECT MAX(_batch_id) FROM raw.src_11_adm1 GROUP BY _src_file);
-DELETE FROM dq.quarantine_records WHERE source_table = 'raw.src_11_adm1' AND run_id IN (SELECT MAX(_batch_id) FROM raw.src_11_adm1 GROUP BY _src_file);
-DELETE FROM dq.capstone_quality_issues WHERE source_table IN ('raw.src_11_adm1', 'stg.src_11_adm1') AND run_id IN (SELECT MAX(_batch_id) FROM raw.src_11_adm1 GROUP BY _src_file);</sql>
-      <useVariableSubstitution>T</useVariableSubstitution>
-      <sqlfromfile>F</sqlfromfile>
-      <sqlfilename/>
-      <sendOneStatement>F</sendOneStatement>
-      <connection>lab-postgres</connection>
-      <parallel>N</parallel>
-      <xloc>260</xloc>
-      <yloc>1160</yloc>
-    </action>
-    <action>
-      <name>Run pl_stg_src_11_adm1</name>
-      <type>PIPELINE</type>
-      <filename>${PROJECT_HOME}/pipelines/pl_stg_src_11_adm1.hpl</filename>
-      <params_from_previous>N</params_from_previous>
-      <exec_per_row>N</exec_per_row>
-      <clear_rows>N</clear_rows>
-      <clear_files>N</clear_files>
-      <set_logfile>N</set_logfile>
-      <logfile/>
-      <logext/>
-      <add_date>N</add_date>
-      <add_time>N</add_time>
-      <loglevel>Basic</loglevel>
-      <set_append_logfile>N</set_append_logfile>
-      <wait_until_finished>Y</wait_until_finished>
-      <create_parent_folder>N</create_parent_folder>
-      <run_configuration>local</run_configuration>
-      <parameters>
-        <pass_all_parameters>Y</pass_all_parameters>
-      </parameters>
-      <parallel>N</parallel>
-      <xloc>500</xloc>
-      <yloc>1160</yloc>
-    </action>
-    <action>
-      <name>PostGIS src_11_adm1</name>
-      <type>SQL</type>
-      <sql>UPDATE stg.src_11_adm1 SET geom = ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON("geom_geojson"), 4326)) WHERE geom IS NULL AND "geom_geojson" IS NOT NULL;
-INSERT INTO dq.capstone_quality_issues (run_id, rule_id, source_table, record_id, severity, reason)
-SELECT _batch_id, 'AB-GEO-02', 'stg.src_11_adm1', "adm1_pcode", 'HIGH', 'Geometri tidak valid setelah ST_MakeValid: ' || ST_IsValidReason(geom)
-FROM stg.src_11_adm1
-WHERE geom IS NOT NULL AND NOT ST_IsValid(geom);</sql>
-      <useVariableSubstitution>T</useVariableSubstitution>
-      <sqlfromfile>F</sqlfromfile>
-      <sqlfilename/>
-      <sendOneStatement>F</sendOneStatement>
-      <connection>lab-postgres</connection>
-      <parallel>N</parallel>
-      <xloc>740</xloc>
-      <yloc>1160</yloc>
-    </action>
-    <action>
       <name>Clean src_11_adm2</name>
       <type>SQL</type>
       <sql>DELETE FROM stg.src_11_adm2 WHERE _batch_id IN (SELECT MAX(_batch_id) FROM raw.src_11_adm2 GROUP BY _src_file);
@@ -777,10 +720,7 @@ DELETE FROM dq.capstone_quality_issues WHERE source_table IN ('raw.src_12_pendud
     <hop><from>Clean src_09_pop_isp</from><to>Run pl_stg_src_09_pop_isp</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
     <hop><from>Run pl_stg_src_09_pop_isp</from><to>Clean src_10_iklh_provinsi</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
     <hop><from>Clean src_10_iklh_provinsi</from><to>Run pl_stg_src_10_iklh_provinsi</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
-    <hop><from>Run pl_stg_src_10_iklh_provinsi</from><to>Clean src_11_adm1</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
-    <hop><from>Clean src_11_adm1</from><to>Run pl_stg_src_11_adm1</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
-    <hop><from>Run pl_stg_src_11_adm1</from><to>PostGIS src_11_adm1</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
-    <hop><from>PostGIS src_11_adm1</from><to>Clean src_11_adm2</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
+    <hop><from>Run pl_stg_src_10_iklh_provinsi</from><to>Clean src_11_adm2</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
     <hop><from>Clean src_11_adm2</from><to>Run pl_stg_src_11_adm2</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
     <hop><from>Run pl_stg_src_11_adm2</from><to>PostGIS src_11_adm2</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
     <hop><from>PostGIS src_11_adm2</from><to>Clean src_12_penduduk_provinsi</to><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>N</unconditional></hop>
