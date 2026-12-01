@@ -1,6 +1,6 @@
 # Evidence Summary — DE Capstone Indonesia Data Center Site Intelligence
 
-*Diekspor otomatis dari PostgreSQL `labdata` pada 2026-12-02 00:02:36*
+*Diekspor otomatis dari PostgreSQL `labdata` pada 2026-12-02 00:44:36*
 
 ## 1. Executive KPI & Benchmark Operasional
 
@@ -20,7 +20,7 @@
 | Rata-rata Skor Komposit (Eligible) | 55.99 | mart.fact_site_suitability |
 | Skor Tertinggi Nasional (Eligible) | 79.32 | mart.fact_site_suitability |
 | Total Sumber Data Terintegrasi | 12 | semantic.v_dc_dq_governance |
-| Total Berkas Manifest Terdaftar | 24 | semantic.v_dc_dq_governance |
+| Total Berkas Manifest Terdaftar | 22 | semantic.v_dc_dq_governance |
 | Total Baris Karantina Kritis (CRITICAL) | 0 | dq.quarantine_records |
 | Total Temuan Peringatan DQ (WARNING) | 15626 | dq.capstone_quality_issues |
 | Durasi E2E Master Workflow (SLA) | 09m 07s (547.41 detik) | wf_capstone_e2e_master.hwf (Tahap 6B) |
@@ -43,16 +43,16 @@
 | source_id | file_count | manifest_rows | total_size_mb | license | quarantined_rows | critical_issues | high_issues | warning_issues | total_dq_issues |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SRC-01 | 1 | 217807 | 18.1 | CC BY 4.0 (atribusi BMKG) | 0 | 0 | 0 | 0 | 0 |
-| SRC-02 | 1 | 28773 | 1.58 | lihat panel License di halaman Kaggle (data asal BNPB) | 0 | 0 | 0 | 13236 | 13236 |
+| SRC-02 | 1 | 28773 | 1.92 | lihat panel License di halaman Kaggle (data asal BNPB) | 0 | 0 | 0 | 13236 | 13236 |
 | SRC-03 | 3 | 589491 | 34.2 | lihat panel License di halaman Kaggle (atribusi BMKG) | 0 | 0 | 0 | 662 | 662 |
 | SRC-04 | 2 | 559 | 0.22 | CC BY 4.0 | 0 | 0 | 0 | 0 | 0 |
-| SRC-05 | 1 | 66059 | 4.95 | CC BY-SA 4.0 (atribusi OpenCelliD) | 0 | 0 | 0 | 0 | 0 |
-| SRC-06 | 1 | 229305 | 66.8 | CC BY-NC-SA 4.0 (non-komersial, atribusi Ookla) | 0 | 0 | 0 | 0 | 0 |
+| SRC-05 | 1 | 64534 | 4.84 | CC BY-SA 4.0 (atribusi OpenCelliD) | 0 | 0 | 0 | 0 | 0 |
+| SRC-06 | 1 | 236268 | 68.79 | CC BY-NC-SA 4.0 (non-komersial, atribusi Ookla) | 0 | 0 | 0 | 0 | 0 |
 | SRC-07 | 1 | 178 | 11.42 | CC BY 4.0 | 0 | 0 | 0 | 0 | 0 |
-| SRC-08 | 2 | 5642 | 2.22 | ODbL (atribusi (c) OpenStreetMap contributors) | 0 | 0 | 0 | 1724 | 1724 |
+| SRC-08 | 1 | 2823 | 0.69 | ODbL (atribusi (c) OpenStreetMap contributors) | 0 | 0 | 0 | 1724 | 1724 |
 | SRC-09 | 1 | 34 | 0.0 | Data publik (atribusi Komdigi) | 0 | 0 | 0 | 0 | 0 |
 | SRC-10 | 4 | 152 | 0.01 | Data publik BPS (atribusi BPS) | 0 | 0 | 0 | 0 | 0 |
-| SRC-11 | 2 | 31148 | 166.56 | CC BY-IGO (atribusi OCHA/BPS) | 0 | 0 | 0 | 0 | 0 |
+| SRC-11 | 1 | 522 | 142.77 | CC BY-IGO (atribusi OCHA/BPS) | 0 | 0 | 0 | 0 | 0 |
 | SRC-12 | 5 | 186 | 0.01 | Data publik BPS (atribusi BPS) | 0 | 0 | 0 | 4 | 4 |
 
 ## 4. Top 15 Rekomendasi Lokasi Data Center Nasional (Eligible)

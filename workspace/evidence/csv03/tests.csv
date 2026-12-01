@@ -12,5 +12,5 @@ SEC-05,REQ-RBAC,NEGATIVE,Role RBAC aktif,workspace/sql/test_security_rbac.sql,DE
 SEC-06,REQ-RBAC,NEGATIVE,Role RBAC aktif,workspace/sql/test_security_rbac.sql,DENIED: permission denied for schema mart,DENIED: permission denied for schema mart,PASS,EV-06,Data Steward,2026-12-01 23:59:55+07
 REC-01,REQ-RTO,RECOVERY,Mart terisi 514 baris,workspace/sql/failure_recovery_setup.sql + wf_mart_load.hwf,Pulih 514 baris (RTO <= 60s),"FAILED 12.46s -> RECOVERED 12.24s, 514 baris",PASS,EV-07,DataOps,2026-12-01 23:59:55+07
 DQ-NEG-01,REQ-DQR,NEGATIVE,Rule DQ terdefinisi di pipeline_manifest.json,workspace/sql/negative_dq_test.sql,Kasus melanggar -> QUARANTINE/SANITIZE; kontrol valid -> PASS,"8 kasus sintetis terklasifikasi benar (7 gagal, 1 lolos)",PASS,EV-DQNEG,Data Steward,2026-12-01 23:59:55+07
-PERF-01,REQ-SLO,PERFORMANCE,Stack E2E selesai,workspace/sql/uat_verification.sql,<= <= 500 ms,0.163 ms,PASS,EV-SLO-02,Analytics Engineer,2026-12-01 23:59:55+07
-PERF-02,REQ-SLO,PERFORMANCE,Stack E2E selesai,workspace/sql/uat_verification.sql,<= <= 500 ms,3.513 ms,PASS,EV-SLO-03,Analytics Engineer,2026-12-01 23:59:55+07
+PERF-01,REQ-SLO,PERFORMANCE,Stack E2E selesai,workspace/sql/uat_verification.sql,<= 500 ms,0.163 ms,PASS,EV-SLO-02,Analytics Engineer,2026-12-01 23:59:55+07
+PERF-02,REQ-SLO,PERFORMANCE,Stack E2E selesai,workspace/sql/uat_verification.sql,<= 500 ms,3.513 ms,PASS,EV-SLO-03,Analytics Engineer,2026-12-01 23:59:55+07

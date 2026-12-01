@@ -13,7 +13,7 @@ Tier 4 - Low Suitability (< 45),82,mart.fact_site_suitability
 Rata-rata Skor Komposit (Eligible),55.99,mart.fact_site_suitability
 Skor Tertinggi Nasional (Eligible),79.32,mart.fact_site_suitability
 Total Sumber Data Terintegrasi,12,semantic.v_dc_dq_governance
-Total Berkas Manifest Terdaftar,24,semantic.v_dc_dq_governance
+Total Berkas Manifest Terdaftar,22,semantic.v_dc_dq_governance
 Total Baris Karantina Kritis (CRITICAL),0,dq.quarantine_records
 Total Temuan Peringatan DQ (WARNING),15626,dq.capstone_quality_issues
 Durasi E2E Master Workflow (SLA),09m 07s (547.41 detik),wf_capstone_e2e_master.hwf (Tahap 6B)

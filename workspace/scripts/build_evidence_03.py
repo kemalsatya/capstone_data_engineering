@@ -315,6 +315,10 @@ def build_contributions():
 
 
 def build_evidence_index(run_id):
+    mf = WS / 'evidence' / 'csv' / '02_Sources_Manifest.csv'
+    mrows = list(csv.DictReader(open(mf, encoding='utf-8-sig'))) if mf.exists() else []
+    n_files = len(mrows)
+    n_src = len({r['source_id'] for r in mrows})
     items = [
         ('EV-01', 'Cakupan 514 kab/kota & 38 provinsi', 'KPIs!KPI-01', 'workspace/evidence/csv/01_Executive_KPI.csv',
          '514 wilayah, 38 provinsi', 'Model mencakup seluruh kab/kota Indonesia', 'Tidak mencakup level kecamatan'),
@@ -343,7 +347,7 @@ def build_evidence_index(run_id):
         ('EV-13', 'Glosarium & formula KPI', 'KPIs', 'workspace/metadata/glossary.csv',
          '10 istilah bisnis', 'Definisi metrik konsisten', 'Belum semua KPI punya entri glosarium'),
         ('EV-14', 'Manifest berkas sumber + SHA-256', 'Sources', 'workspace/evidence/csv/02_Sources_Manifest.csv',
-         '24 berkas pada 12 sumber', 'Integritas berkas terlacak', 'Berkas mentah tidak disertakan di Git (>100 MB)'),
+         f'{n_files} berkas pada {n_src} sumber', 'Integritas berkas terlacak', 'Berkas mentah tidak disertakan di Git (>100 MB)'),
         ('EV-15', 'Governance DQ per sumber', 'DQ_Results', 'workspace/evidence/csv/03_DQ_Governance.csv',
          '12 sumber; 0 karantina, 15.626 WARNING', 'Sebaran isu per sumber terlihat', 'Tidak semua rule menghasilkan temuan'),
         ('EV-16', 'Idempotensi 81 tabel / 7 skema', 'Operations', 'workspace/sql/snapshot_before.txt; snapshot_after.txt',
@@ -430,7 +434,7 @@ def build_tests():
             if sid in slo:
                 s = slo[sid]
                 rows.append([tid, 'REQ-SLO', 'PERFORMANCE', 'Stack E2E selesai',
-                             'workspace/sql/uat_verification.sql', f"<= {s['target_threshold']} ms",
+                             'workspace/sql/uat_verification.sql', f"{s['target_threshold']} ms",
                              f"{s['observed_value']} ms", 'PASS' if s['compliance_status'] == 'MEETS_SLO' else 'FAIL',
                              f'EV-{sid}', 'Analytics Engineer', MEASURED_AT])
     except Exception:
