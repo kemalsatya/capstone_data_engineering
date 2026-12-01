@@ -247,7 +247,7 @@ PROBES = [
     dict(id="P12", kind="names", level="prov", left=("SRC-09", ".csv", "Provinsi"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi PoP ISP -> SRC-04"),
     dict(id="P13", kind="names", level="prov", left=("SRC-10", ".csv", "provinsi"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi IKLH -> SRC-04"),
     dict(id="P14", kind="names", level="prov", left=("SRC-12", ".csv", "Provinsi"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi penduduk -> SRC-04"),
-    dict(id="P15", kind="names", level="prov", left=("SRC-11", "admin1", "adm1_name"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi ADM1 (SRC-11) -> SRC-04"),
+    dict(id="P15", kind="names", level="prov", left=("SRC-11", "admin2", "adm1_name"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi ADM1 (dari atribut ADM2, SRC-11) -> SRC-04"),
 ]
 PROBE_COLS = {}
 for _p in PROBES:
