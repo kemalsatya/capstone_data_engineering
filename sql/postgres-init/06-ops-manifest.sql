@@ -52,22 +52,7 @@ INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, by
 VALUES ('SRC-10', 'Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2024.csv', 'https://www.bps.go.id', '820554f61013936b432f91caebed34b9ae574ba3c74c8d3cb54a75a6002649df', 2108, 38, 'Data publik BPS (atribusi BPS)', 'Kelompok DE Capstone')
 ON CONFLICT DO NOTHING;
 INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, bytes, row_count, license, downloaded_by)
-VALUES ('SRC-11', 'idn_admin0.geojson', 'https://data.humdata.org/dataset/cod-ab-idn', 'f28232ab0d0161f46b58e2ca93c61732658459067f92bef7a721fce2a1b03b83', 96427785, 1, 'CC BY-IGO (atribusi OCHA/BPS)', 'Kelompok DE Capstone')
-ON CONFLICT DO NOTHING;
-INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, bytes, row_count, license, downloaded_by)
-VALUES ('SRC-11', 'idn_admin1.geojson', 'https://data.humdata.org/dataset/cod-ab-idn', '7809c678b9f1596736cf74116beb9deecd5c1ced99b0ceb205347af1f3501e46', 103908112, 34, 'CC BY-IGO (atribusi OCHA/BPS)', 'Kelompok DE Capstone')
-ON CONFLICT DO NOTHING;
-INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, bytes, row_count, license, downloaded_by)
 VALUES ('SRC-11', 'idn_admin2.geojson', 'https://data.humdata.org/dataset/cod-ab-idn', '15c1c0b449c5be5bd639c3fd39febf188842d026ddf448f7194799835d6f59ca', 149707552, 522, 'CC BY-IGO (atribusi OCHA/BPS)', 'Kelompok DE Capstone')
-ON CONFLICT DO NOTHING;
-INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, bytes, row_count, license, downloaded_by)
-VALUES ('SRC-11', 'idn_admin3.geojson', 'https://data.humdata.org/dataset/cod-ab-idn', '803ade4feaab704116ff9aaf6fc003a45e8d72293283ed13a50eccd8513ddf75', 286457798, 7069, 'CC BY-IGO (atribusi OCHA/BPS)', 'Kelompok DE Capstone')
-ON CONFLICT DO NOTHING;
-INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, bytes, row_count, license, downloaded_by)
-VALUES ('SRC-11', 'idn_admin4.geojson', 'https://data.humdata.org/dataset/cod-ab-idn', 'dd41f6a40dc9f07cfa4ed6aefca260ba13ce1e0b1b20ce485de2d74f04d91599', 651940706, 81912, 'CC BY-IGO (atribusi OCHA/BPS)', 'Kelompok DE Capstone')
-ON CONFLICT DO NOTHING;
-INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, bytes, row_count, license, downloaded_by)
-VALUES ('SRC-11', 'idn_adminlines.geojson', 'https://data.humdata.org/dataset/cod-ab-idn', 'be7ae0fdff02a12ff612aaf758742b3a11c60ba53e455ec6227f522e2d7a5bce', 399899482, 252741, 'CC BY-IGO (atribusi OCHA/BPS)', 'Kelompok DE Capstone')
 ON CONFLICT DO NOTHING;
 INSERT INTO ops.source_file_manifest (source_id, file_name, file_url, sha256, bytes, row_count, license, downloaded_by)
 VALUES ('SRC-11', 'idn_adminpoints.geojson', 'https://data.humdata.org/dataset/cod-ab-idn', '4880f9f9b62e17c9b0a6170ce69a2b7bd9a04d5867dedd5544a7dfd48920e813', 24946052, 30626, 'CC BY-IGO (atribusi OCHA/BPS)', 'Kelompok DE Capstone')
