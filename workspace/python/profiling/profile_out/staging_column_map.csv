@@ -95,76 +95,76 @@ SRC-04,master_features_v4.csv,src_04_fitur_kabkota,centroid_type,centroid_type,t
 SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,radio,radio,text,text,0.0,4,,"Teknologi radio (GSM, UMTS, LTE, NR)",
 SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,mcc,mcc,integer,integer,0.0,1,,Mobile Country Code (510 = Indonesia),kolom KONSTAN (selalu '510')
 SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,net,net,integer,integer,0.0,8,,Mobile Network Code (operator),
-SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,area,area,integer,integer,0.0,1462,,Location/Tracking Area Code,
-SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,cell,cell,integer,integer,0.0,63770,,Cell ID,
+SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,area,area,integer,integer,0.0,1419,,Location/Tracking Area Code,
+SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,cell,cell,integer,integer,0.0,62458,,Cell ID,
 SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,unit,unit,integer,integer,0.0,2,,PSC/PCI (-1 = tidak ada),
-SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,lon,lon,numeric,"numeric(10,7)",0.0,27876,,Bujur perkiraan sel,
-SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,lat,lat,numeric,"numeric(10,7)",0.0,20981,,Lintang perkiraan sel,
-SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,range,range,integer,integer,0.0,2914,,Radius perkiraan cakupan (meter),
+SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,lon,lon,numeric,"numeric(10,7)",0.0,27115,,Bujur perkiraan sel,
+SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,lat,lat,numeric,"numeric(10,7)",0.0,20422,,Lintang perkiraan sel,
+SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,range,range,integer,integer,0.0,2771,,Radius perkiraan cakupan (meter),
 SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,samples,samples,integer,integer,0.0,51,,Jumlah pengukuran yang membentuk posisi,
 SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,changeable,changeable,integer,integer,0.0,1,,"1 = posisi hasil perhitungan, 0 = posisi dari sumber langsung",kolom KONSTAN (selalu '1')
-SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,created,created,epoch_seconds,timestamptz,0.0,53486,,Waktu data pertama dibuat (epoch detik),
-SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,updated,updated,epoch_seconds,timestamptz,0.0,16611,,Waktu data terakhir diperbarui (epoch detik),
+SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,created,created,epoch_seconds,timestamptz,0.0,52055,,Waktu data pertama dibuat (epoch detik),
+SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,updated,updated,epoch_seconds,timestamptz,0.0,16082,,Waktu data terakhir diperbarui (epoch detik),
 SRC-05,Cell Towers in Indonesia 510.csv,src_05_opencellid,averageSignal,averagesignal,integer,integer,0.0,1,,Rata-rata kekuatan sinyal (0 = tidak ada),kolom KONSTAN (selalu '0')
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,quadkey,quadkey,text,text,0.0,229305,Y,ID tile (quadkey zoom 16); WAJIB text,ID numerik 16 digit - simpan sebagai text (hindari kehilangan presisi)
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tile,tile,geometry_wkt,text,0.0,229305,,"Poligon tile (WKT, WGS84)",
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tile_x,tile_x,numeric,numeric,0.0,6835,,Bujur centroid tile,
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tile_y,tile_y,numeric,numeric,0.0,2913,,Lintang centroid tile,
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_d_kbps,avg_d_kbps,integer,integer,0.0,97221,,Rata-rata kecepatan unduh (kbps),
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_u_kbps,avg_u_kbps,integer,integer,0.0,78614,,Rata-rata kecepatan unggah (kbps),
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_lat_ms,avg_lat_ms,integer,integer,0.0,608,,Rata-rata latensi (ms),NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 2..125
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_lat_down_ms,avg_lat_down_ms,integer,integer,0.7,3766,,Latensi saat unduh (ms),
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_lat_up_ms,avg_lat_up_ms,integer,integer,0.6,5160,,Latensi saat unggah (ms),
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tests,tests,integer,integer,0.0,938,,Jumlah pengujian,NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..294
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,devices,devices,integer,integer,0.0,346,,Jumlah perangkat unik,NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..85
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,quadkey,quadkey,text,text,0.0,236268,Y,ID tile (quadkey zoom 16); WAJIB text,ID numerik 16 digit - simpan sebagai text (hindari kehilangan presisi)
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tile,tile,geometry_wkt,text,0.0,236268,,"Poligon tile (WKT, WGS84)",
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tile_x,tile_x,numeric,numeric,0.0,6871,,Bujur centroid tile,
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tile_y,tile_y,numeric,numeric,0.0,3006,,Lintang centroid tile,
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_d_kbps,avg_d_kbps,integer,integer,0.0,101244,,Rata-rata kecepatan unduh (kbps),
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_u_kbps,avg_u_kbps,integer,integer,0.0,81277,,Rata-rata kecepatan unggah (kbps),
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_lat_ms,avg_lat_ms,integer,integer,0.0,618,,Rata-rata latensi (ms),NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 3..127
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_lat_down_ms,avg_lat_down_ms,integer,integer,0.7,3823,,Latensi saat unduh (ms),
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,avg_lat_up_ms,avg_lat_up_ms,integer,integer,0.6,5190,,Latensi saat unggah (ms),
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,tests,tests,integer,integer,0.0,938,,Jumlah pengujian,NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..290
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,devices,devices,integer,integer,0.0,346,,Jumlah perangkat unik,NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..84
 SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,quarter,quarter,integer,integer,0.0,1,,Kuartal,kolom KONSTAN (selalu '4')
 SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,type,type,text,text,0.0,1,,Jenis layanan (fixed),kolom KONSTAN (selalu 'fixed')
 SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,year,year,integer,integer,0.0,1,,Tahun,kolom KONSTAN (selalu '2024')
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,lon,lon,numeric,"numeric(10,7)",0.0,6835,,Bujur sudut barat laut tile,
-SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,lat,lat,numeric,"numeric(10,7)",0.0,2913,,Lintang sudut barat laut tile,
-SRC-07,global_power_plant_database.csv,src_07_gppd,country,country,text,text,0.0,1,,3 character country code corresponding to the ISO 3166-1 alpha-3 specification [5] [text],kolom KONSTAN (selalu 'IDN')
-SRC-07,global_power_plant_database.csv,src_07_gppd,country_long,country_long,text,text,0.0,1,,longer form of the country designation [text],kolom KONSTAN (selalu 'Indonesia')
-SRC-07,global_power_plant_database.csv,src_07_gppd,name,name,text,text,0.0,178,Y,"name or title of the power plant, generally in Romanized form [text]",
-SRC-07,global_power_plant_database.csv,src_07_gppd,gppd_idnr,gppd_idnr,text,text,0.0,178,Y,10 or 12 character identifier for the power plant [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,capacity_mw,capacity_mw,numeric,numeric,0.0,127,,electrical generating capacity in megawatts [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,latitude,latitude,numeric,"numeric(10,7)",0.0,132,,geolocation in decimal degrees; WGS84 (EPSG:4326) [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,longitude,longitude,numeric,"numeric(10,7)",0.0,131,,geolocation in decimal degrees; WGS84 (EPSG:4326) [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,primary_fuel,primary_fuel,text,text,0.0,5,,energy source used in primary electricity generation or export [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,other_fuel1,other_fuel1,empty,text,100.0,0,,energy source used in electricity generation or export [text],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,other_fuel2,other_fuel2,empty,text,100.0,0,,energy source used in electricity generation or export [text],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,other_fuel3,other_fuel3,empty,text,100.0,0,,energy source used in electricity generation or export [text],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,commissioning_year,commissioning_year,integer,integer,88.8,10,,"year of plant operation, weighted by unit-capacity when data is available [number]",
-SRC-07,global_power_plant_database.csv,src_07_gppd,owner,owner,text,text,0.0,96,,"majority shareholder of the power plant, generally in Romanized form [text]",1 nilai berbeda hanya karena huruf besar/kecil/spasi
-SRC-07,global_power_plant_database.csv,src_07_gppd,source,source,text,text,0.0,2,,"entity reporting the data; could be an organization, report, or document, generally in Romanized form [text]",
-SRC-07,global_power_plant_database.csv,src_07_gppd,url,url,text,text,0.0,2,,web document corresponding to the `source` field [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,geolocation_source,geolocation_source,text,text,0.0,4,,attribution for geolocation information [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,wepp_id,wepp_id,integer,integer,34.3,88,,a reference to a unique plant identifier in the widely-used PLATTS-WEPP database. [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,year_of_capacity_data,year_of_capacity_data,empty,text,100.0,0,,year the capacity information was reported [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2013,generation_gwh_2013,empty,text,100.0,0,,electricity generation in gigawatt-hours reported for the year 2013 [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2014,generation_gwh_2014,empty,text,100.0,0,,electricity generation in gigawatt-hours reported for the year 2014 [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2015,generation_gwh_2015,empty,text,100.0,0,,electricity generation in gigawatt-hours reported for the year 2015 [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2016,generation_gwh_2016,empty,text,100.0,0,,electricity generation in gigawatt-hours reported for the year 2016 [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2017,generation_gwh_2017,empty,text,100.0,0,,electricity generation in gigawatt-hours reported for the year 2017 [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2018,generation_gwh_2018,empty,text,100.0,0,,electricity generation in gigawatt-hours reported for the year 2018 [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2019,generation_gwh_2019,empty,text,100.0,0,,electricity generation in gigawatt-hours reported for the year 2019 [number],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,generation_data_source,generation_data_source,empty,text,100.0,0,,attribution for the reported generation information [text],Kolom kosong seluruhnya.
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2013,estimated_generation_gwh_2013,numeric,numeric,77.0,40,,estimated electricity generation in gigawatt-hours for the year 2013 (see [2]) [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2014,estimated_generation_gwh_2014,numeric,numeric,77.0,41,,estimated electricity generation in gigawatt-hours for the year 2014 (see [2]) [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2015,estimated_generation_gwh_2015,numeric,numeric,77.0,41,,estimated electricity generation in gigawatt-hours for the year 2015 (see [2]) [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2016,estimated_generation_gwh_2016,numeric,numeric,77.0,41,,estimated electricity generation in gigawatt-hours for the year 2016 (see [2]) [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2017,estimated_generation_gwh_2017,numeric,numeric,5.6,139,,estimated electricity generation in gigawatt-hours for the year 2017 (see [2]) [number],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2013,estimated_generation_note_2013,text,text,0.0,2,,label of the model/method used to estimate generation for the year 2013 (see section on this field below) [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2014,estimated_generation_note_2014,text,text,0.0,2,,label of the model/method used to estimate generation for the year 2014 (see section on this field below) [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2015,estimated_generation_note_2015,text,text,0.0,2,,label of the model/method used to estimate generation for the year 2015 (see section on this field below) [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2016,estimated_generation_note_2016,text,text,0.0,2,,label of the model/method used to estimate generation for the year 2016 (see section on this field below) [text],
-SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2017,estimated_generation_note_2017,text,text,0.0,3,,label of the model/method used to estimate generation for the year 2017 (see section on this field below) [text],
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,id,id,text,text,0.0,2821,Y,ID elemen OSM (tipe/id),
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,@id,id_2,text,text,0.0,2821,Y,ID elemen OSM (tipe/id),
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,lon,lon,numeric,"numeric(10,7)",0.0,6871,,Bujur sudut barat laut tile,
+SRC-06,ookla_fixed_2024q4_indonesia.csv,src_06_ookla_tiles,lat,lat,numeric,"numeric(10,7)",0.0,3006,,Lintang sudut barat laut tile,
+SRC-07,global_power_plant_database.csv,src_07_gppd,country,country,text,text,0.0,1,,,kolom KONSTAN (selalu 'IDN')
+SRC-07,global_power_plant_database.csv,src_07_gppd,country_long,country_long,text,text,0.0,1,,,kolom KONSTAN (selalu 'Indonesia')
+SRC-07,global_power_plant_database.csv,src_07_gppd,name,name,text,text,0.0,178,Y,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,gppd_idnr,gppd_idnr,text,text,0.0,178,Y,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,capacity_mw,capacity_mw,numeric,numeric,0.0,127,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,latitude,latitude,numeric,"numeric(10,7)",0.0,132,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,longitude,longitude,numeric,"numeric(10,7)",0.0,131,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,primary_fuel,primary_fuel,text,text,0.0,5,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,other_fuel1,other_fuel1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,other_fuel2,other_fuel2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,other_fuel3,other_fuel3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,commissioning_year,commissioning_year,integer,integer,88.8,10,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,owner,owner,text,text,0.0,96,,,1 nilai berbeda hanya karena huruf besar/kecil/spasi
+SRC-07,global_power_plant_database.csv,src_07_gppd,source,source,text,text,0.0,2,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,url,url,text,text,0.0,2,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,geolocation_source,geolocation_source,text,text,0.0,4,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,wepp_id,wepp_id,integer,integer,34.3,88,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,year_of_capacity_data,year_of_capacity_data,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2013,generation_gwh_2013,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2014,generation_gwh_2014,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2015,generation_gwh_2015,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2016,generation_gwh_2016,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2017,generation_gwh_2017,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2018,generation_gwh_2018,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_gwh_2019,generation_gwh_2019,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,generation_data_source,generation_data_source,empty,text,100.0,0,,,Kolom kosong seluruhnya.
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2013,estimated_generation_gwh_2013,numeric,numeric,77.0,40,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2014,estimated_generation_gwh_2014,numeric,numeric,77.0,41,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2015,estimated_generation_gwh_2015,numeric,numeric,77.0,41,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2016,estimated_generation_gwh_2016,numeric,numeric,77.0,41,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_gwh_2017,estimated_generation_gwh_2017,numeric,numeric,5.6,139,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2013,estimated_generation_note_2013,text,text,0.0,2,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2014,estimated_generation_note_2014,text,text,0.0,2,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2015,estimated_generation_note_2015,text,text,0.0,2,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2016,estimated_generation_note_2016,text,text,0.0,2,,,
+SRC-07,global_power_plant_database.csv,src_07_gppd,estimated_generation_note_2017,estimated_generation_note_2017,text,text,0.0,3,,,
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,id,id,text,text,0.0,2823,Y,ID elemen OSM (tipe/id),
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,@id,id_2,text,text,0.0,2823,Y,ID elemen OSM (tipe/id),
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,M:hazard_prone,m_hazard_prone,boolean,boolean,99.9,1,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,access:roof,access_roof,boolean,boolean,98.5,2,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,addr:city,addr_city,text,text,48.5,12,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,addr:country,addr_country,text,text,100.0,1,,,
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,addr:full,addr_full,text,text,56.4,1109,,,2 nilai berbeda hanya karena huruf besar/kecil/spasi
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,addr:full,addr_full,text,text,56.5,1109,,,2 nilai berbeda hanya karena huruf besar/kecil/spasi
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,addr:housenumber,addr_housenumber,integer,integer,99.9,3,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,addr:postcode,addr_postcode,integer,integer,99.8,5,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,addr:street,addr_street,text,text,99.7,9,,,
@@ -197,7 +197,7 @@ SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,layer,layer,integer,integer
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,leisure,leisure,text,text,100.0,1,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,location,location,text,text,62.0,2,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,man_made,man_made,text,text,100.0,1,,,
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,name,name,text,text,14.1,2356,,Nama gardu,4 nilai berbeda hanya karena huruf besar/kecil/spasi
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,name,name,text,text,14.1,2358,,Nama gardu,4 nilai berbeda hanya karena huruf besar/kecil/spasi
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,name:en,name_en,text,text,99.9,2,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,name:id,name_id,text,text,99.9,3,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,name:ms,name_ms,text,text,100.0,1,,,
@@ -207,7 +207,7 @@ SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,office,office,text,text,99.
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,official_name,official_name,text,text,99.8,5,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,opening_date,opening_date,integer,integer,100.0,1,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,opening_hours,opening_hours,text,text,99.9,2,,,
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,operator,operator,text,text,12.7,34,,Operator (variasi penulisan PLN),1 nilai berbeda hanya karena huruf besar/kecil/spasi
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,operator,operator,text,text,12.6,34,,Operator (variasi penulisan PLN),1 nilai berbeda hanya karena huruf besar/kecil/spasi
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,operator:short,operator_short,text,text,58.1,2,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,operator:wikidata,operator_wikidata,text,text,58.0,2,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,operator:wikipedia,operator_wikipedia,text,text,94.6,1,,,
@@ -229,38 +229,14 @@ SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,substation,substation,text,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,type,type,text,text,99.9,1,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,utility,utility,text,text,98.7,1,,,
 SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,voltage,voltage,text,text,61.1,21,,Tegangan dalam volt; dapat multi-nilai dipisah ';',
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,@geometry,geometry,text,text,2.4,1,,,
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,longitude,longitude,numeric,"numeric(10,7)",0.0,2821,,Bujur titik pusat,
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,latitude,latitude,numeric,"numeric(10,7)",0.0,2821,,Lintang titik pusat,
-SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,geometry_wkt,geometry_wkt,geometry_wkt,text,0.0,2821,,Geometri titik pusat (WKT),
-SRC-08,export.geojson,,@id,id,text,text,0.0,2821,Y,,
-SRC-08,export.geojson,,building,building,text,text,45.3,12,,,
-SRC-08,export.geojson,,operator,operator,text,text,12.7,34,,,1 nilai berbeda hanya karena huruf besar/kecil/spasi
-SRC-08,export.geojson,,operator:short,operator_short,text,text,58.1,2,,,
-SRC-08,export.geojson,,operator:wikidata,operator_wikidata,text,text,58.0,2,,,
-SRC-08,export.geojson,,power,power,text,text,0.0,1,,,kolom KONSTAN (selalu 'substation')
-SRC-08,export.geojson,,@geometry,geometry,text,text,2.4,1,,,
-SRC-08,export.geojson,,_feature_id,feature_id,text,text,0.0,2821,Y,,
-SRC-08,export.geojson,,_geometry_type,geometry_type,text,text,0.0,1,,,kolom KONSTAN (selalu 'Point')
-SRC-08,export.geojson,,location,location,text,text,62.0,2,,,
-SRC-08,export.geojson,,name,name,text,text,14.1,2356,,,4 nilai berbeda hanya karena huruf besar/kecil/spasi
-SRC-08,export.geojson,,substation,substation,text,text,15.1,10,,,
-SRC-08,export.geojson,,voltage,voltage,text,text,61.1,21,,,
-SRC-08,export.geojson,,operator:wikipedia,operator_wikipedia,text,text,94.6,1,,,
-SRC-08,export.geojson,,ref,ref,text,text,98.7,37,,,
-SRC-08,export.geojson,,addr:city,addr_city,text,text,48.5,12,,,
-SRC-08,export.geojson,,source,source,text,text,47.3,13,,,2 nilai berbeda hanya karena huruf besar/kecil/spasi
-SRC-08,export.geojson,,access:roof,access_roof,boolean,boolean,98.5,2,,,
-SRC-08,export.geojson,,addr:full,addr_full,text,text,56.4,1109,,,2 nilai berbeda hanya karena huruf besar/kecil/spasi
-SRC-08,export.geojson,,frequency,frequency,integer,integer,97.3,2,,,
-SRC-08,export.geojson,,gas_insulated,gas_insulated,boolean,boolean,98.9,1,,,
-SRC-08,export.geojson,,rating,rating,text,text,89.7,63,,,4 nilai berbeda hanya karena huruf besar/kecil/spasi
-SRC-08,export.geojson,,backup_generator,backup_generator,boolean,boolean,98.4,2,,,
-SRC-08,export.geojson,,utility,utility,text,text,98.7,1,,,
-SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv,src_09_pop_isp,Provinsi,provinsi,text,text,0.0,34,Y,Nama provinsi (34 provinsi; penamaan sebelum pemekaran Papua),
-SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv,src_09_pop_isp,Sebaran PoP ISP,sebaran_pop_isp,integer,integer,0.0,32,,Jumlah Point of Presence ISP,
-SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv,src_09_pop_isp,Tahun,tahun,integer,integer,0.0,1,,Tahun data,kolom KONSTAN (selalu '2024')
-SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv,src_09_pop_isp,Source,source,text,text,0.0,1,,URL sumber (konstan),kolom KONSTAN (selalu 'https://datahub.komdigi.go.id')
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,@geometry,geometry,text,text,0.0,1,,,kolom KONSTAN (selalu 'center')
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,longitude,longitude,numeric,"numeric(10,7)",0.0,2823,,Bujur titik pusat,
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,latitude,latitude,numeric,"numeric(10,7)",0.0,2823,,Lintang titik pusat,
+SRC-08,Gardu Induk dan Elektrik.csv,src_08_osm_gardu,geometry_wkt,geometry_wkt,geometry_wkt,text,0.0,2823,,Geometri titik pusat (WKT),
+SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv,src_09_pop_isp,Provinsi,provinsi,text,text,0.0,34,Y,Nama provinsi (34 provinsi; penamaan sebelum pemekaran Papua),
+SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv,src_09_pop_isp,Sebaran PoP ISP,sebaran_pop_isp,integer,integer,0.0,32,,Jumlah Point of Presence ISP,
+SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv,src_09_pop_isp,Tahun,tahun,integer,integer,0.0,1,,Tahun data,kolom KONSTAN (selalu '2024')
+SRC-09,sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv,src_09_pop_isp,Source,source,text,text,0.0,1,,URL sumber (konstan),kolom KONSTAN (selalu 'https://datahub.komdigi.go.id')
 SRC-10,"Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2021.csv",src_10_iklh_provinsi,provinsi,provinsi,text,text,0.0,38,Y,Nama provinsi (HURUF BESAR; 38 provinsi),
 SRC-10,"Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2021.csv",src_10_iklh_provinsi,Indeks Kualitas Udara,indeks_kualitas_udara,numeric,numeric,0.0,34,,Komponen IKLH: indeks kualitas udara (0-100),4 nilai berupa token kosong ('-') - jadikan NULL di staging
 SRC-10,"Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2021.csv",src_10_iklh_provinsi,Indeks Kualitas Air,indeks_kualitas_air,numeric,numeric,0.0,35,,Komponen IKLH: indeks kualitas air sungai/permukaan (0-100); bukan ukuran ketersediaan air,4 nilai berupa token kosong ('-') - jadikan NULL di staging
@@ -293,48 +269,6 @@ SRC-10,"Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 202
 SRC-10,"Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2024.csv",,Indeks Kualitas Ekosistem Gambut (IKEG),indeks_kualitas_ekosistem_gambut_ikeg,numeric,numeric,0.0,24,,Komponen IKLH: ekosistem gambut (0-100); '-' = provinsi tanpa gambut,15 nilai berupa token kosong ('-') - jadikan NULL di staging
 SRC-10,"Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2024.csv",,Indeks Kualitas Air Laut (IKAL),indeks_kualitas_air_laut_ikal,numeric,numeric,0.0,38,,Komponen IKLH: air laut (0-100); '-' = tidak ada pengukuran,1 nilai berupa token kosong ('-') - jadikan NULL di staging
 SRC-10,"Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2024.csv",,tahun,tahun,integer,integer,0.0,1,,Tahun (diturunkan dari baris header),kolom KONSTAN (selalu '2024')
-SRC-11,idn_admin0.geojson,,iso2,iso2,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'ID')
-SRC-11,idn_admin0.geojson,,iso3,iso3,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'IDN')
-SRC-11,idn_admin0.geojson,,adm0_name,adm0_name,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'Indonesia')
-SRC-11,idn_admin0.geojson,,adm0_name1,adm0_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin0.geojson,,adm0_name2,adm0_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin0.geojson,,adm0_name3,adm0_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin0.geojson,,adm0_pcode,adm0_pcode,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'ID')
-SRC-11,idn_admin0.geojson,,valid_on,valid_on,date,date,0.0,1,Y,,kolom KONSTAN (selalu '2020-04-01')
-SRC-11,idn_admin0.geojson,,valid_to,valid_to,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin0.geojson,,version,version,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'v01')
-SRC-11,idn_admin0.geojson,,area_sqkm,area_sqkm,numeric,numeric,0.0,1,,,kolom KONSTAN (selalu '1891077.03118032')
-SRC-11,idn_admin0.geojson,,lang,lang,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'en')
-SRC-11,idn_admin0.geojson,,lang1,lang1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin0.geojson,,lang2,lang2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin0.geojson,,lang3,lang3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin0.geojson,,adm0_ref_name,adm0_ref_name,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'Indonesia')
-SRC-11,idn_admin0.geojson,,center_lat,center_lat,numeric,"numeric(10,7)",0.0,1,,,kolom KONSTAN (selalu '0.11511615')
-SRC-11,idn_admin0.geojson,,center_lon,center_lon,numeric,"numeric(10,7)",0.0,1,,,kolom KONSTAN (selalu '113.31613885')
-SRC-11,idn_admin0.geojson,,_geometry_type,geometry_type,text,text,0.0,1,Y,,kolom KONSTAN (selalu 'MultiPolygon')
-SRC-11,idn_admin1.geojson,src_11_adm1,adm1_name,adm1_name,text,text,0.0,34,Y,,
-SRC-11,idn_admin1.geojson,src_11_adm1,adm1_name1,adm1_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,adm1_name2,adm1_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,adm1_name3,adm1_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,adm1_pcode,adm1_pcode,text,text,0.0,34,Y,,
-SRC-11,idn_admin1.geojson,src_11_adm1,adm0_name,adm0_name,text,text,0.0,1,,,kolom KONSTAN (selalu 'Indonesia')
-SRC-11,idn_admin1.geojson,src_11_adm1,adm0_name1,adm0_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,adm0_name2,adm0_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,adm0_name3,adm0_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,adm0_pcode,adm0_pcode,text,text,0.0,1,,,kolom KONSTAN (selalu 'ID')
-SRC-11,idn_admin1.geojson,src_11_adm1,valid_on,valid_on,date,date,0.0,1,,,kolom KONSTAN (selalu '2020-04-01')
-SRC-11,idn_admin1.geojson,src_11_adm1,valid_to,valid_to,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,area_sqkm,area_sqkm,numeric,numeric,0.0,34,,,
-SRC-11,idn_admin1.geojson,src_11_adm1,version,version,text,text,0.0,1,,,kolom KONSTAN (selalu 'v01')
-SRC-11,idn_admin1.geojson,src_11_adm1,lang,lang,text,text,0.0,1,,,kolom KONSTAN (selalu 'en')
-SRC-11,idn_admin1.geojson,src_11_adm1,lang1,lang1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,lang2,lang2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,lang3,lang3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin1.geojson,src_11_adm1,adm1_ref_name,adm1_ref_name,text,text,0.0,34,Y,,
-SRC-11,idn_admin1.geojson,src_11_adm1,center_lat,center_lat,numeric,"numeric(10,7)",0.0,34,,,
-SRC-11,idn_admin1.geojson,src_11_adm1,center_lon,center_lon,numeric,"numeric(10,7)",0.0,34,,,
-SRC-11,idn_admin1.geojson,src_11_adm1,geom_geojson,geom_geojson,geometry_geojson,text,0.0,34,,,
-SRC-11,idn_admin1.geojson,src_11_adm1,_geometry_type,geometry_type,text,text,0.0,1,,,kolom KONSTAN (selalu 'MultiPolygon')
 SRC-11,idn_admin2.geojson,src_11_adm2,adm2_name,adm2_name,text,text,0.0,519,,"Nama kab/kota (awalan Kota; 4 poligon bernama Danau, waduk, hutan)",
 SRC-11,idn_admin2.geojson,src_11_adm2,adm2_name1,adm2_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
 SRC-11,idn_admin2.geojson,src_11_adm2,adm2_name2,adm2_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
@@ -363,121 +297,6 @@ SRC-11,idn_admin2.geojson,src_11_adm2,center_lat,center_lat,numeric,"numeric(10,
 SRC-11,idn_admin2.geojson,src_11_adm2,center_lon,center_lon,numeric,"numeric(10,7)",0.0,522,,,
 SRC-11,idn_admin2.geojson,src_11_adm2,geom_geojson,geom_geojson,geometry_geojson,text,0.0,522,,,
 SRC-11,idn_admin2.geojson,src_11_adm2,_geometry_type,geometry_type,text,text,0.0,2,,,
-SRC-11,idn_admin3.geojson,,adm3_name,adm3_name,text,text,0.0,6679,,,
-SRC-11,idn_admin3.geojson,,adm3_name1,adm3_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm3_name2,adm3_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm3_name3,adm3_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm3_pcode,adm3_pcode,text,text,0.0,7069,Y,,
-SRC-11,idn_admin3.geojson,,adm2_name,adm2_name,text,text,0.0,519,,,
-SRC-11,idn_admin3.geojson,,adm2_name1,adm2_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm2_name2,adm2_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm2_name3,adm2_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm2_pcode,adm2_pcode,text,text,0.0,522,,,
-SRC-11,idn_admin3.geojson,,adm1_name,adm1_name,text,text,0.0,34,,,
-SRC-11,idn_admin3.geojson,,adm1_name1,adm1_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm1_name2,adm1_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm1_name3,adm1_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm1_pcode,adm1_pcode,text,text,0.0,34,,,
-SRC-11,idn_admin3.geojson,,adm0_name,adm0_name,text,text,0.0,1,,,kolom KONSTAN (selalu 'Indonesia')
-SRC-11,idn_admin3.geojson,,adm0_name1,adm0_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm0_name2,adm0_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm0_name3,adm0_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm0_pcode,adm0_pcode,text,text,0.0,1,,,kolom KONSTAN (selalu 'ID')
-SRC-11,idn_admin3.geojson,,valid_on,valid_on,date,date,0.0,1,,,kolom KONSTAN (selalu '2020-04-01')
-SRC-11,idn_admin3.geojson,,valid_to,valid_to,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,area_sqkm,area_sqkm,numeric,numeric,0.0,7069,,,
-SRC-11,idn_admin3.geojson,,version,version,text,text,0.0,1,,,kolom KONSTAN (selalu 'v01')
-SRC-11,idn_admin3.geojson,,lang,lang,text,text,0.0,1,,,kolom KONSTAN (selalu 'en')
-SRC-11,idn_admin3.geojson,,lang1,lang1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,lang2,lang2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,lang3,lang3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin3.geojson,,adm3_ref_name,adm3_ref_name,text,text,0.0,6679,,,
-SRC-11,idn_admin3.geojson,,center_lat,center_lat,numeric,"numeric(10,7)",0.0,7065,,,
-SRC-11,idn_admin3.geojson,,center_lon,center_lon,numeric,"numeric(10,7)",0.0,7069,,,
-SRC-11,idn_admin3.geojson,,_geometry_type,geometry_type,text,text,0.0,2,,,
-SRC-11,idn_admin4.geojson,,adm4_name,adm4_name,text,text,0.0,15141,,,
-SRC-11,idn_admin4.geojson,,adm4_name1,adm4_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm4_name2,adm4_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm4_name3,adm4_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm4_pcode,adm4_pcode,text,text,0.0,20000,Y,,
-SRC-11,idn_admin4.geojson,,adm3_name,adm3_name,text,text,0.0,5717,,,
-SRC-11,idn_admin4.geojson,,adm3_name1,adm3_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm3_name2,adm3_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm3_name3,adm3_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm3_pcode,adm3_pcode,text,text,0.0,6023,,,
-SRC-11,idn_admin4.geojson,,adm2_name,adm2_name,text,text,0.0,512,,,
-SRC-11,idn_admin4.geojson,,adm2_name1,adm2_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm2_name2,adm2_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm2_name3,adm2_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm2_pcode,adm2_pcode,text,text,0.0,515,,,
-SRC-11,idn_admin4.geojson,,adm1_name,adm1_name,text,text,0.0,34,,,
-SRC-11,idn_admin4.geojson,,adm1_name1,adm1_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm1_name2,adm1_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm1_name3,adm1_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm1_pcode,adm1_pcode,text,text,0.0,34,,,
-SRC-11,idn_admin4.geojson,,adm0_name,adm0_name,text,text,0.0,1,,,kolom KONSTAN (selalu 'Indonesia')
-SRC-11,idn_admin4.geojson,,adm0_name1,adm0_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm0_name2,adm0_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm0_name3,adm0_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm0_pcode,adm0_pcode,text,text,0.0,1,,,kolom KONSTAN (selalu 'ID')
-SRC-11,idn_admin4.geojson,,valid_on,valid_on,date,date,0.0,1,,,kolom KONSTAN (selalu '2020-04-01')
-SRC-11,idn_admin4.geojson,,valid_to,valid_to,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,area_sqkm,area_sqkm,numeric,numeric,0.0,20000,,,NILAI EKSTREM: min 6.029e-05 / maks 3363.81 vs p01-p99 = 0.200695..280.156
-SRC-11,idn_admin4.geojson,,version,version,text,text,0.0,1,,,kolom KONSTAN (selalu 'v01')
-SRC-11,idn_admin4.geojson,,lang,lang,text,text,0.0,1,,,kolom KONSTAN (selalu 'en')
-SRC-11,idn_admin4.geojson,,lang1,lang1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,lang2,lang2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,lang3,lang3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_admin4.geojson,,adm4_ref_name,adm4_ref_name,text,text,0.0,15141,,,
-SRC-11,idn_admin4.geojson,,center_lat,center_lat,numeric,"numeric(10,7)",0.0,19977,,,
-SRC-11,idn_admin4.geojson,,center_lon,center_lon,numeric,"numeric(10,7)",0.0,20000,,,
-SRC-11,idn_admin4.geojson,,_geometry_type,geometry_type,text,text,0.0,2,,,
-SRC-11,idn_adminlines.geojson,,adm_level,adm_level,integer,integer,0.0,5,,,
-SRC-11,idn_adminlines.geojson,,name,name,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminlines.geojson,,valid_on,valid_on,date,date,0.0,1,,,kolom KONSTAN (selalu '2020-04-01')
-SRC-11,idn_adminlines.geojson,,valid_to,valid_to,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminlines.geojson,,version,version,text,text,0.0,1,,,kolom KONSTAN (selalu 'v01')
-SRC-11,idn_adminlines.geojson,,right_pcod,right_pcod,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminlines.geojson,,left_pcod,left_pcod,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminlines.geojson,,_geometry_type,geometry_type,text,text,0.0,1,,,kolom KONSTAN (selalu 'LineString')
-SRC-11,idn_adminpoints.geojson,,admin_level,admin_level,integer,integer,0.0,5,,,
-SRC-11,idn_adminpoints.geojson,,name,name,text,text,0.0,23479,,,
-SRC-11,idn_adminpoints.geojson,,name1,name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,name2,name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,name3,name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm0_pcode,adm0_pcode,text,text,0.0,1,,,kolom KONSTAN (selalu 'ID')
-SRC-11,idn_adminpoints.geojson,,adm0_name,adm0_name,text,text,0.0,1,,,kolom KONSTAN (selalu 'Indonesia')
-SRC-11,idn_adminpoints.geojson,,valid_on,valid_on,date,date,0.0,1,,,kolom KONSTAN (selalu '2020-04-01')
-SRC-11,idn_adminpoints.geojson,,valid_to,valid_to,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,area_sqkm,area_sqkm,numeric,numeric,0.0,30589,,,NILAI EKSTREM: min 6.029e-05 / maks 1.89108e+06 vs p01-p99 = 0.246809..2697.88
-SRC-11,idn_adminpoints.geojson,,version,version,text,text,0.0,1,,,kolom KONSTAN (selalu 'v01')
-SRC-11,idn_adminpoints.geojson,,lang,lang,text,text,0.0,1,,,kolom KONSTAN (selalu 'en')
-SRC-11,idn_adminpoints.geojson,,lang1,lang1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,lang2,lang2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,lang3,lang3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,y_coord,y_coord,numeric,numeric,0.0,30480,,,
-SRC-11,idn_adminpoints.geojson,,x_coord,x_coord,numeric,numeric,0.0,30551,,,
-SRC-11,idn_adminpoints.geojson,,adm1_pcode,adm1_pcode,text,text,0.0,34,,,
-SRC-11,idn_adminpoints.geojson,,adm1_name,adm1_name,text,text,0.0,34,,,
-SRC-11,idn_adminpoints.geojson,,adm1_name1,adm1_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm1_name2,adm1_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm1_name3,adm1_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm2_pcode,adm2_pcode,text,text,0.1,522,,,
-SRC-11,idn_adminpoints.geojson,,adm2_name,adm2_name,text,text,0.1,519,,,
-SRC-11,idn_adminpoints.geojson,,adm2_name1,adm2_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm2_name2,adm2_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm2_name3,adm2_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm3_pcode,adm3_pcode,text,text,1.8,7069,,,
-SRC-11,idn_adminpoints.geojson,,adm3_name,adm3_name,text,text,1.8,6679,,,
-SRC-11,idn_adminpoints.geojson,,adm3_name1,adm3_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm3_name2,adm3_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm3_name3,adm3_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm4_pcode,adm4_pcode,text,text,24.9,23000,,,
-SRC-11,idn_adminpoints.geojson,,adm4_name,adm4_name,text,text,24.9,17386,,,
-SRC-11,idn_adminpoints.geojson,,adm4_name1,adm4_name1,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm4_name2,adm4_name2,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,adm4_name3,adm4_name3,empty,text,100.0,0,,,Kolom kosong seluruhnya.
-SRC-11,idn_adminpoints.geojson,,_geometry_type,geometry_type,text,text,0.0,1,,,kolom KONSTAN (selalu 'Point')
 SRC-12,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2022.csv",src_12_penduduk_provinsi,Provinsi,provinsi,text,text,0.0,34,Y,Nama provinsi,
 SRC-12,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2022.csv",src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),jumlah_penduduk_ribu,numeric,numeric,0.0,34,,Jumlah penduduk (ribu jiwa),
 SRC-12,"Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2022.csv",src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,laju_pertumbuhan_penduduk_per_tahun,numeric,numeric,0.0,29,,Laju pertumbuhan penduduk per tahun (%),

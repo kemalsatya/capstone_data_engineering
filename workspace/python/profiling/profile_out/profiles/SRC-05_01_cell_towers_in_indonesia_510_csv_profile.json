@@ -4,17 +4,19 @@
   "file_name": "Cell Towers in Indonesia 510.csv",
   "name": "cell_towers_in_indonesia_510",
   "table_hint": "opencellid",
-  "path": "/config/workspace/data/Sumber Data/SRC-05/Cell Towers in Indonesia 510.csv",
-  "size_bytes": 5189809,
-  "sha256": "1318b1445759e2301a4c706b7421475442e47e6766c87b7203841e14c50a1e4e",
-  "total_rows": 66059,
-  "profiled_rows": 66059,
+  "path": "..\\..\\data\\Sumber Data\\SRC-05\\Cell Towers in Indonesia 510.csv",
+  "size_bytes": 5071041,
+  "sha256": "cbbede29a721eb4cbccc3f4792b8a6492d062d4ee16cad0e1127cf530fed1fe8",
+  "total_rows": 64534,
+  "profiled_rows": 64534,
   "n_columns": 14,
   "full_row_duplicates": 0,
   "meta": {
     "format": "csv",
     "reader": "csv",
-    "notes": [],
+    "notes": [
+      "File tanpa baris header; nama kolom standar OpenCelliD dipakai."
+    ],
     "encoding": "utf-8-sig",
     "delimiter": ",",
     "sheet": null,
@@ -32,8 +34,8 @@
       "min": null,
       "max": null,
       "examples": [
-        "LTE (61862)",
-        "GSM (2331)",
+        "LTE (60529)",
+        "GSM (2139)",
         "UMTS (1863)",
         "NR (3)"
       ],
@@ -55,7 +57,7 @@
       "min": 510,
       "max": 510,
       "examples": [
-        "510 (66059)"
+        "510 (64534)"
       ],
       "warnings": [
         "kolom KONSTAN (selalu '510')"
@@ -81,14 +83,14 @@
       "min": 1,
       "max": 89,
       "examples": [
-        "10 (31226)",
-        "1 (17492)",
-        "11 (13808)",
-        "89 (1676)",
-        "9 (1284)",
-        "21 (549)",
-        "22 (13)",
-        "28 (11)"
+        "10 (30191)",
+        "1 (17410)",
+        "11 (13457)",
+        "89 (1733)",
+        "9 (1279)",
+        "21 (443)",
+        "28 (11)",
+        "22 (10)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -108,7 +110,7 @@
       "null_pct": 0.0,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 1462,
+      "distinct": 1419,
       "min": 447,
       "max": 65272,
       "examples": [
@@ -134,13 +136,13 @@
       "null_pct": 0.0,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 63770,
+      "distinct": 62458,
       "min": 1,
       "max": 268277260,
       "examples": [
-        "104990981",
-        "104991237",
-        "104975110"
+        "104991236",
+        "107547908",
+        "107570693"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -148,9 +150,9 @@
       "years": null,
       "definition": "Cell ID",
       "q": {
-        "p01": 28465.2,
-        "p50": 87123733.0,
-        "p99": 206178325.42
+        "p01": 28504.33,
+        "p50": 87121435.0,
+        "p99": 206178375.67
       },
       "target_name": "cell"
     },
@@ -164,8 +166,8 @@
       "min": -1,
       "max": 0,
       "examples": [
-        "-1 (59445)",
-        "0 (6614)"
+        "-1 (58325)",
+        "0 (6209)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -185,13 +187,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric(10,7)",
-      "distinct": 27876,
-      "min": 95.3638,
+      "distinct": 27115,
+      "min": 95.3205,
       "max": 140.7077,
       "examples": [
-        "106.8322",
-        "106.829",
-        "106.8381"
+        "106.8303",
+        "106.8178",
+        "106.817"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -199,9 +201,9 @@
       "years": null,
       "definition": "Bujur perkiraan sel",
       "q": {
-        "p01": 98.849958,
-        "p50": 107.3594,
-        "p99": 119.524842
+        "p01": 98.803526,
+        "p50": 107.3707,
+        "p99": 119.4882
       },
       "target_name": "lon"
     },
@@ -211,13 +213,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric(10,7)",
-      "distinct": 20981,
+      "distinct": 20422,
       "min": -10.893,
-      "max": 5.5869,
+      "max": 5.8861,
       "examples": [
-        "-6.1869",
-        "-6.188",
-        "-6.1823"
+        "-6.187",
+        "-6.1543",
+        "-6.1504"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -225,9 +227,9 @@
       "years": null,
       "definition": "Lintang perkiraan sel",
       "q": {
-        "p01": -8.739242,
-        "p50": -6.3353,
-        "p99": 3.3467
+        "p01": -8.740167,
+        "p50": -6.3418,
+        "p99": 3.4333339999999994
       },
       "target_name": "lat"
     },
@@ -237,13 +239,13 @@
       "null_pct": 0.0,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 2914,
+      "distinct": 2771,
       "min": 500,
-      "max": 30714,
+      "max": 29535,
       "examples": [
-        "7988",
-        "768",
-        "9950"
+        "3152",
+        "717",
+        "7953"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -253,7 +255,7 @@
       "q": {
         "p01": 500.0,
         "p50": 1000.0,
-        "p99": 4768.299999999974
+        "p99": 4460.359999999986
       },
       "target_name": "range"
     },
@@ -267,9 +269,9 @@
       "min": 1,
       "max": 51,
       "examples": [
-        "50",
         "45",
-        "46"
+        "46",
+        "50"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -279,7 +281,7 @@
       "q": {
         "p01": 1.0,
         "p50": 5.0,
-        "p99": 47.0
+        "p99": 46.0
       },
       "target_name": "samples"
     },
@@ -293,7 +295,7 @@
       "min": 1,
       "max": 1,
       "examples": [
-        "1 (66059)"
+        "1 (64534)"
       ],
       "warnings": [
         "kolom KONSTAN (selalu '1')"
@@ -315,9 +317,9 @@
       "null_pct": 0.0,
       "type": "epoch_seconds",
       "pg_type": "timestamptz",
-      "distinct": 53486,
+      "distinct": 52055,
       "min": "2015-03-12T07:51:33",
-      "max": "2026-11-10T19:50:47",
+      "max": "2026-11-25T11:38:39",
       "examples": [
         "1446551984",
         "1447313858",
@@ -327,18 +329,18 @@
       "candidate_key": false,
       "hint": "epoch detik; to_timestamp(kolom)",
       "years": {
-        "2015": 30,
-        "2016": 614,
-        "2017": 476,
-        "2018": 180,
-        "2019": 129,
-        "2020": 18,
-        "2021": 74,
-        "2022": 609,
-        "2023": 439,
-        "2024": 845,
-        "2025": 27676,
-        "2026": 34969
+        "2015": 21,
+        "2016": 590,
+        "2017": 454,
+        "2018": 178,
+        "2019": 128,
+        "2020": 11,
+        "2021": 15,
+        "2022": 570,
+        "2023": 391,
+        "2024": 820,
+        "2025": 25870,
+        "2026": 35486
       },
       "definition": "Waktu data pertama dibuat (epoch detik)",
       "q": null,
@@ -350,20 +352,20 @@
       "null_pct": 0.0,
       "type": "epoch_seconds",
       "pg_type": "timestamptz",
-      "distinct": 16611,
-      "min": "2025-05-11T08:35:25",
-      "max": "2026-11-10T19:50:47",
+      "distinct": 16082,
+      "min": "2025-05-27T01:45:00",
+      "max": "2026-11-25T11:38:39",
       "examples": [
-        "1747378621",
-        "1747387201",
-        "1747988701"
+        "1754484241",
+        "1755607261",
+        "1754841182"
       ],
       "warnings": [],
       "candidate_key": false,
       "hint": "epoch detik; to_timestamp(kolom)",
       "years": {
-        "2025": 24268,
-        "2026": 41791
+        "2025": 22152,
+        "2026": 42382
       },
       "definition": "Waktu data terakhir diperbarui (epoch detik)",
       "q": null,
@@ -379,7 +381,7 @@
       "min": 0,
       "max": 0,
       "examples": [
-        "0 (66059)"
+        "0 (64534)"
       ],
       "warnings": [
         "kolom KONSTAN (selalu '0')"
@@ -416,7 +418,7 @@
       "label": "radius > 0 m",
       "target": "range",
       "rule": "1 <= range <= 100000",
-      "n_valid": 66059,
+      "n_valid": 64534,
       "n_viol": 0,
       "examples": []
     },
@@ -424,7 +426,7 @@
       "label": "sampel >= 1",
       "target": "samples",
       "rule": "1 <= samples <= +inf",
-      "n_valid": 66059,
+      "n_valid": 64534,
       "n_viol": 0,
       "examples": []
     }
@@ -433,7 +435,7 @@
     "point": {
       "lat_col": "lat",
       "lon_col": "lon",
-      "valid": 66059,
+      "valid": 64534,
       "outside": 0,
       "swapped": 0
     }
@@ -449,7 +451,7 @@
       "cell"
     ]
   ],
-  "elapsed": 1.8,
+  "elapsed": 1.7,
   "from_zip": null,
   "spec_defs": {
     "radio": "Teknologi radio (GSM, UMTS, LTE, NR)",

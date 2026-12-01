@@ -4,7 +4,7 @@
   "file_name": "BMKG_Earthquake_Catalog.csv",
   "name": "bmkg_earthquake_catalog",
   "table_hint": "bmkg_gempa",
-  "path": "/config/workspace/data/Sumber Data/SRC-01/BMKG_Earthquake_Catalog.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-01\\BMKG_Earthquake_Catalog.csv",
   "size_bytes": 18974206,
   "sha256": "113afb060675f8d90e9ec3f4bcc8490a25aead2135a7a3636423a80143cf18c8",
   "total_rows": 217807,
@@ -377,7 +377,7 @@
       "Event ID"
     ]
   ],
-  "elapsed": 6.9,
+  "elapsed": 6.6,
   "from_zip": null,
   "spec_defs": {
     "No": "Nomor urut baris pada katalog sumber (tidak berurutan penuh; bukan kunci)",

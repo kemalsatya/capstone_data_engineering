@@ -7,7 +7,7 @@
 | # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | column_name | column_name | text | text | 0.0% | 45 |  |  | bps_kabkota_code (1); kabkota_name (1); prov_name (1); shapeName (1);… |  | panjang 8-24; KANDIDAT KUNCI |
-| 2 | type_unit | type_unit | text | text | 0.0% | 16 |  |  | float, percent (14); boolean (7); categorical (3); text (3); float, m… |  | panjang 4-41 |
+| 2 | type_unit | type_unit | text | text | 0.0% | 16 |  |  | float, percent (14); boolean (7); text (3); categorical (3); float, m… |  | panjang 4-41 |
 | 3 | group | group_col | text | text | 0.0% | 12 |  |  | land cover (11); socioeconomic (6); data-quality flag (6); weather (5… |  | panjang 4-23 |
 | 4 | description | description | text | text | 0.0% | 43 |  |  | True if the zonal-statistics pull returned no valid pixels for this d… |  | panjang 28-323 |
 

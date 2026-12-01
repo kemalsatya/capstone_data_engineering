@@ -4,9 +4,9 @@
   "file_name": "Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2023.csv",
   "name": "penduduk_laju_pertumbuhan_pe",
   "table_hint": "penduduk_provinsi",
-  "path": "/config/workspace/data/Sumber Data/SRC-12/Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2023.csv",
-  "size_bytes": 2385,
-  "sha256": "7a45da04a5a7c7ea24efff8dca66e5ef16d84847d8da3dcfbcd4674f6220bffe",
+  "path": "..\\..\\data\\Sumber Data\\SRC-12\\Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2023.csv",
+  "size_bytes": 1671,
+  "sha256": "d9dea6b42d545b76f5e39ccd953fd22dc8322cb6f0bd50c7ee42fd365b303eef",
   "total_rows": 38,
   "profiled_rows": 38,
   "n_columns": 7,
@@ -17,7 +17,6 @@
     "notes": [
       "Kolom tahun diturunkan dari nama file (2023).",
       "1 baris total nasional (INDONESIA) dilewati; bukan data wilayah.",
-      "2 baris catatan kaki setelah tabel diabaikan (mis. '1 Hasil Proyeksi Penduduk Indonesia 2020-2050 Hasil Sensus Penduduk 2020 (Pertengahan tahun/Juni)/Indonesia Po').",
       "Header memakai baris 1; data baris 2-40."
     ],
     "encoding": null,
@@ -152,12 +151,12 @@
       "examples": [
         "... (4)",
         "101 (2)",
-        "212 (1)",
         "96 (1)",
-        "74 (1)",
+        "212 (1)",
         "137 (1)",
-        "104 (1)",
-        "277 (1)"
+        "74 (1)",
+        "75 (1)",
+        "104 (1)"
       ],
       "warnings": [
         "4 nilai berupa token kosong ('...') - jadikan NULL di staging"

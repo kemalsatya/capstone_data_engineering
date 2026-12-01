@@ -4,7 +4,7 @@
   "file_name": "climate_data.csv",
   "name": "climate_data",
   "table_hint": "iklim_harian",
-  "path": "/config/workspace/data/Sumber Data/SRC-03/climate_data.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-03\\climate_data.csv",
   "size_bytes": 35844405,
   "sha256": "27d07d8b92824d4619bbb835d4f5464e4d57971735d2df1890ab6e3ffa7f5f9b",
   "total_rows": 589265,
@@ -519,7 +519,7 @@
       "date"
     ]
   ],
-  "elapsed": 19.1,
+  "elapsed": 20.1,
   "from_zip": null,
   "spec_defs": {
     "date": "Tanggal pengamatan (dd-mm-yyyy)",

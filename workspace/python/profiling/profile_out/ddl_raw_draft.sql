@@ -574,7 +574,7 @@ CREATE TABLE IF NOT EXISTS raw.src_09_pop_isp (
     source text,
     PRIMARY KEY (_batch_id, _src_file, _row_no)
 );
-COMMENT ON TABLE raw.src_09_pop_isp IS 'SRC-09 sebaran_point_of_presence_po; contoh file sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv';
+COMMENT ON TABLE raw.src_09_pop_isp IS 'SRC-09 sebaran_point_of_presence_po; contoh file sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv';
 COMMENT ON COLUMN raw.src_09_pop_isp.provinsi IS 'sumber: Provinsi';
 COMMENT ON COLUMN raw.src_09_pop_isp.sebaran_pop_isp IS 'sumber: Sebaran PoP ISP';
 COMMENT ON COLUMN raw.src_09_pop_isp.tahun IS 'sumber: Tahun';

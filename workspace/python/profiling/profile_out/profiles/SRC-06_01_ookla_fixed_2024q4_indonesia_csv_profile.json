@@ -4,11 +4,11 @@
   "file_name": "ookla_fixed_2024q4_indonesia.csv",
   "name": "ookla_fixed_2024q4_indonesia",
   "table_hint": "ookla_tiles",
-  "path": "/config/workspace/data/Sumber Data/SRC-06/ookla_fixed_2024q4_indonesia.csv",
-  "size_bytes": 70046037,
-  "sha256": "ba287a289176479346c35099a145ebd27fddeae13d982ddbb301087bdb4e8bb8",
-  "total_rows": 229305,
-  "profiled_rows": 229305,
+  "path": "..\\..\\data\\Sumber Data\\SRC-06\\ookla_fixed_2024q4_indonesia.csv",
+  "size_bytes": 72131391,
+  "sha256": "98fe8473199de1425e8f4e409097a82ed6e3bff09217ef06e702cf3a059673b0",
+  "total_rows": 236268,
+  "profiled_rows": 236268,
   "n_columns": 16,
   "full_row_duplicates": 0,
   "meta": {
@@ -28,13 +28,13 @@
       "null_pct": 0.0,
       "type": "text",
       "pg_type": "text",
-      "distinct": 229305,
-      "min": "1322203332110310",
-      "max": "3110032002211031",
+      "distinct": 236268,
+      "min": "1322203331332002",
+      "max": "3110032021000133",
       "examples": [
+        "1322203331332002",
         "1322203332110310",
-        "1322203332112331",
-        "1322203332113221"
+        "1322203332112331"
       ],
       "warnings": [
         "ID numerik 16 digit - simpan sebagai text (hindari kehilangan presisi)"
@@ -52,13 +52,13 @@
       "null_pct": 0.0,
       "type": "geometry_wkt",
       "pg_type": "text",
-      "distinct": 229305,
+      "distinct": 236268,
       "min": null,
       "max": null,
       "examples": [
+        "POLYGON((95.537109375 6.00399623358661, 95.5426025390625 6.00399623358661, 95.5426025390625 5.99853317432933, 95.537109375 5.99853317432933, 95.537109375 6.00399623358661))",
         "POLYGON((95.218505859375 5.94389957942559, 95.2239990234375 5.94389957942559, 95.2239990234375 5.938435920783, 95.218505859375 5.938435920783, 95.218505859375 5.94389957942559))",
-        "POLYGON((95.2239990234375 5.88926056013393, 95.2294921875 5.88926056013393, 95.2294921875 5.88379636175571, 95.2239990234375 5.88379636175571, 95.2239990234375 5.88926056013393))",
-        "POLYGON((95.2349853515625 5.88926056013393, 95.240478515625 5.88926056013393, 95.240478515625 5.88379636175571, 95.2349853515625 5.88379636175571, 95.2349853515625 5.88926056013393))"
+        "POLYGON((95.2239990234375 5.88926056013393, 95.2294921875 5.88926056013393, 95.2294921875 5.88379636175571, 95.2239990234375 5.88379636175571, 95.2239990234375 5.88926056013393))"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -74,13 +74,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric",
-      "distinct": 6835,
+      "distinct": 6871,
       "min": 95.2213,
-      "max": 141.0013,
+      "max": 141.4352,
       "examples": [
+        "95.5399",
         "95.22130000000001",
-        "95.22670000000001",
-        "95.2377"
+        "95.22670000000001"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -88,9 +88,9 @@
       "years": null,
       "definition": "Bujur centroid tile",
       "q": {
-        "p01": 97.7646,
-        "p50": 110.1077,
-        "p99": 130.32215999999994
+        "p01": 97.8085,
+        "p50": 110.1022,
+        "p99": 129.92710000000002
       },
       "target_name": "tile_x"
     },
@@ -100,13 +100,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric",
-      "distinct": 2913,
-      "min": -10.9385,
-      "max": 5.995800000000001,
+      "distinct": 3006,
+      "min": -11.4073,
+      "max": 6.4982,
       "examples": [
+        "6.0013",
         "5.9412",
-        "5.8865",
-        "5.8811"
+        "5.8865"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -114,9 +114,9 @@
       "years": null,
       "definition": "Lintang centroid tile",
       "q": {
-        "p01": -8.6815,
-        "p50": -6.3617,
-        "p99": 5.788199999999999
+        "p01": -8.6761,
+        "p50": -6.285299999999999,
+        "p99": 6.3235
       },
       "target_name": "tile_y"
     },
@@ -126,13 +126,13 @@
       "null_pct": 0.0,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 97221,
+      "distinct": 101244,
       "min": 6,
-      "max": 1065596,
+      "max": 1182832,
       "examples": [
+        "3077",
         "18472",
-        "248239",
-        "6331"
+        "248239"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -140,9 +140,9 @@
       "years": null,
       "definition": "Rata-rata kecepatan unduh (kbps)",
       "q": {
-        "p01": 1394.04,
-        "p50": 25471.0,
-        "p99": 355587.35999999964
+        "p01": 1402.0,
+        "p50": 26197.0,
+        "p99": 371652.24999999965
       },
       "target_name": "avg_d_kbps"
     },
@@ -152,13 +152,13 @@
       "null_pct": 0.0,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 78614,
+      "distinct": 81277,
       "min": 1,
-      "max": 964945,
+      "max": 995015,
       "examples": [
+        "528",
         "7791",
-        "16439",
-        "1072"
+        "16439"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -166,9 +166,9 @@
       "years": null,
       "definition": "Rata-rata kecepatan unggah (kbps)",
       "q": {
-        "p01": 858.0,
-        "p50": 17821.0,
-        "p99": 201938.35999999946
+        "p01": 857.0,
+        "p50": 18285.0,
+        "p99": 219962.8199999993
       },
       "target_name": "avg_u_kbps"
     },
@@ -178,41 +178,41 @@
       "null_pct": 0.0,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 608,
+      "distinct": 618,
       "min": 0,
       "max": 1924,
       "examples": [
+        "82",
         "68",
-        "207",
-        "5"
+        "207"
       ],
       "warnings": [
-        "NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 2..125"
+        "NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 3..127"
       ],
       "candidate_key": false,
       "hint": null,
       "years": null,
       "definition": "Rata-rata latensi (ms)",
       "q": {
-        "p01": 2.0,
+        "p01": 3.0,
         "p50": 12.0,
-        "p99": 125.0
+        "p99": 127.0
       },
       "target_name": "avg_lat_ms"
     },
     {
       "name": "avg_lat_down_ms",
-      "nulls": 1526,
-      "null_pct": 0.66548919561283,
+      "nulls": 1579,
+      "null_pct": 0.6683088695887721,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 3766,
+      "distinct": 3823,
       "min": 2,
-      "max": 9721,
+      "max": 9991,
       "examples": [
+        "1285",
         "180",
-        "477",
-        "715"
+        "477"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -220,25 +220,25 @@
       "years": null,
       "definition": "Latensi saat unduh (ms)",
       "q": {
-        "p01": 17.0,
-        "p50": 261.0,
-        "p99": 2312.0
+        "p01": 16.0,
+        "p50": 260.0,
+        "p99": 2331.1199999999953
       },
       "target_name": "avg_lat_down_ms"
     },
     {
       "name": "avg_lat_up_ms",
-      "nulls": 1378,
-      "null_pct": 0.6009463378469724,
+      "nulls": 1420,
+      "null_pct": 0.6010124096365145,
       "type": "integer",
       "pg_type": "integer",
-      "distinct": 5160,
+      "distinct": 5190,
       "min": 2,
       "max": 9971,
       "examples": [
+        "420",
         "732",
-        "465",
-        "4851"
+        "465"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -247,8 +247,8 @@
       "definition": "Latensi saat unggah (ms)",
       "q": {
         "p01": 11.0,
-        "p50": 353.0,
-        "p99": 3673.0
+        "p50": 349.0,
+        "p99": 3669.0
       },
       "target_name": "avg_lat_up_ms"
     },
@@ -267,7 +267,7 @@
         "2"
       ],
       "warnings": [
-        "NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..294"
+        "NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..290"
       ],
       "candidate_key": false,
       "hint": null,
@@ -276,7 +276,7 @@
       "q": {
         "p01": 1.0,
         "p50": 5.0,
-        "p99": 294.0
+        "p99": 290.0
       },
       "target_name": "tests"
     },
@@ -295,7 +295,7 @@
         "2"
       ],
       "warnings": [
-        "NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..85"
+        "NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..84"
       ],
       "candidate_key": false,
       "hint": null,
@@ -304,7 +304,7 @@
       "q": {
         "p01": 1.0,
         "p50": 2.0,
-        "p99": 85.0
+        "p99": 84.0
       },
       "target_name": "devices"
     },
@@ -318,7 +318,7 @@
       "min": 4,
       "max": 4,
       "examples": [
-        "4 (229305)"
+        "4 (236268)"
       ],
       "warnings": [
         "kolom KONSTAN (selalu '4')"
@@ -344,7 +344,7 @@
       "min": null,
       "max": null,
       "examples": [
-        "fixed (229305)"
+        "fixed (236268)"
       ],
       "warnings": [
         "kolom KONSTAN (selalu 'fixed')"
@@ -366,7 +366,7 @@
       "min": 2024,
       "max": 2024,
       "examples": [
-        "2024 (229305)"
+        "2024 (236268)"
       ],
       "warnings": [
         "kolom KONSTAN (selalu '2024')"
@@ -374,7 +374,7 @@
       "candidate_key": false,
       "hint": "tahun",
       "years": {
-        "2024": 229305
+        "2024": 236268
       },
       "definition": "Tahun",
       "q": {
@@ -390,13 +390,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric(10,7)",
-      "distinct": 6835,
+      "distinct": 6871,
       "min": 95.218505859375,
-      "max": 140.99853515625,
+      "max": 141.432495117188,
       "examples": [
+        "95.537109375",
         "95.218505859375",
-        "95.2239990234375",
-        "95.2349853515625"
+        "95.2239990234375"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -404,9 +404,9 @@
       "years": null,
       "definition": "Bujur sudut barat laut tile",
       "q": {
-        "p01": 97.7618408203125,
-        "p50": 110.10498046875,
-        "p99": 130.3193847656249
+        "p01": 97.8057861328125,
+        "p50": 110.099487304688,
+        "p99": 129.92431640625
       },
       "target_name": "lon"
     },
@@ -416,13 +416,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric(10,7)",
-      "distinct": 2913,
-      "min": -10.935798432254,
-      "max": 5.99853317432933,
+      "distinct": 3006,
+      "min": -11.4046488416185,
+      "max": 6.50089913799596,
       "examples": [
+        "6.00399623358661",
         "5.94389957942559",
-        "5.88926056013393",
-        "5.88379636175571"
+        "5.88926056013393"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -430,9 +430,9 @@
       "years": null,
       "definition": "Lintang sudut barat laut tile",
       "q": {
-        "p01": -8.67877869236306,
-        "p50": -6.35897532723566,
-        "p99": 5.79089681287196
+        "p01": -8.67334838661868,
+        "p50": -6.28253852692638,
+        "p99": 6.32621808201486
       },
       "target_name": "lat"
     }
@@ -454,7 +454,7 @@
       "label": "kecepatan > 0",
       "target": "avg_d_kbps",
       "rule": "1 <= avg_d_kbps <= +inf",
-      "n_valid": 229305,
+      "n_valid": 236268,
       "n_viol": 0,
       "examples": []
     },
@@ -462,7 +462,7 @@
       "label": "kecepatan > 0",
       "target": "avg_u_kbps",
       "rule": "1 <= avg_u_kbps <= +inf",
-      "n_valid": 229305,
+      "n_valid": 236268,
       "n_viol": 0,
       "examples": []
     },
@@ -470,7 +470,7 @@
       "label": "jumlah >= 1",
       "target": "tests",
       "rule": "1 <= tests <= +inf",
-      "n_valid": 229305,
+      "n_valid": 236268,
       "n_viol": 0,
       "examples": []
     },
@@ -478,7 +478,7 @@
       "label": "jumlah >= 1",
       "target": "devices",
       "rule": "1 <= devices <= +inf",
-      "n_valid": 229305,
+      "n_valid": 236268,
       "n_viol": 0,
       "examples": []
     },
@@ -486,7 +486,7 @@
       "label": "latensi >= 0",
       "target": "avg_lat_ms",
       "rule": "0 <= avg_lat_ms <= +inf",
-      "n_valid": 229305,
+      "n_valid": 236268,
       "n_viol": 0,
       "examples": []
     }
@@ -495,14 +495,14 @@
     "point": {
       "lat_col": "tile_y",
       "lon_col": "tile_x",
-      "valid": 229305,
+      "valid": 236268,
       "outside": 0,
       "swapped": 0
     },
     "wkt": {
       "col": "tile",
       "valid": 3000,
-      "outside": 0
+      "outside": 17
     }
   },
   "role": null,
@@ -513,7 +513,7 @@
       "quadkey"
     ]
   ],
-  "elapsed": 8.2,
+  "elapsed": 8.9,
   "from_zip": null,
   "spec_defs": {
     "quadkey": "ID tile (quadkey zoom 16); WAJIB text",

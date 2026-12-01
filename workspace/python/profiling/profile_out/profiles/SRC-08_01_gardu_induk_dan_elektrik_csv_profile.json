@@ -4,11 +4,11 @@
   "file_name": "Gardu Induk dan Elektrik.csv",
   "name": "gardu_induk_dan_elektrik",
   "table_hint": "osm_gardu",
-  "path": "/config/workspace/data/Sumber Data/SRC-08/Gardu Induk dan Elektrik.csv",
-  "size_bytes": 716359,
-  "sha256": "53c62cea0e1694a068625cb23a268863a365014764e213e709e4f6e9cfb226dc",
-  "total_rows": 2821,
-  "profiled_rows": 2821,
+  "path": "..\\..\\data\\Sumber Data\\SRC-08\\Gardu Induk dan Elektrik.csv",
+  "size_bytes": 720104,
+  "sha256": "a8f597d8fc53d08f5bc57a56964fac25ffe4576fb5696c49c72d4d69f8156eaa",
+  "total_rows": 2823,
+  "profiled_rows": 2823,
   "n_columns": 75,
   "full_row_duplicates": 0,
   "meta": {
@@ -28,13 +28,13 @@
       "null_pct": 0.0,
       "type": "text",
       "pg_type": "text",
-      "distinct": 2821,
+      "distinct": 2823,
       "min": null,
       "max": null,
       "examples": [
-        "relation/8162884",
-        "relation/17905075",
-        "relation/18678451"
+        "node/1384091927",
+        "node/1588591974",
+        "node/1743289266"
       ],
       "warnings": [],
       "candidate_key": true,
@@ -50,13 +50,13 @@
       "null_pct": 0.0,
       "type": "text",
       "pg_type": "text",
-      "distinct": 2821,
+      "distinct": 2823,
       "min": null,
       "max": null,
       "examples": [
-        "relation/8162884",
-        "relation/17905075",
-        "relation/18678451"
+        "node/1384091927",
+        "node/1588591974",
+        "node/1743289266"
       ],
       "warnings": [],
       "candidate_key": true,
@@ -68,8 +68,8 @@
     },
     {
       "name": "M:hazard_prone",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "boolean",
       "pg_type": "boolean",
       "distinct": 1,
@@ -88,8 +88,8 @@
     },
     {
       "name": "access:roof",
-      "nulls": 2778,
-      "null_pct": 98.47571783055653,
+      "nulls": 2780,
+      "null_pct": 98.47679773290825,
       "type": "boolean",
       "pg_type": "boolean",
       "distinct": 2,
@@ -109,8 +109,8 @@
     },
     {
       "name": "addr:city",
-      "nulls": 1367,
-      "null_pct": 48.45799361928394,
+      "nulls": 1369,
+      "null_pct": 48.49450938717676,
       "type": "text",
       "pg_type": "text",
       "distinct": 12,
@@ -120,11 +120,11 @@
         "DKI Jakarta (1407)",
         "Semarang (29)",
         "Surabaya (9)",
+        "Kulon Progo (1)",
+        "Pandeglang (1)",
         "Lhokseumawe (1)",
         "Ciamis (1)",
-        "Tangerang Selatan (1)",
-        "Kendari (1)",
-        "Lampung Barat (1)"
+        "Tangerang Selatan (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -136,8 +136,8 @@
     },
     {
       "name": "addr:country",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -156,17 +156,17 @@
     },
     {
       "name": "addr:full",
-      "nulls": 1592,
-      "null_pct": 56.43388869195321,
+      "nulls": 1594,
+      "null_pct": 56.46475380800567,
       "type": "text",
       "pg_type": "text",
       "distinct": 1109,
       "min": null,
       "max": null,
       "examples": [
-        "Jalan Sisingamangaraja",
-        "Jalan Yos Sudarso No.1",
-        "Jalan Plumpang Semper"
+        "Jalan Dermaga Muara Angke",
+        "Jalan Pluit Karang Asri I",
+        "Jalan Ciliwung"
       ],
       "warnings": [
         "2 nilai berbeda hanya karena huruf besar/kecil/spasi"
@@ -180,17 +180,17 @@
     },
     {
       "name": "addr:housenumber",
-      "nulls": 2818,
-      "null_pct": 99.89365473236441,
+      "nulls": 2820,
+      "null_pct": 99.89373007438894,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 3,
       "min": 1,
       "max": 102,
       "examples": [
-        "102 (1)",
         "29 (1)",
-        "1 (1)"
+        "1 (1)",
+        "102 (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -206,19 +206,19 @@
     },
     {
       "name": "addr:postcode",
-      "nulls": 2816,
-      "null_pct": 99.82275788727402,
+      "nulls": 2818,
+      "null_pct": 99.82288345731492,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 5,
       "min": 11460,
       "max": 57772,
       "examples": [
+        "11460 (1)",
         "57772 (1)",
         "24353 (1)",
         "46211 (1)",
-        "25217 (1)",
-        "11460 (1)"
+        "25217 (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -234,22 +234,22 @@
     },
     {
       "name": "addr:street",
-      "nulls": 2812,
-      "null_pct": 99.68096419709323,
+      "nulls": 2814,
+      "null_pct": 99.68119022316684,
       "type": "text",
       "pg_type": "text",
       "distinct": 9,
       "min": null,
       "max": null,
       "examples": [
-        "Jalan Letda. Sucipto (1)",
+        "Jalan Ke Namorih (1)",
+        "Jalan Jelambar Selatan XVII E (1)",
         "Jl. Perigi II (1)",
         "Jalan Rumah Sakit (1)",
         "Jalan Lodan V (1)",
         "Kesehatan (1)",
         "Jalan Kyai Haji Wahid Hasyim (1)",
-        "Jl. Lingkarung (1)",
-        "Jalan Ke Namorih (1)"
+        "Jl. Lingkarung (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -261,8 +261,8 @@
     },
     {
       "name": "addr:subdistrict",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -281,8 +281,8 @@
     },
     {
       "name": "alt_name",
-      "nulls": 2805,
-      "null_pct": 99.43282523927685,
+      "nulls": 2807,
+      "null_pct": 99.43322706340773,
       "type": "text",
       "pg_type": "text",
       "distinct": 16,
@@ -308,8 +308,8 @@
     },
     {
       "name": "amenity",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -328,8 +328,8 @@
     },
     {
       "name": "backup_generator",
-      "nulls": 2775,
-      "null_pct": 98.36937256292094,
+      "nulls": 2777,
+      "null_pct": 98.37052780729721,
       "type": "boolean",
       "pg_type": "boolean",
       "distinct": 2,
@@ -349,8 +349,8 @@
     },
     {
       "name": "barrier",
-      "nulls": 2796,
-      "null_pct": 99.11378943637008,
+      "nulls": 2798,
+      "null_pct": 99.11441728657456,
       "type": "text",
       "pg_type": "text",
       "distinct": 3,
@@ -371,8 +371,8 @@
     },
     {
       "name": "building",
-      "nulls": 1278,
-      "null_pct": 45.30308401276143,
+      "nulls": 1280,
+      "null_pct": 45.341834927382216,
       "type": "text",
       "pg_type": "text",
       "distinct": 12,
@@ -383,8 +383,8 @@
         "yes (75)",
         "service (42)",
         "house (4)",
-        "public (2)",
         "industrial (2)",
+        "public (2)",
         "office (1)",
         "substation (1)"
       ],
@@ -398,8 +398,8 @@
     },
     {
       "name": "building:condition",
-      "nulls": 2811,
-      "null_pct": 99.64551577454803,
+      "nulls": 2813,
+      "null_pct": 99.64576691462983,
       "type": "text",
       "pg_type": "text",
       "distinct": 3,
@@ -420,8 +420,8 @@
     },
     {
       "name": "building:levels",
-      "nulls": 2807,
-      "null_pct": 99.50372208436724,
+      "nulls": 2809,
+      "null_pct": 99.50407368048175,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 3,
@@ -446,8 +446,8 @@
     },
     {
       "name": "building:material",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -466,8 +466,8 @@
     },
     {
       "name": "building:roof",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -486,8 +486,8 @@
     },
     {
       "name": "building:structure",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -506,8 +506,8 @@
     },
     {
       "name": "building:use",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -526,8 +526,8 @@
     },
     {
       "name": "building:walls",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -546,8 +546,8 @@
     },
     {
       "name": "cables",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 2,
@@ -571,8 +571,8 @@
     },
     {
       "name": "capacity",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -591,8 +591,8 @@
     },
     {
       "name": "check_date",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "date",
       "pg_type": "date",
       "distinct": 1,
@@ -613,16 +613,16 @@
     },
     {
       "name": "description",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
       "min": null,
       "max": null,
       "examples": [
-        "Restaurant (1)",
-        "Public Park (1)"
+        "Public Park (1)",
+        "Restaurant (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -634,8 +634,8 @@
     },
     {
       "name": "design",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -654,17 +654,17 @@
     },
     {
       "name": "designation",
-      "nulls": 2818,
-      "null_pct": 99.89365473236441,
+      "nulls": 2820,
+      "null_pct": 99.89373007438894,
       "type": "text",
       "pg_type": "text",
       "distinct": 3,
       "min": null,
       "max": null,
       "examples": [
+        "GI Hittu (1)",
         "tower GSM (1)",
-        "Gardu Induk PLN Pendem (1)",
-        "GI Hittu (1)"
+        "Gardu Induk PLN Pendem (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -676,8 +676,8 @@
     },
     {
       "name": "fixme",
-      "nulls": 2811,
-      "null_pct": 99.64551577454803,
+      "nulls": 2813,
+      "null_pct": 99.64576691462983,
       "type": "text",
       "pg_type": "text",
       "distinct": 7,
@@ -702,8 +702,8 @@
     },
     {
       "name": "frequency",
-      "nulls": 2744,
-      "null_pct": 97.27047146401985,
+      "nulls": 2746,
+      "null_pct": 97.27240524264967,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 2,
@@ -727,8 +727,8 @@
     },
     {
       "name": "gas_insulated",
-      "nulls": 2791,
-      "null_pct": 98.93654732364409,
+      "nulls": 2793,
+      "null_pct": 98.93730074388948,
       "type": "boolean",
       "pg_type": "boolean",
       "distinct": 1,
@@ -747,8 +747,8 @@
     },
     {
       "name": "generator:source",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -767,8 +767,8 @@
     },
     {
       "name": "height",
-      "nulls": 2816,
-      "null_pct": 99.82275788727402,
+      "nulls": 2818,
+      "null_pct": 99.82288345731492,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 4,
@@ -776,9 +776,9 @@
       "max": 9,
       "examples": [
         "3 (2)",
-        "4 (1)",
         "6 (1)",
-        "9 (1)"
+        "9 (1)",
+        "4 (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -794,8 +794,8 @@
     },
     {
       "name": "landuse",
-      "nulls": 2818,
-      "null_pct": 99.89365473236441,
+      "nulls": 2820,
+      "null_pct": 99.89373007438894,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -814,8 +814,8 @@
     },
     {
       "name": "layer",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 2,
@@ -839,8 +839,8 @@
     },
     {
       "name": "leisure",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -860,14 +860,14 @@
     {
       "name": "location",
       "nulls": 1749,
-      "null_pct": 61.9992910315491,
+      "null_pct": 61.95536663124336,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
       "min": null,
       "max": null,
       "examples": [
-        "outdoor (952)",
+        "outdoor (954)",
         "indoor (120)"
       ],
       "warnings": [],
@@ -880,8 +880,8 @@
     },
     {
       "name": "man_made",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -901,16 +901,16 @@
     {
       "name": "name",
       "nulls": 397,
-      "null_pct": 14.073023750443106,
+      "null_pct": 14.063053489195891,
       "type": "text",
       "pg_type": "text",
-      "distinct": 2356,
+      "distinct": 2358,
       "min": null,
       "max": null,
       "examples": [
-        "Gardu Induk Tuban PT. PLN (Persero) UIT JBTB",
-        "GITET Pedan",
-        "Gardu Induk Likupang"
+        "GI Hittu",
+        "Kantor Layanan PLN Unit Kopang",
+        "PLN Temon"
       ],
       "warnings": [
         "4 nilai berbeda hanya karena huruf besar/kecil/spasi"
@@ -924,8 +924,8 @@
     },
     {
       "name": "name:en",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
@@ -945,8 +945,8 @@
     },
     {
       "name": "name:id",
-      "nulls": 2818,
-      "null_pct": 99.89365473236441,
+      "nulls": 2820,
+      "null_pct": 99.89373007438894,
       "type": "text",
       "pg_type": "text",
       "distinct": 3,
@@ -967,8 +967,8 @@
     },
     {
       "name": "name:ms",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -987,8 +987,8 @@
     },
     {
       "name": "not:operator:wikidata",
-      "nulls": 2817,
-      "null_pct": 99.85820630981921,
+      "nulls": 2819,
+      "null_pct": 99.85830676585194,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1007,17 +1007,17 @@
     },
     {
       "name": "note",
-      "nulls": 2818,
-      "null_pct": 99.89365473236441,
+      "nulls": 2820,
+      "null_pct": 99.89373007438894,
       "type": "text",
       "pg_type": "text",
       "distinct": 3,
       "min": null,
       "max": null,
       "examples": [
+        "Public Park (1)",
         "20.000 Volt (1)",
-        "Dusun 2; RT 17 (1)",
-        "Public Park (1)"
+        "Dusun 2; RT 17 (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1029,8 +1029,8 @@
     },
     {
       "name": "office",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
@@ -1050,8 +1050,8 @@
     },
     {
       "name": "official_name",
-      "nulls": 2816,
-      "null_pct": 99.82275788727402,
+      "nulls": 2818,
+      "null_pct": 99.82288345731492,
       "type": "text",
       "pg_type": "text",
       "distinct": 5,
@@ -1074,8 +1074,8 @@
     },
     {
       "name": "opening_date",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 1,
@@ -1098,16 +1098,16 @@
     },
     {
       "name": "opening_hours",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
       "min": null,
       "max": null,
       "examples": [
-        "Mo-Su 09:00-18:00 (1)",
-        "24/7 (1)"
+        "24/7 (1)",
+        "Mo-Su 09:00-18:00 (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1119,22 +1119,22 @@
     },
     {
       "name": "operator",
-      "nulls": 358,
-      "null_pct": 12.690535271180433,
+      "nulls": 357,
+      "null_pct": 12.646121147715197,
       "type": "text",
       "pg_type": "text",
       "distinct": 34,
       "min": null,
       "max": null,
       "examples": [
-        "Perusahaan Listrik Negara (1209)",
+        "Perusahaan Listrik Negara (1210)",
         "PT Perusahaan Listrik Negara (598)",
-        "PLN (584)",
+        "PLN (586)",
         "Pertamina Hulu Rokan (32)",
         "Bintan Resort Cakrawala (3)",
+        "PT Kereta Commuter Indonesia (2)",
         "Inalum (2)",
-        "PT PLN (2)",
-        "PT Kereta Commuter Indonesia (2)"
+        "pln (2)"
       ],
       "warnings": [
         "1 nilai berbeda hanya karena huruf besar/kecil/spasi"
@@ -1148,15 +1148,15 @@
     },
     {
       "name": "operator:short",
-      "nulls": 1639,
-      "null_pct": 58.09996455157746,
+      "nulls": 1640,
+      "null_pct": 58.09422600070847,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
       "min": null,
       "max": null,
       "examples": [
-        "PLN (1181)",
+        "PLN (1182)",
         "EDF (1)"
       ],
       "warnings": [],
@@ -1169,15 +1169,15 @@
     },
     {
       "name": "operator:wikidata",
-      "nulls": 1637,
-      "null_pct": 58.02906770648706,
+      "nulls": 1638,
+      "null_pct": 58.023379383634435,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
       "min": null,
       "max": null,
       "examples": [
-        "Q4201636 (1183)",
+        "Q4201636 (1184)",
         "Q274591 (1)"
       ],
       "warnings": [],
@@ -1190,8 +1190,8 @@
     },
     {
       "name": "operator:wikipedia",
-      "nulls": 2668,
-      "null_pct": 94.5763913505849,
+      "nulls": 2670,
+      "null_pct": 94.58023379383634,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1210,16 +1210,16 @@
     },
     {
       "name": "phone",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
       "min": null,
       "max": null,
       "examples": [
-        "+62 356 322101 (1)",
-        "+62 265 772690 (1)"
+        "+62 265 772690 (1)",
+        "+62 356 322101 (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1239,7 +1239,7 @@
       "min": null,
       "max": null,
       "examples": [
-        "substation (2821)"
+        "substation (2823)"
       ],
       "warnings": [
         "kolom KONSTAN (selalu 'substation')"
@@ -1253,8 +1253,8 @@
     },
     {
       "name": "power_supply",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1273,8 +1273,8 @@
     },
     {
       "name": "public_service_provider:type_idn",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1293,8 +1293,8 @@
     },
     {
       "name": "rating",
-      "nulls": 2531,
-      "null_pct": 89.71995746189295,
+      "nulls": 2533,
+      "null_pct": 89.72724052426497,
       "type": "text",
       "pg_type": "text",
       "distinct": 63,
@@ -1317,8 +1317,8 @@
     },
     {
       "name": "ref",
-      "nulls": 2783,
-      "null_pct": 98.65295994328253,
+      "nulls": 2785,
+      "null_pct": 98.65391427559334,
       "type": "text",
       "pg_type": "text",
       "distinct": 37,
@@ -1326,13 +1326,13 @@
       "max": null,
       "examples": [
         "PLN (2)",
+        "GARDU PLN (1)",
         "UNGR (1)",
         "BRJ (1)",
         "BTRTI (1)",
-        "PDN (1)",
         "PSGRN (1)",
         "GLNUK (1)",
-        "PLR (1)"
+        "AMPRA (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1344,8 +1344,8 @@
     },
     {
       "name": "roof:levels",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 1,
@@ -1368,8 +1368,8 @@
     },
     {
       "name": "roof:material",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1388,8 +1388,8 @@
     },
     {
       "name": "roof:orientation",
-      "nulls": 2819,
-      "null_pct": 99.92910315490961,
+      "nulls": 2821,
+      "null_pct": 99.92915338292596,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1408,8 +1408,8 @@
     },
     {
       "name": "roof:shape",
-      "nulls": 2816,
-      "null_pct": 99.82275788727402,
+      "nulls": 2818,
+      "null_pct": 99.82288345731492,
       "type": "text",
       "pg_type": "text",
       "distinct": 2,
@@ -1429,8 +1429,8 @@
     },
     {
       "name": "shelter_type",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1449,22 +1449,22 @@
     },
     {
       "name": "short_name",
-      "nulls": 2803,
-      "null_pct": 99.36192839418646,
+      "nulls": 2805,
+      "null_pct": 99.36238044633369,
       "type": "text",
       "pg_type": "text",
       "distinct": 18,
       "min": null,
       "max": null,
       "examples": [
-        "GITET Pedan (1)",
         "GI Kayutangi (1)",
         "GI Barikin (1)",
         "GI Tanjung (1)",
         "GI Amuntai (1)",
         "GI Cempaka (1)",
         "GI Rantau (1)",
-        "GI Pelaihari (1)"
+        "GI Pelaihari (1)",
+        "GI Batulicin (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1476,8 +1476,8 @@
     },
     {
       "name": "source",
-      "nulls": 1333,
-      "null_pct": 47.252747252747255,
+      "nulls": 1335,
+      "null_pct": 47.29011689691817,
       "type": "text",
       "pg_type": "text",
       "distinct": 13,
@@ -1505,8 +1505,8 @@
     },
     {
       "name": "start_date",
-      "nulls": 2820,
-      "null_pct": 99.9645515774548,
+      "nulls": 2822,
+      "null_pct": 99.96457669146298,
       "type": "integer",
       "pg_type": "integer",
       "distinct": 1,
@@ -1530,21 +1530,21 @@
     {
       "name": "substation",
       "nulls": 426,
-      "null_pct": 15.101028004253811,
+      "null_pct": 15.090329436769395,
       "type": "text",
       "pg_type": "text",
       "distinct": 10,
       "min": null,
       "max": null,
       "examples": [
-        "distribution (1573)",
+        "distribution (1575)",
         "transmission (691)",
         "minor_distribution (90)",
         "transition (14)",
         "industrial (9)",
         "yes (6)",
-        "traction (5)",
-        "generation (5)"
+        "generation (5)",
+        "traction (5)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1556,8 +1556,8 @@
     },
     {
       "name": "type",
-      "nulls": 2818,
-      "null_pct": 99.89365473236441,
+      "nulls": 2820,
+      "null_pct": 99.89373007438894,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1576,8 +1576,8 @@
     },
     {
       "name": "utility",
-      "nulls": 2784,
-      "null_pct": 98.68840836582773,
+      "nulls": 2786,
+      "null_pct": 98.68933758413036,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
@@ -1596,15 +1596,15 @@
     },
     {
       "name": "voltage",
-      "nulls": 1723,
-      "null_pct": 61.07763204537398,
+      "nulls": 1724,
+      "null_pct": 61.06978391781792,
       "type": "text",
       "pg_type": "text",
       "distinct": 21,
       "min": null,
       "max": null,
       "examples": [
-        "150000 (815)",
+        "150000 (816)",
         "70000 (95)",
         "150000;20000 (32)",
         "150000;70000 (30)",
@@ -1623,17 +1623,19 @@
     },
     {
       "name": "@geometry",
-      "nulls": 68,
-      "null_pct": 2.410492733073378,
+      "nulls": 0,
+      "null_pct": 0.0,
       "type": "text",
       "pg_type": "text",
       "distinct": 1,
       "min": null,
       "max": null,
       "examples": [
-        "center (2753)"
+        "center (2823)"
       ],
-      "warnings": [],
+      "warnings": [
+        "kolom KONSTAN (selalu 'center')"
+      ],
       "candidate_key": false,
       "hint": "panjang 6-6",
       "years": null,
@@ -1647,13 +1649,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric(10,7)",
-      "distinct": 2821,
+      "distinct": 2823,
       "min": 95.3426542,
       "max": 140.7903099,
       "examples": [
-        "108.9800899",
-        "112.0349575",
-        "110.7100882"
+        "118.3359346",
+        "117.1155996",
+        "128.163002"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1661,9 +1663,9 @@
       "years": null,
       "definition": "Bujur titik pusat",
       "q": {
-        "p01": 98.28460544,
+        "p01": 98.285805944,
         "p50": 106.8566373,
-        "p99": 128.25431956
+        "p99": 128.25352109600001
       },
       "target_name": "longitude"
     },
@@ -1673,13 +1675,13 @@
       "null_pct": 0.0,
       "type": "numeric",
       "pg_type": "numeric(10,7)",
-      "distinct": 2821,
+      "distinct": 2823,
       "min": -10.2384623,
       "max": 5.6412332,
       "examples": [
-        "0.9116867",
-        "-6.8885034",
-        "-7.6773354"
+        "-8.4710076",
+        "-0.5037041",
+        "-3.704968"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1687,9 +1689,9 @@
       "years": null,
       "definition": "Lintang titik pusat",
       "q": {
-        "p01": -8.65284674,
-        "p50": -6.1805324,
-        "p99": 3.669680440000001
+        "p01": -8.652317454,
+        "p50": -6.1805318,
+        "p99": 3.669540154000001
       },
       "target_name": "latitude"
     },
@@ -1699,13 +1701,13 @@
       "null_pct": 0.0,
       "type": "geometry_wkt",
       "pg_type": "text",
-      "distinct": 2821,
+      "distinct": 2823,
       "min": null,
       "max": null,
       "examples": [
-        "POINT (108.98009 0.911687)",
-        "POINT (112.034958 -6.888503)",
-        "POINT (110.710088 -7.677335)"
+        "POINT (118.335935 -8.471008)",
+        "POINT (117.1156 -0.503704)",
+        "POINT (128.163002 -3.704968)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -1728,22 +1730,22 @@
   ],
   "composite_keys": [],
   "checks": [
-    "voltage: terisi 1,098 dari 2,821 (39%); angka tunggal 981; multi-nilai ';' 116; format lain 1",
-    "voltage maks per gardu: >=150 kV 960; 70-149 kV 122; <70 kV 15; tak terbaca 1",
-    "operator: 34 variasi penulisan; teratas: Perusahaan Listrik Negara (1209), PT Perusahaan Listrik Negara (598), PLN (584), Pertamina Hulu Rokan (32)"
+    "voltage: terisi 1,099 dari 2,823 (39%); angka tunggal 982; multi-nilai ';' 116; format lain 1",
+    "voltage maks per gardu: >=150 kV 961; 70-149 kV 122; <70 kV 15; tak terbaca 1",
+    "operator: 34 variasi penulisan; teratas: Perusahaan Listrik Negara (1210), PT Perusahaan Listrik Negara (598), PLN (586), Pertamina Hulu Rokan (32)"
   ],
   "rules": [],
   "geo_check": {
     "point": {
       "lat_col": "latitude",
       "lon_col": "longitude",
-      "valid": 2821,
+      "valid": 2823,
       "outside": 0,
       "swapped": 0
     },
     "wkt": {
       "col": "geometry_wkt",
-      "valid": 2821,
+      "valid": 2823,
       "outside": 0
     }
   },
@@ -1755,7 +1757,7 @@
       "id"
     ]
   ],
-  "elapsed": 0.3,
+  "elapsed": 0.5,
   "from_zip": null,
   "spec_defs": {
     "id": "ID elemen OSM (tipe/id)",

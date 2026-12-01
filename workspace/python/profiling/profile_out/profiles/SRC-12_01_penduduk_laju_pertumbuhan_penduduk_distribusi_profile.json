@@ -4,9 +4,9 @@
   "file_name": "Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2022.csv",
   "name": "penduduk_laju_pertumbuhan_pe",
   "table_hint": "penduduk_provinsi",
-  "path": "/config/workspace/data/Sumber Data/SRC-12/Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2022.csv",
-  "size_bytes": 2831,
-  "sha256": "f0e9540cff81f7f6f7360f65b36f1b721a69edfe753a3e7e8bad58c10ae33044",
+  "path": "..\\..\\data\\Sumber Data\\SRC-12\\Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2022.csv",
+  "size_bytes": 1539,
+  "sha256": "1ab0c34b7355c823b8ef3a9e7aff1949dfd322b516f22332338f1e9bf8883b57",
   "total_rows": 34,
   "profiled_rows": 34,
   "n_columns": 7,
@@ -17,7 +17,6 @@
     "notes": [
       "Kolom tahun diturunkan dari nama file (2022).",
       "1 baris total nasional (INDONESIA) dilewati; bukan data wilayah.",
-      "6 baris catatan kaki setelah tabel diabaikan (mis. '1 Hasil Sensus Penduduk (SP) 2020 (September)/The Result of Population Census 2020 (September) ').",
       "Header memakai baris 1; data baris 2-36."
     ],
     "encoding": null,
@@ -269,7 +268,7 @@
       "tahun"
     ]
   ],
-  "elapsed": 0.1,
+  "elapsed": 0.0,
   "from_zip": null,
   "spec_defs": {
     "Provinsi": "Nama provinsi",

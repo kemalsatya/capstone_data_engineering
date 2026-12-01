@@ -495,7 +495,7 @@ COMMENT ON COLUMN stg.src_08_osm_gardu.m_hazard_prone IS 'sumber: M:hazard_prone
 COMMENT ON COLUMN stg.src_08_osm_gardu.access_roof IS 'sumber: access:roof; tipe terdeteksi: boolean; null 98.5%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_city IS 'sumber: addr:city; tipe terdeteksi: text; null 48.5%; panjang 6-20';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_country IS 'sumber: addr:country; tipe terdeteksi: text; null 100.0%; panjang 2-2';
-COMMENT ON COLUMN stg.src_08_osm_gardu.addr_full IS 'sumber: addr:full; tipe terdeteksi: text; null 56.4%; panjang 7-122';
+COMMENT ON COLUMN stg.src_08_osm_gardu.addr_full IS 'sumber: addr:full; tipe terdeteksi: text; null 56.5%; panjang 7-122';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_housenumber IS 'sumber: addr:housenumber; tipe terdeteksi: integer; null 99.9%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_postcode IS 'sumber: addr:postcode; tipe terdeteksi: integer; null 99.8%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_street IS 'sumber: addr:street; tipe terdeteksi: text; null 99.7%; panjang 9-29';
@@ -538,7 +538,7 @@ COMMENT ON COLUMN stg.src_08_osm_gardu.office IS 'sumber: office; tipe terdeteks
 COMMENT ON COLUMN stg.src_08_osm_gardu.official_name IS 'sumber: official_name; tipe terdeteksi: text; null 99.8%; panjang 39-48';
 COMMENT ON COLUMN stg.src_08_osm_gardu.opening_date IS 'sumber: opening_date; tipe terdeteksi: integer; null 100.0%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.opening_hours IS 'sumber: opening_hours; tipe terdeteksi: text; null 99.9%; panjang 4-17';
-COMMENT ON COLUMN stg.src_08_osm_gardu.operator IS 'sumber: operator; tipe terdeteksi: text; null 12.7%; panjang 3-48';
+COMMENT ON COLUMN stg.src_08_osm_gardu.operator IS 'sumber: operator; tipe terdeteksi: text; null 12.6%; panjang 3-48';
 COMMENT ON COLUMN stg.src_08_osm_gardu.operator_short IS 'sumber: operator:short; tipe terdeteksi: text; null 58.1%; panjang 3-3';
 COMMENT ON COLUMN stg.src_08_osm_gardu.operator_wikidata IS 'sumber: operator:wikidata; tipe terdeteksi: text; null 58.0%; panjang 7-8';
 COMMENT ON COLUMN stg.src_08_osm_gardu.operator_wikipedia IS 'sumber: operator:wikipedia; tipe terdeteksi: text; null 94.6%; panjang 28-28';
@@ -560,7 +560,7 @@ COMMENT ON COLUMN stg.src_08_osm_gardu.substation IS 'sumber: substation; tipe t
 COMMENT ON COLUMN stg.src_08_osm_gardu.type IS 'sumber: type; tipe terdeteksi: text; null 99.9%; panjang 12-12';
 COMMENT ON COLUMN stg.src_08_osm_gardu.utility IS 'sumber: utility; tipe terdeteksi: text; null 98.7%; panjang 5-5';
 COMMENT ON COLUMN stg.src_08_osm_gardu.voltage IS 'sumber: voltage; tipe terdeteksi: text; null 61.1%; panjang 3-20';
-COMMENT ON COLUMN stg.src_08_osm_gardu.geometry IS 'sumber: @geometry; tipe terdeteksi: text; null 2.4%; panjang 6-6';
+COMMENT ON COLUMN stg.src_08_osm_gardu.geometry IS 'sumber: @geometry; tipe terdeteksi: text; null 0.0%; panjang 6-6';
 COMMENT ON COLUMN stg.src_08_osm_gardu.longitude IS 'sumber: longitude; tipe terdeteksi: numeric; null 0.0%; bujur';
 COMMENT ON COLUMN stg.src_08_osm_gardu.latitude IS 'sumber: latitude; tipe terdeteksi: numeric; null 0.0%; lintang';
 COMMENT ON COLUMN stg.src_08_osm_gardu.geometry_wkt IS 'sumber: geometry_wkt; tipe terdeteksi: geometry_wkt; null 0.0%; WKT; jadikan geometry(...,4326) di staging bila PostGIS aktif';

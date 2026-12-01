@@ -1,6 +1,6 @@
 ### SRC-02 / data_bencana.xlsx
-- Format: xlsx (reader: xlsx) | sheet Sheet1 | 1,661,845 byte
-- SHA-256: `d1823abb4081a3c3ca9b578506e5aa9f62b7e116bdf8ad87bb09d8a48cb50918`
+- Format: xlsx (reader: xlsx) | sheet Sheet1 | 2,011,818 byte
+- SHA-256: `6d0519e077f1a23c0b0e760ea81264f23272bb212f9ec34844598be825f2e225`
 - Baris: 28,773 | kolom: 12 | baris duplikat penuh: 329
 - Catatan: Sheet tersedia: Sheet1
 - Sebaran per tahun, kolom `date` (2018-01-01 s.d. 2024-05-21): 2018:3,522, 2019:3,874, 2020:4,949, 2021:6,235, 2022:3,724, 2023:5,615, 2024:854
@@ -46,7 +46,7 @@ row,city_id,date,disaster_type,city,province,cause,death,missing_person,injured_
 3,5103,2018-01-01 00:00:00,BANJIR,BADUNG,BALI,Tidak diketahui,0,0,0,0,3,0
 4,5106,2018-01-01 00:00:00,TANAH LONGSOR,BANGLI,BALI,Tidak diketahui,0,0,0,1,0,0
 22080,3508,2022-12-04 00:00:00,LETUSAN GUNUNG API,LUMAJANG,JAWA TIMUR,● Awan Panas Guguran (APG) dari PPGA Gunung Semeru di Pos Gunung Sawur,,,10,0,,3
-20336,1901,2022-05-26 00:00:00,PUTING BELIUNG,BANGKA,KEPULAUAN BANGKA BELITUNG,Dipicu oleh intensitas curah hujan yang cukup tinggi disertai angin ke,1.133333333333333,,1.883720930232558,2,,0
+18611,1174,2022-01-01 00:00:00,PUTING BELIUNG,KOTA LHOKSEUMAWE,ACEH,● Dipicu hujan dengan intensitas tinggi dan Angin kencang yang melanda,1.133333333333333,,1.883720930232558,1,,0
 22858,7206,2023-02-02 00:00:00,BANJIR,MOROWALI,SULAWESI TENGAH,Curah Hujan yang tinggi,0.2576139670223084,0.05444069143651897,1.723295230587308,15,164,0
 10231,7201,2020-06-23 00:00:00,BANJIR,BANGGAI,SULAWESI TENGAH,Intensitas hujan yang tinggi,0,0,0,0,194,1
 9698,3201,2020-05-01 00:00:00,TANAH LONGSOR,BOGOR,JAWA BARAT,• Akibat hujan dengan intensitas tinggi,0,0,0,0,0,1

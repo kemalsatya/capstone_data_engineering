@@ -4,7 +4,7 @@
   "file_name": "global_power_plant_database.csv",
   "name": "global_power_plant_database",
   "table_hint": "gppd",
-  "path": "/config/workspace/data/Sumber Data/SRC-07/global_power_plant_database.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-07\\global_power_plant_database.csv",
   "size_bytes": 11973385,
   "sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc",
   "total_rows": 178,
@@ -43,7 +43,7 @@
       "candidate_key": false,
       "hint": "panjang 3-3",
       "years": null,
-      "definition": "3 character country code corresponding to the ISO 3166-1 alpha-3 specification [5] [text]",
+      "definition": null,
       "q": null,
       "target_name": "country"
     },
@@ -65,7 +65,7 @@
       "candidate_key": false,
       "hint": "panjang 9-9",
       "years": null,
-      "definition": "longer form of the country designation [text]",
+      "definition": null,
       "q": null,
       "target_name": "country_long"
     },
@@ -87,7 +87,7 @@
       "candidate_key": true,
       "hint": "panjang 4-41",
       "years": null,
-      "definition": "name or title of the power plant, generally in Romanized form [text]",
+      "definition": null,
       "q": null,
       "target_name": "name"
     },
@@ -109,7 +109,7 @@
       "candidate_key": true,
       "hint": "panjang 10-10",
       "years": null,
-      "definition": "10 or 12 character identifier for the power plant [text]",
+      "definition": null,
       "q": null,
       "target_name": "gppd_idnr"
     },
@@ -131,7 +131,7 @@
       "candidate_key": false,
       "hint": "maks 3 digit desimal",
       "years": null,
-      "definition": "electrical generating capacity in megawatts [number]",
+      "definition": null,
       "q": {
         "p01": 1.3349099999999998,
         "p50": 110.0,
@@ -157,7 +157,7 @@
       "candidate_key": false,
       "hint": "lintang",
       "years": null,
-      "definition": "geolocation in decimal degrees; WGS84 (EPSG:4326) [number]",
+      "definition": null,
       "q": {
         "p01": -8.758365,
         "p50": -5.911300000000001,
@@ -183,7 +183,7 @@
       "candidate_key": false,
       "hint": "bujur",
       "years": null,
-      "definition": "geolocation in decimal degrees; WGS84 (EPSG:4326) [number]",
+      "definition": null,
       "q": {
         "p01": 98.211685,
         "p50": 109.5842,
@@ -211,7 +211,7 @@
       "candidate_key": false,
       "hint": "panjang 3-10",
       "years": null,
-      "definition": "energy source used in primary electricity generation or export [text]",
+      "definition": null,
       "q": null,
       "target_name": "primary_fuel"
     },
@@ -231,7 +231,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "energy source used in electricity generation or export [text]",
+      "definition": null,
       "q": null,
       "target_name": "other_fuel1"
     },
@@ -251,7 +251,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "energy source used in electricity generation or export [text]",
+      "definition": null,
       "q": null,
       "target_name": "other_fuel2"
     },
@@ -271,7 +271,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "energy source used in electricity generation or export [text]",
+      "definition": null,
       "q": null,
       "target_name": "other_fuel3"
     },
@@ -309,7 +309,7 @@
         "2016": 3,
         "2017": 3
       },
-      "definition": "year of plant operation, weighted by unit-capacity when data is available [number]",
+      "definition": null,
       "q": {
         "p01": 1998.19,
         "p50": 2015.0,
@@ -337,7 +337,7 @@
       "candidate_key": false,
       "hint": "panjang 3-111",
       "years": null,
-      "definition": "majority shareholder of the power plant, generally in Romanized form [text]",
+      "definition": null,
       "q": null,
       "target_name": "owner"
     },
@@ -358,7 +358,7 @@
       "candidate_key": false,
       "hint": "panjang 4-26",
       "years": null,
-      "definition": "entity reporting the data; could be an organization, report, or document, generally in Romanized form [text]",
+      "definition": null,
       "q": null,
       "target_name": "source"
     },
@@ -379,7 +379,7 @@
       "candidate_key": false,
       "hint": "panjang 28-46",
       "years": null,
-      "definition": "web document corresponding to the `source` field [text]",
+      "definition": null,
       "q": null,
       "target_name": "url"
     },
@@ -402,7 +402,7 @@
       "candidate_key": false,
       "hint": "panjang 3-5",
       "years": null,
-      "definition": "attribution for geolocation information [text]",
+      "definition": null,
       "q": null,
       "target_name": "geolocation_source"
     },
@@ -424,7 +424,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "a reference to a unique plant identifier in the widely-used PLATTS-WEPP database. [text]",
+      "definition": null,
       "q": {
         "p01": 1012655.16,
         "p50": 1026118.0,
@@ -448,7 +448,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "year the capacity information was reported [number]",
+      "definition": null,
       "q": null,
       "target_name": "year_of_capacity_data"
     },
@@ -468,7 +468,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "electricity generation in gigawatt-hours reported for the year 2013 [number]",
+      "definition": null,
       "q": null,
       "target_name": "generation_gwh_2013"
     },
@@ -488,7 +488,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "electricity generation in gigawatt-hours reported for the year 2014 [number]",
+      "definition": null,
       "q": null,
       "target_name": "generation_gwh_2014"
     },
@@ -508,7 +508,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "electricity generation in gigawatt-hours reported for the year 2015 [number]",
+      "definition": null,
       "q": null,
       "target_name": "generation_gwh_2015"
     },
@@ -528,7 +528,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "electricity generation in gigawatt-hours reported for the year 2016 [number]",
+      "definition": null,
       "q": null,
       "target_name": "generation_gwh_2016"
     },
@@ -548,7 +548,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "electricity generation in gigawatt-hours reported for the year 2017 [number]",
+      "definition": null,
       "q": null,
       "target_name": "generation_gwh_2017"
     },
@@ -568,7 +568,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "electricity generation in gigawatt-hours reported for the year 2018 [number]",
+      "definition": null,
       "q": null,
       "target_name": "generation_gwh_2018"
     },
@@ -588,7 +588,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "electricity generation in gigawatt-hours reported for the year 2019 [number]",
+      "definition": null,
       "q": null,
       "target_name": "generation_gwh_2019"
     },
@@ -608,7 +608,7 @@
       "candidate_key": false,
       "hint": null,
       "years": null,
-      "definition": "attribution for the reported generation information [text]",
+      "definition": null,
       "q": null,
       "target_name": "generation_data_source"
     },
@@ -630,7 +630,7 @@
       "candidate_key": false,
       "hint": "maks 2 digit desimal",
       "years": null,
-      "definition": "estimated electricity generation in gigawatt-hours for the year 2013 (see [2]) [number]",
+      "definition": null,
       "q": {
         "p01": 3.0380000000000003,
         "p50": 102.63,
@@ -656,7 +656,7 @@
       "candidate_key": false,
       "hint": "maks 2 digit desimal",
       "years": null,
-      "definition": "estimated electricity generation in gigawatt-hours for the year 2014 (see [2]) [number]",
+      "definition": null,
       "q": {
         "p01": 2.674,
         "p50": 81.56,
@@ -682,7 +682,7 @@
       "candidate_key": false,
       "hint": "maks 2 digit desimal",
       "years": null,
-      "definition": "estimated electricity generation in gigawatt-hours for the year 2015 (see [2]) [number]",
+      "definition": null,
       "q": {
         "p01": 3.336,
         "p50": 87.65,
@@ -708,7 +708,7 @@
       "candidate_key": false,
       "hint": "maks 2 digit desimal",
       "years": null,
-      "definition": "estimated electricity generation in gigawatt-hours for the year 2016 (see [2]) [number]",
+      "definition": null,
       "q": {
         "p01": 3.136,
         "p50": 104.17,
@@ -734,7 +734,7 @@
       "candidate_key": false,
       "hint": "maks 2 digit desimal",
       "years": null,
-      "definition": "estimated electricity generation in gigawatt-hours for the year 2017 (see [2]) [number]",
+      "definition": null,
       "q": {
         "p01": 3.5635,
         "p50": 449.02,
@@ -759,7 +759,7 @@
       "candidate_key": false,
       "hint": "panjang 8-13",
       "years": null,
-      "definition": "label of the model/method used to estimate generation for the year 2013 (see section on this field below) [text]",
+      "definition": null,
       "q": null,
       "target_name": "estimated_generation_note_2013"
     },
@@ -780,7 +780,7 @@
       "candidate_key": false,
       "hint": "panjang 8-13",
       "years": null,
-      "definition": "label of the model/method used to estimate generation for the year 2014 (see section on this field below) [text]",
+      "definition": null,
       "q": null,
       "target_name": "estimated_generation_note_2014"
     },
@@ -801,7 +801,7 @@
       "candidate_key": false,
       "hint": "panjang 8-13",
       "years": null,
-      "definition": "label of the model/method used to estimate generation for the year 2015 (see section on this field below) [text]",
+      "definition": null,
       "q": null,
       "target_name": "estimated_generation_note_2015"
     },
@@ -822,7 +822,7 @@
       "candidate_key": false,
       "hint": "panjang 8-13",
       "years": null,
-      "definition": "label of the model/method used to estimate generation for the year 2016 (see section on this field below) [text]",
+      "definition": null,
       "q": null,
       "target_name": "estimated_generation_note_2016"
     },
@@ -844,7 +844,7 @@
       "candidate_key": false,
       "hint": "panjang 8-18",
       "years": null,
-      "definition": "label of the model/method used to estimate generation for the year 2017 (see section on this field below) [text]",
+      "definition": null,
       "q": null,
       "target_name": "estimated_generation_note_2017"
     }
@@ -888,7 +888,7 @@
       "gppd_idnr"
     ]
   ],
-  "elapsed": 0.4,
+  "elapsed": 0.6,
   "from_zip": null,
   "spec_defs": null,
   "table": "src_07_gppd",
