@@ -120,6 +120,11 @@ def fetch(url: str, *, method: str = "get", attempts: int = 3, timeout: int = 18
                     f"HTTP {resp.status_code} untuk {url} - periksa token/kredensial "
                     "(KAGGLE_USERNAME/KAGGLE_KEY, OPENCELLID_TOKEN)"
                 )
+            # Overpass membatasi laju lewat 429 dan memutus query panjang lewat 504.
+            if resp.status_code in (429, 504) and attempt < attempts:
+                print(f"[WARN] percobaan {attempt} gagal: HTTP {resp.status_code} (server sibuk)")
+                time.sleep(5 * attempt)
+                continue
             resp.raise_for_status()
             return resp
         except (requests.RequestException, PermissionError) as exc:
@@ -360,6 +365,39 @@ def ingest_src07_gppd(force: bool = False):
 # ---------------------------------------------------------------------------
 # SRC-08: Overpass API (Gardu Induk / power=substation)
 # ---------------------------------------------------------------------------
+def overpass_elements(query: str, endpoint: str, *, attempts: int = 3, timeout: int = 360) -> list:
+    """Ambil `elements` dari Overpass, atau lempar exception bila query gagal.
+
+    Overpass melaporkan kegagalan lewat HTTP 200 + `elements` kosong + field `remark`
+    (mis. "runtime error: Query timed out"). Tanpa pemeriksaan ini, kegagalan tersebut
+    akan tersimpan sebagai CSV berisi header saja yang lolos `is_ready` dan membuat
+    run berikutnya dilewati.
+    """
+    for attempt in range(1, attempts + 1):
+        resp = fetch(endpoint, method="post", data={"data": query}, timeout=timeout)
+        try:
+            doc = resp.json()
+        except ValueError as exc:
+            raise RuntimeError(
+                f"respons Overpass bukan JSON (kemungkinan halaman galat HTML): {resp.text[:200]!r}"
+            ) from exc
+
+        remark = doc.get("remark")
+        elements = doc.get("elements", [])
+        if remark:
+            raise RuntimeError(f"Overpass menolak query: {remark}")
+        if elements:
+            return elements
+
+        if attempt == attempts:
+            raise RuntimeError(
+                "Overpass mengembalikan 0 elemen; query valid tetapi tidak ada data "
+                "atau server sedang membatasi (coba lagi nanti atau set OVERPASS_URL)"
+            )
+        print(f"[WARN] percobaan {attempt}: Overpass mengembalikan 0 elemen; ulangi...")
+        time.sleep(5 * attempt)
+
+
 def ingest_src08_overpass(force: bool = False):
     out_path = ensure_dir("SRC-08") / "Gardu Induk dan Elektrik.csv"
     if is_ready(out_path, force):
@@ -370,9 +408,7 @@ def ingest_src08_overpass(force: bool = False):
     endpoint = os.getenv("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
     print("[INFO] SRC-08: mengambil data gardu induk (power=substation) dari Overpass API...")
 
-    resp = fetch(endpoint, method="post", data={"data": query}, timeout=360)
-
-    elements = resp.json().get("elements", [])
+    elements = overpass_elements(query, endpoint)
     rows = []
 
     for el in elements:
@@ -406,8 +442,8 @@ class HttpRangeFile(io.RawIOBase):
     """Berkas read-only seekable di atas HTTP Range.
 
     HDX menyajikan satu ZIP 456 MB berisi ADM0..ADM4; membaca langsung lewat Range
-    membuat kita hanya mengunduh entri yang diperlukan (ADM1 ~29 MB, ADM2 ~43 MB)
-    alih-alih seluruh arsip.
+    membuat kita hanya mengunduh entri yang diperlukan (ADM2 ~43 MB) alih-alih
+    seluruh arsip.
     """
 
     def __init__(self, url: str, headers: dict | None = None, timeout: int = 300,
@@ -527,11 +563,16 @@ def _extract_zip_member(dl_url: str, member_suffix: str, out_file: Path) -> bool
 
 
 def ingest_src11_hdx(force: bool = False):
+    """SRC-11: hanya ADM2 yang dipakai model.
+
+    ADM0/1/3/4/lines/points berada di luar cakupan model (lihat `role` pada FILES di
+    profile_sources.py). ADM2 sudah membawa atribut provinsi (adm1_pcode, adm1_name),
+    jadi ADM1 tidak perlu diunduh - hemat ~29 MB tiap kali ingest dari nol.
+    """
     target_dir = ensure_dir("SRC-11")
-    f_adm1 = target_dir / "idn_admin1.geojson"
     f_adm2 = target_dir / "idn_admin2.geojson"
-    if is_ready(f_adm1, force) and is_ready(f_adm2, force):
-        print("[SKIP] SRC-11: idn_admin1.geojson & idn_admin2.geojson sudah ada.")
+    if is_ready(f_adm2, force):
+        print("[SKIP] SRC-11: idn_admin2.geojson sudah ada.")
         return
 
     meta_url = "https://data.humdata.org/api/3/action/package_show?id=cod-ab-idn"
@@ -545,18 +586,15 @@ def ingest_src11_hdx(force: bool = False):
         )
     dl_url = cand["url"]
 
-    for level, out_file in (("idn_admin1", f_adm1), ("idn_admin2", f_adm2)):
-        if is_ready(out_file, force):
-            continue
-        print(f"[INFO] SRC-11: mengambil {level}.geojson dari {Path(dl_url).name}...")
-        if dl_url.lower().endswith(".zip"):
-            ok = _extract_zip_member(dl_url, level, out_file)
-        else:
-            with fetch(dl_url, timeout=300) as r, atomic_write(out_file) as dst:
-                shutil.copyfileobj(r.raw, dst)
-            ok = True
-        if ok:
-            print(f"[OK]   SRC-11: {out_file.name} ({out_file.stat().st_size / 1e6:.2f} MB)")
+    print(f"[INFO] SRC-11: mengambil idn_admin2.geojson dari {Path(dl_url).name}...")
+    if dl_url.lower().endswith(".zip"):
+        ok = _extract_zip_member(dl_url, "idn_admin2", f_adm2)
+    else:
+        with fetch(dl_url, timeout=300) as r, atomic_write(f_adm2) as dst:
+            shutil.copyfileobj(r.raw, dst)
+        ok = True
+    if ok:
+        print(f"[OK]   SRC-11: {f_adm2.name} ({f_adm2.stat().st_size / 1e6:.2f} MB)")
 
 
 # ---------------------------------------------------------------------------
@@ -654,6 +692,17 @@ def verify_portal_sources(only: set[str] | None = None) -> list[str]:
     return missing_all
 
 
+def _fmt_duration(seconds: float) -> str:
+    """Format durasi ringkas: 12.3 s / 4 mnt 07 s / 1 j 02 mnt."""
+    if seconds < 60:
+        return f"{seconds:5.1f} s"
+    minutes, secs = divmod(int(round(seconds)), 60)
+    if minutes < 60:
+        return f"{minutes:3d} mnt {secs:02d} s"
+    hours, minutes = divmod(minutes, 60)
+    return f"{hours:2d} j {minutes:02d} mnt"
+
+
 def main():
     ap = argparse.ArgumentParser(description="Ingest dataset SRC-01..SRC-12 ke folder Sumber Data.")
     ap.add_argument("--only", help="Daftar SRC dipisah koma, mis. SRC-01,SRC-06,SRC-08")
@@ -687,17 +736,28 @@ def main():
     }
 
     failures = []
+    timings = {}
+    t_all = time.monotonic()
     for src_id, fn in tasks.items():
         if only and src_id not in only:
             continue
+        t0 = time.monotonic()
         try:
             fn()
         except Exception as exc:
             print(f"[ERROR] {src_id}: {type(exc).__name__}: {exc}")
             failures.append(f"{src_id}: {type(exc).__name__}: {exc}")
+        timings[src_id] = time.monotonic() - t0
 
     missing = verify_portal_sources(only)
     failures.extend(missing)
+
+    total = time.monotonic() - t_all
+    if timings:
+        print("\n=== WAKTU ===")
+        for src_id, dt in sorted(timings.items(), key=lambda kv: -kv[1]):
+            print(f"  {src_id}: {_fmt_duration(dt)}")
+        print(f"  {'TOTAL':7}: {_fmt_duration(total)}")
 
     if failures:
         print(f"\n=== GAGAL ({len(failures)}) ===")
