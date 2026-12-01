@@ -1,0 +1,12 @@
+             label             | fails_key_01 | fails_dom_01 | fails_dom_02 | fails_geo_01_eq |         hop_would          
+-------------------------------+--------------+--------------+--------------+-----------------+----------------------------
+ depth 900 (di atas 800)       | f            | f            | t            | f               | SANITIZE_AND_LOG (WARNING)
+ depth negatif                 | f            | f            | t            | f               | SANITIZE_AND_LOG (WARNING)
+ event_id NULL                 | t            | f            | f            | f               | QUARANTINE (CRITICAL)
+ kontrol valid                 | f            | f            | f            | f               | PASS
+ latitude di luar BBox seismik | f            | f            | f            | t               | QUARANTINE (CRITICAL)
+ longitude di luar BBox        | f            | f            | f            | t               | QUARANTINE (CRITICAL)
+ magnitude 0 (batas bawah)     | f            | t            | f            | f               | QUARANTINE (CRITICAL)
+ magnitude 12 (di atas 10)     | f            | t            | f            | f               | QUARANTINE (CRITICAL)
+(8 rows)
+

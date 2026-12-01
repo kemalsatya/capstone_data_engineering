@@ -1,0 +1,8 @@
+WP-01,,Data Engineer,Ingestion raw 12 sumber,workspace/python/run_ingestion.py,,,,,
+WP-02,,Data Engineer,Staging + DQ gate (14 pipeline),workspace/hop-project/pipelines/,,,,,
+WP-03,,Data Architect,Raw Data Vault 2.0,sql/postgres-init/08-vault.sql,,,,,
+WP-04,,Data Architect,Business Vault spasial,sql/postgres-init/09-bv.sql,,,,,
+WP-05,,Analytics Engineer,Star schema + scoring,sql/postgres-init/10-mart.sql,,,,,
+WP-06,,BI Lead,Semantic views + Superset,sql/postgres-init/11-semantic.sql,,,,,
+WP-07,,Data Steward,Metadata governance + RBAC,workspace/metadata/catalog.csv,,,,,
+WP-08,,DataOps,"Observability, SLO, recovery",docs/RUNBOOK_AND_HANDOVER.md,,,,,
