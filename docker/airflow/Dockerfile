@@ -16,3 +16,5 @@ RUN curl -fL --retry 4 \
 COPY docker/airflow/bootstrap.sh /usr/local/bin/bootstrap-airflow.sh
 RUN chmod 755 /usr/local/bin/bootstrap-airflow.sh
 USER airflow
+RUN pip install --no-cache-dir pandas openpyxl requests python-dotenv \
+    kaggle duckdb pyarrow numpy shapely psycopg2-binary
