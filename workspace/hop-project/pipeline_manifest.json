@@ -48,6 +48,7 @@
     },
     {
       "table": "src_02_bnpb_bencana",
+      "additive_metric": { "key": "total_rumah_terendam", "expr": "flooded_house", "unit": "rumah" },
       "record_id_expr": "_src_file || '#' || _row_no",
       "dedup_exact": true,
       "dq_rules": [
@@ -79,6 +80,7 @@
     },
     {
       "table": "src_03_iklim_harian",
+      "additive_metric": { "key": "total_curah_hujan", "expr": "rr", "unit": "mm" },
       "record_id_expr": "COALESCE(station_id, 'NULL') || '|' || COALESCE(date::text, _row_no::text)",
       "date_formats": { "date": "DD-MM-YYYY" },
       "nullify_rules": {
@@ -150,6 +152,7 @@
     },
     {
       "table": "src_04_fitur_kabkota",
+      "additive_metric": { "key": "total_penduduk", "expr": "population_2024", "unit": "jiwa" },
       "record_id_expr": "COALESCE(bps_kabkota_code, _row_no::text)",
       "dq_rules": [
         {
@@ -172,6 +175,7 @@
     },
     {
       "table": "src_05_opencellid",
+      "additive_metric": { "key": "total_sampel", "expr": "samples", "unit": "sampel" },
       "record_id_expr": "COALESCE(radio,'') || '|' || COALESCE(net,'') || '|' || COALESCE(area,'') || '|' || COALESCE(cell,'')",
       "epoch_columns": ["created", "updated"],
       "spatial": { "type": "point", "lon": "lon", "lat": "lat" },
@@ -204,6 +208,7 @@
     },
     {
       "table": "src_06_ookla_tiles",
+      "additive_metric": { "key": "total_tes", "expr": "tests", "unit": "tes" },
       "record_id_expr": "COALESCE(quadkey, _row_no::text)",
       "spatial": { "type": "wkt_polygon", "wkt_col": "tile" },
       "dq_rules": [
@@ -235,6 +240,7 @@
     },
     {
       "table": "src_07_gppd",
+      "additive_metric": { "key": "total_kapasitas", "expr": "capacity_mw", "unit": "MW" },
       "record_id_expr": "COALESCE(gppd_idnr, _row_no::text)",
       "spatial": { "type": "point", "lon": "longitude", "lat": "latitude" },
       "dq_rules": [
@@ -297,6 +303,7 @@
     },
     {
       "table": "src_09_pop_isp",
+      "additive_metric": { "key": "total_pop_isp", "expr": "sebaran_pop_isp", "unit": "PoP" },
       "record_id_expr": "COALESCE(provinsi, 'NULL') || '|' || COALESCE(tahun::text, 'NULL')",
       "dq_rules": [
         {
@@ -341,6 +348,7 @@
     },
     {
       "table": "src_11_adm2",
+      "additive_metric": { "key": "total_luas", "expr": "area_sqkm", "unit": "km2" },
       "record_id_expr": "COALESCE(adm2_pcode, _row_no::text)",
       "spatial": { "type": "geojson_makevalid", "geojson_col": "geom_geojson", "pcode_col": "adm2_pcode" },
       "dq_rules": [
@@ -364,6 +372,7 @@
     },
     {
       "table": "src_12_penduduk_provinsi",
+      "additive_metric": { "key": "total_penduduk", "expr": "jumlah_penduduk_ribu", "unit": "ribu jiwa" },
       "record_id_expr": "COALESCE(provinsi, 'NULL') || '|' || COALESCE(tahun::text, 'NULL')",
       "dq_rules": [
         {

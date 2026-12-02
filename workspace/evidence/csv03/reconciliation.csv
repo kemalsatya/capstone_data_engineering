@@ -1,14 +1,14 @@
-RUN-20261201-E2E-RERUN,src_01_bmkg_gempa,217807,217807,0,1.0,,,,MATCH,EV-REC-01,
-RUN-20261201-E2E-RERUN,src_02_bnpb_bencana,28773,28444,-329,0.988566,,,,REVIEW,EV-REC-02,Delta -329 baris (lihat log pipeline / dedup)
-RUN-20261201-E2E-RERUN,src_03_iklim_harian,589265,589265,0,1.0,,,,MATCH,EV-REC-03,
-RUN-20261201-E2E-RERUN,src_03_iklim_provinsi,34,34,0,1.0,,,,MATCH,EV-REC-04,
-RUN-20261201-E2E-RERUN,src_03_iklim_stasiun,192,192,0,1.0,,,,MATCH,EV-REC-05,
-RUN-20261201-E2E-RERUN,src_04_fitur_kabkota,514,514,0,1.0,,,,MATCH,EV-REC-06,
-RUN-20261201-E2E-RERUN,src_05_opencellid,64534,64534,0,1.0,,,,MATCH,EV-REC-07,
-RUN-20261201-E2E-RERUN,src_06_ookla_tiles,236268,236268,0,1.0,,,,MATCH,EV-REC-08,
-RUN-20261201-E2E-RERUN,src_07_gppd,178,178,0,1.0,,,,MATCH,EV-REC-09,
-RUN-20261201-E2E-RERUN,src_08_osm_gardu,2823,2823,0,1.0,,,,MATCH,EV-REC-10,
-RUN-20261201-E2E-RERUN,src_09_pop_isp,34,34,0,1.0,,,,MATCH,EV-REC-11,
-RUN-20261201-E2E-RERUN,src_10_iklh_provinsi,152,152,0,1.0,,,,MATCH,EV-REC-12,
-RUN-20261201-E2E-RERUN,src_11_adm2,522,522,0,1.0,,,,MATCH,EV-REC-13,
-RUN-20261201-E2E-RERUN,src_12_penduduk_provinsi,186,186,0,1.0,,,,MATCH,EV-REC-14,
+RUN-20261201-E2E-RERUN,src_01_bmkg_gempa,217807,217807,0,1.0,,,,PASS,EV-REC-01,Tabel referensi tanpa ukuran aditif; diverifikasi lewat jumlah baris
+RUN-20261201-E2E-RERUN,src_02_bnpb_bencana.flooded_house,28773,28444,-329,0.988566,6332351.54,6331623.81,-727.73,REVIEW,EV-REC-02,Delta baris -329 dari dedup exact BNPB; total rumah terendam ikut turun karena baris yang dibuang
+RUN-20261201-E2E-RERUN,src_03_iklim_harian.rr,589265,589265,0,1.0,4026839.5,4020836.5,-6003.0,REVIEW,EV-REC-03,"Jumlah baris identik, tetapi total curah hujan turun: nullify_rules rr di luar 0-500 mm menjadi NULL di staging"
+RUN-20261201-E2E-RERUN,src_03_iklim_provinsi,34,34,0,1.0,,,,PASS,EV-REC-04,Tabel referensi tanpa ukuran aditif; diverifikasi lewat jumlah baris
+RUN-20261201-E2E-RERUN,src_03_iklim_stasiun,192,192,0,1.0,,,,PASS,EV-REC-05,Tabel referensi tanpa ukuran aditif; diverifikasi lewat jumlah baris
+RUN-20261201-E2E-RERUN,src_04_fitur_kabkota.population_2024,514,514,0,1.0,281603799.0,281603799.0,0.0,PASS,EV-REC-06,Baris dan total_penduduk (jiwa) identik; tidak ada nilai hilang
+RUN-20261201-E2E-RERUN,src_05_opencellid.samples,64534,64534,0,1.0,521333.0,521333.0,0.0,PASS,EV-REC-07,Baris dan total_sampel (sampel) identik; tidak ada nilai hilang
+RUN-20261201-E2E-RERUN,src_06_ookla_tiles.tests,236268,236268,0,1.0,5563572.0,5563572.0,0.0,PASS,EV-REC-08,Baris dan total_tes (tes) identik; tidak ada nilai hilang
+RUN-20261201-E2E-RERUN,src_07_gppd.capacity_mw,178,178,0,1.0,48751.42,48751.42,0.0,PASS,EV-REC-09,Baris dan total_kapasitas (MW) identik; tidak ada nilai hilang
+RUN-20261201-E2E-RERUN,src_08_osm_gardu,2823,2823,0,1.0,,,,PASS,EV-REC-10,Tabel referensi tanpa ukuran aditif; diverifikasi lewat jumlah baris
+RUN-20261201-E2E-RERUN,src_09_pop_isp.sebaran_pop_isp,34,34,0,1.0,5774.0,5774.0,0.0,PASS,EV-REC-11,Baris dan total_pop_isp (PoP) identik; tidak ada nilai hilang
+RUN-20261201-E2E-RERUN,src_10_iklh_provinsi,152,152,0,1.0,,,,PASS,EV-REC-12,Tabel referensi tanpa ukuran aditif; diverifikasi lewat jumlah baris
+RUN-20261201-E2E-RERUN,src_11_adm2.area_sqkm,522,522,0,1.0,1891077.03,1891077.03,0.0,PASS,EV-REC-13,Baris dan total_luas (km2) identik; tidak ada nilai hilang
+RUN-20261201-E2E-RERUN,src_12_penduduk_provinsi.jumlah_penduduk_ribu,186,186,0,1.0,1407711.0,1407711.0,0.0,PASS,EV-REC-14,Baris dan total_penduduk (ribu jiwa) identik; tidak ada nilai hilang

@@ -147,18 +147,36 @@ def build_dq_results(man, counts):
     return rows
 
 
-def build_reconciliation(counts, raw_counts, notes):
+def build_reconciliation(man):
+    """Jalankan workspace/sql/reconciliation_pairs.sql dan susun baris tab."""
+    sql = (WS / 'sql' / 'reconciliation_pairs.sql').read_text(encoding='utf-8')
+    res = q(sql)
+    metric_note = {
+        'src_02_bnpb_bencana': 'Delta baris -329 dari dedup exact BNPB; total rumah terendam ikut turun karena baris yang dibuang',
+        'src_03_iklim_harian': 'Jumlah baris identik, tetapi total curah hujan turun: nullify_rules rr di luar 0-500 mm menjadi NULL di staging',
+    }
     rows = []
-    for i, name in enumerate(sorted(set(counts) | set(raw_counts)), 1):
-        src, tgt = raw_counts.get(name), counts.get(name)
-        if src is None or tgt is None:
-            continue
-        delta = tgt - src
-        rate = round(min(src, tgt) / max(src, tgt), 6) if max(src, tgt) else 0.0
+    for i, r in enumerate(res, 1):
+        name = r['dataset']
+        col = (r['metric_column'] or '').strip()
+        dataset = f'{name}.{col}' if col else name
+        delta_rows = int(r['delta_rows'])
+        src_m = float(r['source_metric']) if r['source_metric'] not in (None, '') else None
+        tgt_m = float(r['target_metric']) if r['target_metric'] not in (None, '') else None
+        delta_m = float(r['delta_metric']) if r['delta_metric'] not in (None, '') else None
+        if col:
+            if name in metric_note:
+                interp = metric_note[name]
+            elif delta_m is not None and abs(delta_m) <= 0.01 and delta_rows == 0:
+                interp = f'Baris dan {r["metric_key"]} ({r["metric_unit"]}) identik; tidak ada nilai hilang'
+            else:
+                interp = f'Delta {r["metric_key"]}: {delta_m}'
+        else:
+            interp = 'Tabel referensi tanpa ukuran aditif; diverifikasi lewat jumlah baris'
         rows.append([
-            RUN_ID, name, src, tgt, delta, rate, '', '', '',
-            'MATCH' if delta == 0 else 'REVIEW',
-            f'EV-REC-{i:02d}', notes.get(name, ''),
+            RUN_ID, dataset, int(r['source_rows']), int(r['target_rows']), delta_rows,
+            float(r['count_match_rate']) if r['count_match_rate'] not in (None, '') else None,
+            src_m, tgt_m, delta_m, r['check_status'], f'EV-REC-{i:02d}', interp,
         ])
     return rows
 
@@ -314,11 +332,12 @@ def build_contributions():
             ], 1)]
 
 
-def build_evidence_index(run_id):
+def build_evidence_index(run_id, reconciliation_rows=None):
     mf = WS / 'evidence' / 'csv' / '02_Sources_Manifest.csv'
     mrows = list(csv.DictReader(open(mf, encoding='utf-8-sig'))) if mf.exists() else []
     n_files = len(mrows)
     n_src = len({r['source_id'] for r in mrows})
+    reconciliation_rows = reconciliation_rows or []
     items = [
         ('EV-01', 'Cakupan 514 kab/kota & 38 provinsi', 'KPIs!KPI-01', 'workspace/evidence/csv/01_Executive_KPI.csv',
          '514 wilayah, 38 provinsi', 'Model mencakup seluruh kab/kota Indonesia', 'Tidak mencakup level kecamatan'),
@@ -334,8 +353,9 @@ def build_evidence_index(run_id):
          '6/6 PASS; koordinat dimasking 2 desimal', 'Least privilege terbukti', 'Uji pada role lokal, bukan user produksi'),
         ('EV-07', 'Kegagalan terkontrol & pemulihan (RTO)', 'Tests; Operations', 'workspace/sql/failure_recovery_output.txt',
          'FAILED 12.46s -> RECOVERED 12.24s, 514 baris pulih', 'RTO < 60 detik terpenuhi', 'Kegagalan disimulasikan lewat trigger, bukan gangguan nyata'),
-        ('EV-08', 'Rekonsiliasi baris raw vs stg', 'Reconciliation', 'workspace/evidence/csv03/reconciliation.csv',
-         '14 pasangan; delta hanya SRC-02 (-329)', 'Delta terjelaskan oleh dedup', 'Tidak ada ukuran aditif yang direkonsiliasi'),
+        ('EV-08', 'Rekonsiliasi baris + satu ukuran aditif', 'Reconciliation', 'workspace/sql/reconciliation_pairs.sql',
+         '14 pasangan; 2 REVIEW (delta metrik), 12 PASS', 'Delta nilai terdeteksi walau jumlah baris sama',
+         'Satu metrik aditif per tabel; 5 tabel referensi tanpa metrik'),
         ('EV-09', 'Hasil per rule DQ', 'DQ_Results', 'workspace/evidence/csv03/dq_results.csv',
          '34 rule; 31 PASS, 3 WARNING di atas ambang gagal', 'Gerbang DQ berjalan; nol karantina CRITICAL', '3 rule WARNING gagal ambang dan sengaja tidak dilonggarkan'),
         ('EV-10', 'Rule DQ dari pipeline manifest', 'DQ_Rules', 'workspace/hop-project/pipeline_manifest.json',
@@ -365,6 +385,28 @@ def build_evidence_index(run_id):
     for eid, claim, ref, path, obs, interp, limit in items:
         rows.append([eid, claim, ref, path, 'v1.0-20261201', run_id, MEASURED_AT,
                      'Kelompok DE Capstone', obs, interp, limit, ''])
+
+    # Opsi 1: setiap baris Reconciliation didaftarkan sebagai entri Evidence_Index
+    for i, r in enumerate(reconciliation_rows):
+        (_, dataset, src_rows, tgt_rows, d_rows, _, s_metric, t_metric, d_metric,
+         status, ref_id, interp) = r[:12]
+        metric_txt = ''
+        if s_metric is not None:
+            metric_txt = f'; metrik {s_metric} -> {t_metric} (delta {d_metric})'
+        limitation = ('Tabel referensi tanpa ukuran aditif, hanya diverifikasi jumlah baris'
+                      if s_metric is None else
+                      ('Nilai berbeda walau jumlah baris sama; sebab dijelaskan di Interpretation'
+                       if d_rows == 0 and d_metric not in (None, 0) else
+                       'Metrik aditif tunggal per tabel; kolom lain tidak direkonsiliasi'))
+        rows.append([
+            ref_id,
+            f'Rekonsiliasi {dataset}: {src_rows} -> {tgt_rows} baris{metric_txt}',
+            f'Reconciliation!A{7 + i}',
+            'workspace/sql/reconciliation_pairs.sql; workspace/evidence/csv03/reconciliation.csv',
+            'v1.0-20261201', run_id, MEASURED_AT, 'Kelompok DE Capstone',
+            f'Delta baris {d_rows}; delta metrik {d_metric if d_metric is not None else "n/a"}; status {status}',
+            interp, limitation, '',
+        ])
     return rows
 
 
@@ -467,18 +509,20 @@ def main():
         if name in raw_counts and raw_counts[name] != counts[name]:
             notes[name] = f'Delta {counts[name]-raw_counts[name]} baris (lihat log pipeline / dedup)'
 
+    recon_rows = build_reconciliation(man)
+
     builders = {
         'Mapping_Lineage': build_mapping(man),
         'DQ_Rules': build_dq_rules(man),
         'DQ_Results': build_dq_results(man, counts),
-        'Reconciliation': build_reconciliation(counts, raw_counts, notes),
+        'Reconciliation': recon_rows,
         'KPIs': build_kpis(),
         'Tests': build_tests(),
         'Governance': build_governance(),
         'Operations': build_operations(),
         'Milestones': build_milestones(),
         'Contributions': build_contributions(),
-        'Evidence_Index': build_evidence_index(RUN_ID),
+        'Evidence_Index': build_evidence_index(RUN_ID, recon_rows),
     }
 
     for tab, rows in builders.items():
