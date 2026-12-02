@@ -1,6 +1,6 @@
 # Evidence Summary — DE Capstone Indonesia Data Center Site Intelligence
 
-*Diekspor otomatis dari PostgreSQL `labdata` pada 2026-12-02 00:44:36*
+*Diekspor otomatis dari PostgreSQL `labdata` pada 2026-12-02 18:48:15*
 
 ## 1. Executive KPI & Benchmark Operasional
 
@@ -23,9 +23,9 @@
 | Total Berkas Manifest Terdaftar | 22 | semantic.v_dc_dq_governance |
 | Total Baris Karantina Kritis (CRITICAL) | 0 | dq.quarantine_records |
 | Total Temuan Peringatan DQ (WARNING) | 15626 | dq.capstone_quality_issues |
-| Durasi E2E Master Workflow (SLA) | 09m 07s (547.41 detik) | wf_capstone_e2e_master.hwf (Tahap 6B) |
-| Idempotency Lintas 7 Skema (83 Tabel) | 100% PASS (0 baris berubah/ganda) | snapshot_before vs snapshot_after |
-| Performa SLO Query BI Top 15 / Hazard Trends | 0.103 ms / 2.741 ms (Target < 500 ms) | uat_verification_output.txt |
+| Durasi E2E Master Workflow (SLA) | 816.09 (13m 36s) (target <= 900 (15 menit) detik) | ops.sli_slo_targets SLO-01 |
+| Idempotency Lintas Tabel / Skema | 0 baris berubah (81 tabel) (target 0 baris berubah) | snapshot_before vs snapshot_after |
+| Performa SLO Query BI Top 15 / Hazard Trends | SLO-02=0.163 ms / SLO-03=3.513 ms | ops.sli_slo_targets SLO-02/SLO-03 |
 
 ## 2. Hasil Verifikasi UAT (Acceptance Criteria)
 

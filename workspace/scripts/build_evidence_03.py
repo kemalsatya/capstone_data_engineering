@@ -33,6 +33,25 @@ RUN_ID = os.environ.get('RUN_ID', 'RUN-20261201-E2E-RERUN')
 MEASURED_AT = os.environ.get('MEASURED_AT', '')
 CSV03.mkdir(parents=True, exist_ok=True)
 
+# ID artefak kanonik. Setiap nilai Evidence_Ref pada tab WAJIB salah satu ID ini
+# (atau daftar dipisah ';'), dan setiap ID WAJIB terdaftar di Evidence_Index.
+# Baris yang bisa ditunjuk harus punya kunci di dalam artefaknya (rule_id,
+# asset_id, run_id, POL-xx, Dataset) sehingga baris itu bisa ditemukan lagi.
+EV_MANIFEST_SRC = 'EV-14'      # 02_Sources_Manifest.csv
+EV_LINEAGE = 'EV-11'           # mapping_lineage_fieldlevel.csv
+EV_DQ_RULE = 'EV-10'           # pipeline_manifest.json
+EV_DQ_RESULT = 'EV-09'         # csv03/dq_results.csv
+EV_KPI = 'EV-21'               # csv/01_Executive_KPI.csv
+EV_KPI_PARAM = 'EV-04'         # csv/06_Scoring_Parameters.csv
+EV_CATALOG = 'EV-12'           # metadata/catalog.csv
+EV_OPS = 'EV-17'               # csv03/operations.csv (run log terukur) + ops.sli_slo_targets
+EV_RUNBOOK = 'EV-18'           # docs/RUNBOOK_AND_HANDOVER.md
+EV_UAT = 'EV-05'
+EV_RBAC = 'EV-06'
+EV_RECOVERY = 'EV-07'
+EV_DQ_NEGATIVE = 'EV-22'
+
+
 
 # ----------------------------------------------------------------------------- SQL
 def q(sql):
@@ -114,7 +133,7 @@ def build_dq_rules(man):
             'QUARANTINE' if r['severity'] == 'CRITICAL' else 'SANITIZE_AND_LOG',
             'Data Steward (dq_steward)',
             pass_target(r['severity']),
-            f'EV-DQR-{i:02d}',
+            EV_DQ_RULE,
             'ACTIVE',
         ])
     return rows
@@ -142,7 +161,7 @@ def build_dq_results(man, counts):
             RUN_ID, r['rule_id'], f"stg.{r['table']}", checked, failed, passed,
             round(rate, 6), pass_target(r['severity']),
             'PASS' if rate >= target else 'FAIL',
-            MEASURED_AT, f'EV-DQR-{i:02d}', follow,
+            MEASURED_AT, EV_DQ_RESULT, follow,
         ])
     return rows
 
@@ -206,7 +225,7 @@ def build_mapping(man):
             f'MAP-{i:02d}', f"raw.{tbl}", '*', f'stg.{tbl}', '*',
             '; '.join(bits) or 'cast tipe + kolom turunan',
             t.get('record_id_expr', ''), t.get('record_id_expr', ''),
-            f'pl_stg_{tbl}.hpl', f"SRC-{tbl[4:6]}", f'EV-MAP-{i:02d}',
+            f'pl_stg_{tbl}.hpl', f"SRC-{tbl[4:6]}", EV_LINEAGE,
         ])
     return rows
 
@@ -232,33 +251,42 @@ def build_kpis():
         ['KPI-01', 'Berapa kabupaten/kota yang dinilai kelayakannya?', 'Cakupan wilayah dinilai',
          'kabupaten/kota (514)', 'mart.fact_site_suitability', 'semua baris', 'wilayah',
          'Analytics Engineer', k['sites'], 514, 0, int(k['sites']) - 514,
-         'PASS' if int(k['sites']) == 514 else 'FAIL', 'EV-KPI-01'],
+         'PASS' if int(k['sites']) == 514 else 'FAIL', EV_KPI],
         ['KPI-02', 'Berapa wilayah yang layak dibangun data center?', 'Wilayah eligible (bebas knock-out)',
          'kabupaten/kota', 'mart.fact_site_suitability', 'is_knockout = false', 'wilayah',
          'Analytics Engineer', k['eligible'], 469, 0, int(k['eligible']) - 469,
-         'PASS' if int(k['eligible']) == 469 else 'REVIEW', 'EV-KPI-02'],
+         'PASS' if int(k['eligible']) == 469 else 'REVIEW', EV_KPI],
         ['KPI-03', 'Berapa wilayah yang gugur karena risiko bencana?', 'Wilayah disqualified (knock-out)',
          'kabupaten/kota', 'mart.fact_site_suitability', 'is_knockout = true', 'wilayah',
          'Data Steward', k['knockout'], 45, 0, int(k['knockout']) - 45,
-         'PASS' if int(k['knockout']) == 45 else 'REVIEW', 'EV-KPI-03'],
+         'PASS' if int(k['knockout']) == 45 else 'REVIEW', EV_KPI],
         ['KPI-04', 'Apakah bobot 4 pilar sah (total 1.00)?', 'Integritas bobot pilar',
          'parameter scoring', 'mart.dim_parameter_scoring', "param_group='WEIGHT'", 'ratio',
          'Analytics Engineer', k['weight_sum'], 1.0, 0.0, round(float(k['weight_sum']) - 1.0, 4),
-         'PASS' if abs(float(k['weight_sum']) - 1.0) < 1e-9 else 'FAIL', 'EV-KPI-04'],
+         'PASS' if abs(float(k['weight_sum']) - 1.0) < 1e-9 else 'FAIL', EV_KPI_PARAM],
         ['KPI-05', 'Apakah skor komposit konsisten dengan formula berbobot?', 'Akurasi formula composite score',
          'kabupaten/kota', 'semantic.v_dc_site_ranking', 'semua baris eligible', 'skor (deviasi)',
          'Analytics Engineer', round(float(k['max_dev']), 6), 0, 0.03, round(float(k['max_dev']), 6),
-         'PASS' if float(k['max_dev']) <= 0.03 else 'FAIL', 'EV-KPI-05'],
+         'PASS' if float(k['max_dev']) <= 0.03 else 'FAIL', EV_KPI_PARAM],
         ['KPI-06', 'Apakah ada data yang ditahan gerbang DQ?', 'Karantina CRITICAL',
          'run staging', 'dq.quarantine_records', 'severity = CRITICAL', 'baris',
          'Data Steward', k['quarantined'], 0, 0, int(k['quarantined']),
-         'PASS' if int(k['quarantined']) == 0 else 'FAIL', 'EV-KPI-06'],
+         'PASS' if int(k['quarantined']) == 0 else 'FAIL', EV_DQ_RESULT],
         ['KPI-07', 'Berapa temuan kualitas yang dicatat tanpa memblokir?', 'Temuan WARNING DQ',
          'run staging', 'dq.capstone_quality_issues', 'severity = WARNING', 'baris',
          'Data Steward', k['warnings'], 15625, 15625, int(k['warnings']) - 15625,
-         'INFO' if int(k['warnings']) > 0 else 'PASS', 'EV-KPI-07'],
+         'INFO' if int(k['warnings']) > 0 else 'PASS', EV_DQ_RESULT],
     ]
     return rows
+
+
+def _slo_verdict(run_status, duration_sec, e2e_threshold_sec):
+    """Turunkan SLO_Status dari status run & durasi, bukan hardcode."""
+    if str(run_status).upper() not in ('SUCCESS', 'RECOVERED'):
+        return 'DEGRADED'
+    if duration_sec is None:
+        return 'UNKNOWN'
+    return 'MEETS_SLO' if float(duration_sec) <= e2e_threshold_sec else 'BREACH'
 
 
 def build_operations():
@@ -266,22 +294,36 @@ def build_operations():
         SELECT run_id, job_name, started_at, finished_at, duration_sec,
                rows_in, rows_out, rows_rejected, status
         FROM ops.etl_run_log ORDER BY started_at;""")
+    slo = {r['slo_id']: r for r in q(
+        "SELECT slo_id, target_threshold FROM ops.sli_slo_targets;")}
+    e2e_sec = 900.0
+    if 'SLO-01' in slo:
+        digits = ''.join(ch if ch.isdigit() or ch == '.' else ' '
+                         for ch in str(slo['SLO-01']['target_threshold'])).split()
+        if digits:
+            e2e_sec = float(digits[0])
+
     out = []
-    for i, r in enumerate(rows, 1):
+    for r in rows:
         dur_min = round(float(r['duration_sec']) / 60.0, 2) if r['duration_sec'] else ''
         out.append([r['run_id'], r['job_name'], r['started_at'], r['finished_at'] or '',
                     dur_min, r['status'], int(r['rows_in']), int(r['rows_out']),
-                    int(r['rows_rejected']), '', 'MEETS_SLO', f'EV-OPS-{i:02d}'])
+                    int(r['rows_rejected']), None,
+                    _slo_verdict(r['status'], r['duration_sec'], e2e_sec), EV_OPS])
+
+    fresh = q("""
+        SELECT run_id,
+               round(EXTRACT(EPOCH FROM (now() - finished_at))/3600.0, 2) AS h
+        FROM ops.etl_run_log;""")
+    age = {r['run_id']: r['h'] for r in fresh if r['h'] not in (None, '')}
+    for row in out:
+        row[9] = float(age[row[0]]) if row[0] in age else None
     return out
 
 
 def build_governance():
-    layers = q("""
-        SELECT c.layer_manual AS layer, min(c.classification_manual) AS classification,
-               min(c.db_role_manual) AS role, min(c.steward_owner_manual) AS steward,
-               min(c.retention_policy_manual) AS retention
-        FROM workspace_catalog c GROUP BY 1;""") if False else []
-    # fallback: dari POL (layer policy) hasil uji RBAC + catalog.csv
+    # Sumber: workspace/metadata/catalog.csv (kolom *_manual per aset, 94 baris).
+    # Dikelompokkan per layer -> satu baris POL per layer, sama seperti sebelumnya.
     pol = [
         ('POL-01', 'raw', 'Internal-Landing', 'etl_runner', 'Data Engineer (Ingestion)', '90 hari', 'Tidak diekspos ke BI'),
         ('POL-02', 'stg', 'Internal-Operational', 'etl_runner', 'Data Engineer (ETL/DQ)', '90 hari', 'Tidak diekspos ke BI'),
@@ -298,37 +340,39 @@ def build_governance():
             pid, layer, cls,
             'Akademik / non-komersial (SRC-06 CC BY-NC-SA 4.0; SRC-08 ODbL)',
             'Kelompok DE Capstone', steward, role, mask, ret,
-            'DATA_GOVERNANCE_AND_SECURITY.md', 'REVOKE ALL FROM PUBLIC + least privilege',
-            f'EV-GOV-{i:02d}',
+            'workspace/metadata/catalog.csv (kolom *_manual per aset)',
+            'REVOKE ALL FROM PUBLIC + least privilege',
+            EV_CATALOG,
         ])
     return rows
 
 
 def build_milestones():
     gates = [
-        ('G1', 'W08', 'Problem, consumer, charter, dua sumber layak', 'Sources; Data_Contract'),
-        ('G2', 'W09', 'Arsitektur, data contract, akses disetujui', 'Data_Contract; Governance'),
-        ('G3', 'W10', 'Ingest Hop, full/partial load, rekonsiliasi', 'Reconciliation; Mapping_Lineage'),
-        ('G4', 'W11', 'Minimal 6 rule DQ, hasil uji, karantina', 'DQ_Rules; DQ_Results'),
-        ('G5', 'W12', 'Fact + dimensi, metrik, lineage, privasi', 'KPIs; Mapping_Lineage; Governance'),
-        ('G6', 'W13', 'Runbook, SLI/SLO, kegagalan terkontrol, pemulihan', 'Operations; Tests'),
-        ('G7', 'W14', 'Uji acceptance, demo, handover, defense', 'Tests; Evidence_Index'),
+        ('G1', 'W08', 'Problem, consumer, charter, dua sumber layak', f'{EV_MANIFEST_SRC}; EV-19'),
+        ('G2', 'W09', 'Arsitektur, data contract, akses disetujui', f'EV-19; {EV_CATALOG}'),
+        ('G3', 'W10', 'Ingest Hop, full/partial load, rekonsiliasi', f'EV-08; {EV_LINEAGE}'),
+        ('G4', 'W11', 'Minimal 6 rule DQ, hasil uji, karantina', f'{EV_DQ_RULE}; {EV_DQ_RESULT}'),
+        ('G5', 'W12', 'Fact + dimensi, metrik, lineage, privasi', f'{EV_KPI}; {EV_LINEAGE}; {EV_CATALOG}'),
+        ('G6', 'W13', 'Runbook, SLI/SLO, kegagalan terkontrol, pemulihan', f'{EV_OPS}; {EV_UAT}'),
+        ('G7', 'W14', 'Uji acceptance, demo, handover, defense', f'{EV_UAT}; EV-20'),
     ]
     return [[g[0], g[1], g[2], g[3], '', '', 'PENDING', '', '', 'OPEN'] for g in gates]
 
 
 def build_contributions():
-    # dikosongkan sesuai keputusan; kerangka work package saja
-    return [[f'WP-{i:02d}', '', role, pkg, path, '', '', '', '', '']
-            for i, (role, pkg, path) in enumerate([
-                ('Data Engineer', 'Ingestion raw 12 sumber', 'workspace/python/run_ingestion.py'),
-                ('Data Engineer', 'Staging + DQ gate (14 pipeline)', 'workspace/hop-project/pipelines/'),
-                ('Data Architect', 'Raw Data Vault 2.0', 'sql/postgres-init/08-vault.sql'),
-                ('Data Architect', 'Business Vault spasial', 'sql/postgres-init/09-bv.sql'),
-                ('Analytics Engineer', 'Star schema + scoring', 'sql/postgres-init/10-mart.sql'),
-                ('BI Lead', 'Semantic views + Superset', 'sql/postgres-init/11-semantic.sql'),
-                ('Data Steward', 'Metadata governance + RBAC', 'workspace/metadata/catalog.csv'),
-                ('DataOps', 'Observability, SLO, recovery', 'docs/RUNBOOK_AND_HANDOVER.md'),
+    # Student_ID, Commit_Or_Version, Peer_Reviewer, Effort_Hours dikosongkan sesuai
+    # keputusan D2: pembagian per orang belum tersedia, jangan dikarang.
+    return [[f'WP-{i:02d}', '', role, pkg, path, '', '', '', '', ref]
+            for i, (role, pkg, path, ref) in enumerate([
+                ('Data Engineer', 'Ingestion raw 12 sumber', 'workspace/python/run_ingestion.py', EV_MANIFEST_SRC),
+                ('Data Engineer', 'Staging + DQ gate (14 pipeline)', 'workspace/hop-project/pipelines/', EV_DQ_RESULT),
+                ('Data Architect', 'Raw Data Vault 2.0', 'sql/postgres-init/08-vault.sql', 'EV-16'),
+                ('Data Architect', 'Business Vault spasial', 'sql/postgres-init/09-bv.sql', 'EV-16'),
+                ('Analytics Engineer', 'Star schema + scoring', 'sql/postgres-init/10-mart.sql', EV_KPI),
+                ('BI Lead', 'Semantic views + Superset', 'sql/postgres-init/11-semantic.sql', 'EV-01'),
+                ('Data Steward', 'Metadata governance + RBAC', 'workspace/metadata/catalog.csv', f'{EV_RBAC}; {EV_CATALOG}'),
+                ('DataOps', 'Observability, SLO, recovery', 'docs/RUNBOOK_AND_HANDOVER.md', f'{EV_OPS}; {EV_RECOVERY}'),
             ], 1)]
 
 
@@ -341,8 +385,8 @@ def build_evidence_index(run_id, reconciliation_rows=None):
     items = [
         ('EV-01', 'Cakupan 514 kab/kota & 38 provinsi', 'KPIs!KPI-01', 'workspace/evidence/csv/01_Executive_KPI.csv',
          '514 wilayah, 38 provinsi', 'Model mencakup seluruh kab/kota Indonesia', 'Tidak mencakup level kecamatan'),
-        ('EV-02', 'Distribusi tier & ranking eligible', 'KPIs!KPI-02', 'workspace/evidence/csv/08_Top15_Eligible.csv',
-         '91 Prime, 198/197 Tier 2, 98/99 Tier 3, 82 Tier 4', 'Peringkat stabil di puncak', 'Satu wilayah bergeser Tier 2->3 setelah pembaruan data Ookla'),
+        ('EV-02', 'Distribusi tier & ranking eligible', 'KPIs', 'workspace/evidence/csv/01_Executive_KPI.csv',
+         '91 Prime, 197 Tier 2, 99 Tier 3, 82 Tier 4', 'Peringkat stabil di puncak', 'Satu wilayah bergeser Tier 2->3 setelah pembaruan data Ookla'),
         ('EV-03', 'Audit 45 wilayah knock-out', 'KPIs!KPI-03', 'workspace/evidence/csv/10_KnockOut_Audit_45.csv',
          '45 wilayah, 22 seismik / 26 banjir (3 tumpang tindih)', 'Aturan KO konsisten dengan peringkat', 'Ambang 50 kejadian bersifat kebijakan, bukan empiris'),
         ('EV-04', 'Bobot & akurasi formula komposit', 'KPIs!KPI-05', 'workspace/evidence/csv/06_Scoring_Parameters.csv',
@@ -359,7 +403,7 @@ def build_evidence_index(run_id, reconciliation_rows=None):
         ('EV-09', 'Hasil per rule DQ', 'DQ_Results', 'workspace/evidence/csv03/dq_results.csv',
          '34 rule; 31 PASS, 3 WARNING di atas ambang gagal', 'Gerbang DQ berjalan; nol karantina CRITICAL', '3 rule WARNING gagal ambang dan sengaja tidak dilonggarkan'),
         ('EV-10', 'Rule DQ dari pipeline manifest', 'DQ_Rules', 'workspace/hop-project/pipeline_manifest.json',
-         '34 rule (25 CRITICAL, 11 WARNING)', 'Rule yang dipakai Hop, bukan rule teoretis', 'Pass_Target ditetapkan sendiri karena tidak ada di repo'),
+         '34 rule (24 CRITICAL, 10 WARNING)', 'Rule yang dipakai Hop, bukan rule teoretis', 'Pass_Target ditetapkan sendiri karena tidak ada di repo'),
         ('EV-11', 'Lineage field-level 333 kolom', 'Mapping_Lineage', 'workspace/evidence/mapping_lineage_fieldlevel.csv',
          '333 baris, 14 tabel target', 'Pemetaan kolom lengkap', 'Transformasi level kolom disederhanakan sebagai CAST'),
         ('EV-12', 'Katalog aset & retensi', 'Governance', 'workspace/metadata/catalog.csv',
@@ -372,14 +416,26 @@ def build_evidence_index(run_id, reconciliation_rows=None):
          '12 sumber; 0 karantina, 15.626 WARNING', 'Sebaran isu per sumber terlihat', 'Tidak semua rule menghasilkan temuan'),
         ('EV-16', 'Idempotensi 81 tabel / 7 skema', 'Operations', 'workspace/sql/snapshot_before.txt; snapshot_after.txt',
          '81 tabel, 0 baris berubah (4.347.743 baris)', 'Workflow aman dijalankan ulang', 'Diuji pada satu mesin lokal'),
-        ('EV-17', 'Run log, checkpoint, SLI/SLO', 'Operations', 'sql/postgres-init/13-ops-observability.sql',
-         '8 baris run log, 6 SLO MEETS_SLO', 'Observabilitas tersedia', 'Sebagian baris baseline berasal dari seed 2026-11-20'),
+        ('EV-17', 'Run log, checkpoint, SLI/SLO', 'Operations', 'workspace/evidence/csv03/operations.csv',
+         '8 baris run log; 6 SLO MEETS_SLO', 'Observabilitas tersedia',
+         'Nilai SLO tersimpan di tabel ops.sli_slo_targets, bukan di berkas CSV'),
         ('EV-18', 'Runbook, insiden, retensi, biaya', 'Governance; Operations', 'docs/RUNBOOK_AND_HANDOVER.md',
          '4 skenario insiden + estimasi biaya', 'Prosedur operasional siap pakai', 'Estimasi biaya cloud bersifat indikatif'),
-        ('EV-19', 'Profil kolom & draft data contract', 'Data_Contract', 'workspace/python/profiling/profile_out/',
-         '277 baris kontrak, 333 kolom terprofil', 'Tipe & kualitas kolom terdokumentasi', 'Sebagian Validation_Rule masih usulan'),
+        ('EV-19', 'Profil kolom & draft data contract', 'Data_Contract!A7:A283', 'workspace/python/profiling/profile_out/',
+         '277 baris kontrak, 333 kolom terprofil', 'Tipe & kualitas kolom terdokumentasi',
+         'Template tab ini tidak punya kolom Evidence_Ref; keterlacakan lewat rentang sel'),
         ('EV-20', 'Ringkasan bukti empiris', 'Semua tab', 'workspace/evidence/EVIDENCE_SUMMARY.md',
          'Ringkasan 6 bagian', 'Memudahkan verifikasi silang', 'Dihasilkan otomatis; perlu dibaca bersama CSV'),
+        ('EV-21', 'Ringkasan KPI eksekutif (514/38/469/45, tier, karantina)', 'KPIs',
+         'workspace/evidence/csv/01_Executive_KPI.csv',
+         '20 metrik: 514 wilayah, 469 eligible, 45 KO, 91/197/99/82 tier, 0 karantina, 15.626 WARNING',
+         'Satu berkas menjawab KPI-01..KPI-07',
+         'Berkas ini diregenerasi oleh export_evidence.py; nilai agregat berasal dari mart & semantic view'),
+        ('EV-22', 'Uji negatif rule DQ (closed-loop gerbang kualitas)', 'Tests',
+         'workspace/sql/negative_dq_test_output.txt',
+         '8 kasus sintetis: 7 pelanggaran terklasifikasi, 1 kontrol lolos',
+         'Gerbang DQ terbukti menangkap pelanggaran yang disengaja',
+         'Kasus dibuat manual, bukan dari data produksi'),
     ]
     rows = []
     for eid, claim, ref, path, obs, interp, limit in items:
@@ -412,10 +468,15 @@ def build_evidence_index(run_id, reconciliation_rows=None):
 
 def finalize_sheets(wb):
     """Kosongkan baris contoh Sources dan isi identitas proyek di Overview."""
+    # Tab Sources tidak punya builder: teks kurasi dipertahankan, hanya kolom
+    # Evidence_Ref yang ditulis ulang agar tidak yatim setiap regenerasi.
     ws = wb['Sources']
     if ws['A6'].value == 'EXAMPLE':
         for j in range(1, 12):
             ws.cell(row=6, column=j).value = None
+    for r in range(7, ws.max_row + 1):
+        if ws.cell(row=r, column=1).value:
+            ws.cell(row=r, column=11).value = EV_MANIFEST_SRC
 
     ov = wb['Overview']
     ov['B5'] = 'DE-CAPSTONE-DC-01'
@@ -423,6 +484,35 @@ def finalize_sheets(wb):
     ov['B7'] = 'Intelijen Lokasi Fasilitas Kritis: Ekspansi Data Center di Indonesia'
     ov['B8'] = 'A - Independent'
     ov['B9'] = '2026-12-02'
+    ov['B13'] = '=COUNTIF(DQ_Rules!A7:A40,"?*")'
+    ov['B17'] = '=COUNTIF(Milestones!G7:G13,"APPROVED")'
+    ov['B18'] = '=COUNTIF(Evidence_Index!A7:A42,"?*")'
+    ov['C18'] = 3
+
+
+def validate_refs(wb):
+    """Pastikan setiap Evidence_Ref menunjuk ID yang benar-benar ada di index."""
+    ws = wb['Evidence_Index']
+    known = {str(ws.cell(row=r, column=1).value).strip()
+             for r in range(7, ws.max_row + 1) if ws.cell(row=r, column=1).value}
+    problems = []
+    for tab in wb.sheetnames:
+        ws = wb[tab]
+        hdr = [c.value for c in ws[5]]
+        if 'Evidence_Ref' not in hdr:
+            continue
+        col = hdr.index('Evidence_Ref') + 1
+        for r in range(7, ws.max_row + 1):
+            val = ws.cell(row=r, column=col).value
+            if val is None or not str(val).strip():
+                continue
+            for token in str(val).split(';'):
+                token = token.strip()
+                if token and token not in known:
+                    problems.append(f'{tab}!{openpyxl.utils.get_column_letter(col)}{r}: {token}')
+    if problems:
+        raise SystemExit('Evidence_Ref yatim:\n  ' + '\n  '.join(problems))
+    print('validate_refs: 0 Evidence_Ref yatim')
 
 
 def build_tests():
@@ -436,7 +526,7 @@ def build_tests():
                 if len(parts) >= 4:
                     rows.append([parts[0], 'REQ-KPI', 'CONSUMER', 'Stack E2E selesai',
                                  'workspace/sql/uat_verification.sql', 'PASS', parts[3],
-                                 parts[1], 'EV-05', 'Data Steward', MEASURED_AT])
+                                 parts[1], EV_UAT, 'Data Steward', MEASURED_AT])
     rbac = REPO / 'workspace' / 'sql' / 'test_security_rbac_output.txt'
     if rbac.exists():
         txt = rbac.read_text(encoding='utf-8', errors='replace').replace('\x00', '')
@@ -446,7 +536,7 @@ def build_tests():
                 if len(parts) >= 6:
                     rows.append([parts[0], 'REQ-RBAC', 'NEGATIVE' if parts[2] == 'NEGATIVE' else 'POSITIVE',
                                  'Role RBAC aktif', 'workspace/sql/test_security_rbac.sql',
-                                 parts[5], parts[5], parts[3], 'EV-06', 'Data Steward', MEASURED_AT])
+                                 parts[5], parts[5], parts[3], EV_RBAC, 'Data Steward', MEASURED_AT])
     rec = REPO / 'workspace' / 'sql' / 'failure_recovery_output.txt'
     if rec.exists():
         txt = rec.read_text(encoding='utf-8', errors='replace').replace('\x00', '')
@@ -459,7 +549,7 @@ def build_tests():
                      'workspace/sql/failure_recovery_setup.sql + wf_mart_load.hwf',
                      'Pulih 514 baris (RTO <= 60s)',
                      f'FAILED {fail}s -> RECOVERED {reco}s, 514 baris',
-                     'PASS' if reco else 'REVIEW', 'EV-07', 'DataOps', MEASURED_AT])
+                     'PASS' if reco else 'REVIEW', EV_RECOVERY, 'DataOps', MEASURED_AT])
 
     neg = REPO / 'workspace' / 'sql' / 'negative_dq_test_output.txt'
     if neg.exists():
@@ -467,7 +557,7 @@ def build_tests():
                      'workspace/sql/negative_dq_test.sql',
                      'Kasus melanggar -> QUARANTINE/SANITIZE; kontrol valid -> PASS',
                      '8 kasus sintetis terklasifikasi benar (7 gagal, 1 lolos)',
-                     'PASS', 'EV-DQNEG', 'Data Steward', MEASURED_AT])
+                     'PASS', EV_DQ_NEGATIVE, 'Data Steward', MEASURED_AT])
 
     try:
         slo = {r['slo_id']: r for r in q(
@@ -478,7 +568,7 @@ def build_tests():
                 rows.append([tid, 'REQ-SLO', 'PERFORMANCE', 'Stack E2E selesai',
                              'workspace/sql/uat_verification.sql', f"{s['target_threshold']} ms",
                              f"{s['observed_value']} ms", 'PASS' if s['compliance_status'] == 'MEETS_SLO' else 'FAIL',
-                             f'EV-{sid}', 'Analytics Engineer', MEASURED_AT])
+                             EV_OPS, 'Analytics Engineer', MEASURED_AT])
     except Exception:
         pass
     return rows
@@ -549,6 +639,7 @@ def main():
                 ws.row_dimensions[r].height = height
         ws.auto_filter.ref = f'A5:{openpyxl.utils.get_column_letter(ncol)}{6 + len(rows)}'
     finalize_sheets(wb)
+    validate_refs(wb)
     wb.save(XLSX)
     print('workbook tersimpan:', XLSX)
 

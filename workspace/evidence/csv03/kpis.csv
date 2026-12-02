@@ -1,7 +1,7 @@
-KPI-01,Berapa kabupaten/kota yang dinilai kelayakannya?,Cakupan wilayah dinilai,kabupaten/kota (514),mart.fact_site_suitability,semua baris,wilayah,Analytics Engineer,514,514,0,0,PASS,EV-KPI-01
-KPI-02,Berapa wilayah yang layak dibangun data center?,Wilayah eligible (bebas knock-out),kabupaten/kota,mart.fact_site_suitability,is_knockout = false,wilayah,Analytics Engineer,469,469,0,0,PASS,EV-KPI-02
-KPI-03,Berapa wilayah yang gugur karena risiko bencana?,Wilayah disqualified (knock-out),kabupaten/kota,mart.fact_site_suitability,is_knockout = true,wilayah,Data Steward,45,45,0,0,PASS,EV-KPI-03
-KPI-04,Apakah bobot 4 pilar sah (total 1.00)?,Integritas bobot pilar,parameter scoring,mart.dim_parameter_scoring,param_group='WEIGHT',ratio,Analytics Engineer,1.0000,1.0,0.0,0.0,PASS,EV-KPI-04
-KPI-05,Apakah skor komposit konsisten dengan formula berbobot?,Akurasi formula composite score,kabupaten/kota,semantic.v_dc_site_ranking,semua baris eligible,skor (deviasi),Analytics Engineer,0.0,0,0.03,0.0,PASS,EV-KPI-05
-KPI-06,Apakah ada data yang ditahan gerbang DQ?,Karantina CRITICAL,run staging,dq.quarantine_records,severity = CRITICAL,baris,Data Steward,0,0,0,0,PASS,EV-KPI-06
-KPI-07,Berapa temuan kualitas yang dicatat tanpa memblokir?,Temuan WARNING DQ,run staging,dq.capstone_quality_issues,severity = WARNING,baris,Data Steward,15626,15625,15625,1,INFO,EV-KPI-07
+KPI-01,Berapa kabupaten/kota yang dinilai kelayakannya?,Cakupan wilayah dinilai,kabupaten/kota (514),mart.fact_site_suitability,semua baris,wilayah,Analytics Engineer,514,514,0,0,PASS,EV-21
+KPI-02,Berapa wilayah yang layak dibangun data center?,Wilayah eligible (bebas knock-out),kabupaten/kota,mart.fact_site_suitability,is_knockout = false,wilayah,Analytics Engineer,469,469,0,0,PASS,EV-21
+KPI-03,Berapa wilayah yang gugur karena risiko bencana?,Wilayah disqualified (knock-out),kabupaten/kota,mart.fact_site_suitability,is_knockout = true,wilayah,Data Steward,45,45,0,0,PASS,EV-21
+KPI-04,Apakah bobot 4 pilar sah (total 1.00)?,Integritas bobot pilar,parameter scoring,mart.dim_parameter_scoring,param_group='WEIGHT',ratio,Analytics Engineer,1.0000,1.0,0.0,0.0,PASS,EV-04
+KPI-05,Apakah skor komposit konsisten dengan formula berbobot?,Akurasi formula composite score,kabupaten/kota,semantic.v_dc_site_ranking,semua baris eligible,skor (deviasi),Analytics Engineer,0.0,0,0.03,0.0,PASS,EV-04
+KPI-06,Apakah ada data yang ditahan gerbang DQ?,Karantina CRITICAL,run staging,dq.quarantine_records,severity = CRITICAL,baris,Data Steward,0,0,0,0,PASS,EV-09
+KPI-07,Berapa temuan kualitas yang dicatat tanpa memblokir?,Temuan WARNING DQ,run staging,dq.capstone_quality_issues,severity = WARNING,baris,Data Steward,15626,15625,15625,1,INFO,EV-09

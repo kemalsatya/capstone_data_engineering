@@ -68,11 +68,20 @@ QUERIES = [
         UNION ALL
         SELECT 'Total Temuan Peringatan DQ (WARNING)', COALESCE(SUM(warning_issues), 0)::text, 'dq.capstone_quality_issues' FROM semantic.v_dc_dq_governance
         UNION ALL
-        SELECT 'Durasi E2E Master Workflow (SLA)', '09m 07s (547.41 detik)', 'wf_capstone_e2e_master.hwf (Tahap 6B)'
+        SELECT 'Durasi E2E Master Workflow (SLA)',
+               (SELECT observed_value::text || ' (target ' || target_threshold || ' detik)'
+                  FROM ops.sli_slo_targets WHERE slo_id = 'SLO-01'),
+               'ops.sli_slo_targets SLO-01'
         UNION ALL
-        SELECT 'Idempotency Lintas 7 Skema (83 Tabel)', '100% PASS (0 baris berubah/ganda)', 'snapshot_before vs snapshot_after'
+        SELECT 'Idempotency Lintas Tabel / Skema',
+               (SELECT observed_value || ' (target ' || target_threshold || ')'
+                  FROM ops.sli_slo_targets WHERE slo_id = 'SLO-04'),
+               'snapshot_before vs snapshot_after'
         UNION ALL
-        SELECT 'Performa SLO Query BI Top 15 / Hazard Trends', '0.103 ms / 2.741 ms (Target < 500 ms)', 'uat_verification_output.txt';
+        SELECT 'Performa SLO Query BI Top 15 / Hazard Trends',
+               (SELECT string_agg(slo_id || '=' || observed_value || ' ' || unit, ' / ' ORDER BY slo_id)
+                  FROM ops.sli_slo_targets WHERE slo_id IN ('SLO-02','SLO-03')),
+               'ops.sli_slo_targets SLO-02/SLO-03';
         """,
     ),
     (
