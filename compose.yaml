@@ -87,6 +87,16 @@ services:
       LAB_DB_USER: labuser
       LAB_DB_PASSWORD: ${POSTGRES_PASSWORD:?Run init to generate .env}
       LAB_WORKSPACE: /opt/lab/workspace
+      # Kredensial sumber data untuk DAG capstone_raw_ingestion. Diteruskan eksplisit
+      # karena container tidak membaca .env dari host; kosong = sumber terkait dilewati.
+      KAGGLE_API_TOKEN: ${KAGGLE_API_TOKEN:-}
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
+      OPENCELLID_TOKEN: ${OPENCELLID_TOKEN:-}
+      BPS_API_KEY: ${BPS_API_KEY:-}
+      BPS_PENDUDUK_ID_TABEL: ${BPS_PENDUDUK_ID_TABEL:-}
+      BPS_PENDUDUK_WILAYAH: ${BPS_PENDUDUK_WILAYAH:-}
+      OVERPASS_URL: ${OVERPASS_URL:-https://overpass-api.de/api/interpreter}
     ports:
       - "127.0.0.1:${AIRFLOW_PORT:-8086}:8080"
     volumes:
