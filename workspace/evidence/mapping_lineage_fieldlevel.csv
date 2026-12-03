@@ -1,334 +1,334 @@
 Mapping_ID,Source_Asset,Source_Field,Target_Asset,Target_Field,Transform_Or_Join,Source_Key,Target_Key,Hop_Job_File,Upstream_Asset,Evidence_Ref
-ML-0001,raw.src_01_bmkg_gempa,No,stg.src_01_bmkg_gempa,no,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0001
-ML-0002,raw.src_01_bmkg_gempa,Event ID,stg.src_01_bmkg_gempa,event_id,CAST text -> text,,BUSINESS KEY,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0002
-ML-0003,raw.src_01_bmkg_gempa,Date,stg.src_01_bmkg_gempa,date,CAST date -> date,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0003
-ML-0004,raw.src_01_bmkg_gempa,Time (UTC),stg.src_01_bmkg_gempa,time_utc,CAST text -> text,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0004
-ML-0005,raw.src_01_bmkg_gempa,Latitude,stg.src_01_bmkg_gempa,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0005
-ML-0006,raw.src_01_bmkg_gempa,Longitude,stg.src_01_bmkg_gempa,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0006
-ML-0007,raw.src_01_bmkg_gempa,Magnitude,stg.src_01_bmkg_gempa,magnitude,CAST numeric -> numeric,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0007
-ML-0008,raw.src_01_bmkg_gempa,Mag Type,stg.src_01_bmkg_gempa,mag_type,"CAST text -> text; 95,455 nilai berupa token kosong ('-') - jadikan NULL di staging | 1 nilai berbeda hanya karena huruf besar/kecil/spasi",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0008
-ML-0009,raw.src_01_bmkg_gempa,Depth (km),stg.src_01_bmkg_gempa,depth_km,CAST integer -> integer,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0009
-ML-0010,raw.src_01_bmkg_gempa,Source,stg.src_01_bmkg_gempa,source,CAST text -> text,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0010
-ML-0011,raw.src_01_bmkg_gempa,Source Event ID,stg.src_01_bmkg_gempa,source_event_id,"CAST text -> text; 118,828 nilai berupa token kosong ('-') - jadikan NULL di staging",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-ML-0011
-ML-0012,raw.src_02_bnpb_bencana,city_id,stg.src_02_bnpb_bencana,city_id,CAST integer -> integer,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0012
-ML-0013,raw.src_02_bnpb_bencana,date,stg.src_02_bnpb_bencana,date,CAST date -> date,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0013
-ML-0014,raw.src_02_bnpb_bencana,disaster_type,stg.src_02_bnpb_bencana,disaster_type,CAST text -> text,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0014
-ML-0015,raw.src_02_bnpb_bencana,city,stg.src_02_bnpb_bencana,city,CAST text -> text; 7 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0015
-ML-0016,raw.src_02_bnpb_bencana,province,stg.src_02_bnpb_bencana,province,CAST text -> text,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0016
-ML-0017,raw.src_02_bnpb_bencana,cause,stg.src_02_bnpb_bencana,cause,CAST text -> text; 375 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0017
-ML-0018,raw.src_02_bnpb_bencana,death,stg.src_02_bnpb_bencana,death,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 3624 vs p01-p99 = 0..4,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0018
-ML-0019,raw.src_02_bnpb_bencana,missing_person,stg.src_02_bnpb_bencana,missing_person,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 570 vs p01-p99 = 0..0.0569948,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0019
-ML-0020,raw.src_02_bnpb_bencana,injured_person,stg.src_02_bnpb_bencana,injured_person,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 11124 vs p01-p99 = 0..7,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0020
-ML-0021,raw.src_02_bnpb_bencana,damaged_house,stg.src_02_bnpb_bencana,damaged_house,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 72194 vs p01-p99 = 0..188.28,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0021
-ML-0022,raw.src_02_bnpb_bencana,flooded_house,stg.src_02_bnpb_bencana,flooded_house,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 104114 vs p01-p99 = 0..4577.62,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0022
-ML-0023,raw.src_02_bnpb_bencana,damaged_facility,stg.src_02_bnpb_bencana,damaged_facility,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 2037 vs p01-p99 = 0..11,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-ML-0023
-ML-0024,raw.src_03_iklim_harian,date,stg.src_03_iklim_harian,date,CAST date -> date; Format dd/mm/yyyy (day-first) terdeteksi; parse dengan format eksplisit,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0024
-ML-0025,raw.src_03_iklim_harian,Tn,stg.src_03_iklim_harian,tn,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 246 vs p01-p99 = 15..27,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0025
-ML-0026,raw.src_03_iklim_harian,Tx,stg.src_03_iklim_harian,tx,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 334 vs p01-p99 = 24.8..35.6,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0026
-ML-0027,raw.src_03_iklim_harian,Tavg,stg.src_03_iklim_harian,tavg,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 141.6 vs p01-p99 = 19.7..30.1,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0027
-ML-0028,raw.src_03_iklim_harian,RH_avg,stg.src_03_iklim_harian,rh_avg,CAST integer -> integer; NILAI EKSTREM: min 24 / maks 7520 vs p01-p99 = 63..96,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0028
-ML-0029,raw.src_03_iklim_harian,RR,stg.src_03_iklim_harian,rr,CAST numeric -> numeric; NILAI EKSTREM: min -1 / maks 1965.5 vs p01-p99 = 0..82.2,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0029
-ML-0030,raw.src_03_iklim_harian,ss,stg.src_03_iklim_harian,ss,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 705 vs p01-p99 = 0..10.8,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0030
-ML-0031,raw.src_03_iklim_harian,ff_x,stg.src_03_iklim_harian,ff_x,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 185 vs p01-p99 = 0..12,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0031
-ML-0032,raw.src_03_iklim_harian,ddd_x,stg.src_03_iklim_harian,ddd_x,CAST integer -> integer,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0032
-ML-0033,raw.src_03_iklim_harian,ff_avg,stg.src_03_iklim_harian,ff_avg,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 160 vs p01-p99 = 0..6,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0033
-ML-0034,raw.src_03_iklim_harian,ddd_car,stg.src_03_iklim_harian,ddd_car,"CAST text -> text; 432,118 nilai punya spasi di awal/akhir (perlu TRIM)",,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0034
-ML-0035,raw.src_03_iklim_harian,station_id,stg.src_03_iklim_harian,station_id,CAST integer -> integer,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-ML-0035
-ML-0036,raw.src_03_iklim_provinsi,province_id,stg.src_03_iklim_provinsi,province_id,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_03_iklim_provinsi.hpl,SRC-03,EV-ML-0036
-ML-0037,raw.src_03_iklim_provinsi,province_name,stg.src_03_iklim_provinsi,province_name,CAST text -> text,,BUSINESS KEY,pl_stg_src_03_iklim_provinsi.hpl,SRC-03,EV-ML-0037
-ML-0038,raw.src_03_iklim_stasiun,station_id,stg.src_03_iklim_stasiun,station_id,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-ML-0038
-ML-0039,raw.src_03_iklim_stasiun,station_name,stg.src_03_iklim_stasiun,station_name,CAST text -> text; 4 nilai punya spasi di awal/akhir (perlu TRIM),,BUSINESS KEY,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-ML-0039
-ML-0040,raw.src_03_iklim_stasiun,region_name,stg.src_03_iklim_stasiun,region_name,CAST text -> text,,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-ML-0040
-ML-0041,raw.src_03_iklim_stasiun,latitude,stg.src_03_iklim_stasiun,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-ML-0041
-ML-0042,raw.src_03_iklim_stasiun,longitude,stg.src_03_iklim_stasiun,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-ML-0042
-ML-0043,raw.src_03_iklim_stasiun,region_id,stg.src_03_iklim_stasiun,region_id,CAST integer -> integer,,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-ML-0043
-ML-0044,raw.src_03_iklim_stasiun,province_id,stg.src_03_iklim_stasiun,province_id,CAST integer -> integer,,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-ML-0044
-ML-0045,raw.src_04_fitur_kabkota,column_name,stg.src_04_fitur_kabkota,column_name,CAST text -> text,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0045
-ML-0046,raw.src_04_fitur_kabkota,type_unit,stg.src_04_fitur_kabkota,type_unit,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0046
-ML-0047,raw.src_04_fitur_kabkota,group,stg.src_04_fitur_kabkota,group_col,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0047
-ML-0048,raw.src_04_fitur_kabkota,description,stg.src_04_fitur_kabkota,description,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0048
-ML-0049,raw.src_04_fitur_kabkota,bps_kabkota_code,stg.src_04_fitur_kabkota,bps_kabkota_code,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0049
-ML-0050,raw.src_04_fitur_kabkota,kabkota_name,stg.src_04_fitur_kabkota,kabkota_name,CAST text -> text,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0050
-ML-0051,raw.src_04_fitur_kabkota,prov_name,stg.src_04_fitur_kabkota,prov_name,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0051
-ML-0052,raw.src_04_fitur_kabkota,shapeName,stg.src_04_fitur_kabkota,shapename,CAST text -> text,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0052
-ML-0053,raw.src_04_fitur_kabkota,crosswalk_match_type,stg.src_04_fitur_kabkota,crosswalk_match_type,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0053
-ML-0054,raw.src_04_fitur_kabkota,crosswalk_match_score,stg.src_04_fitur_kabkota,crosswalk_match_score,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0054
-ML-0055,raw.src_04_fitur_kabkota,ipm_2023,stg.src_04_fitur_kabkota,ipm_2023,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0055
-ML-0056,raw.src_04_fitur_kabkota,ipm_2024,stg.src_04_fitur_kabkota,ipm_2024,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0056
-ML-0057,raw.src_04_fitur_kabkota,ppm_2023,stg.src_04_fitur_kabkota,ppm_2023,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0057
-ML-0058,raw.src_04_fitur_kabkota,ppm_2024,stg.src_04_fitur_kabkota,ppm_2024,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0058
-ML-0059,raw.src_04_fitur_kabkota,population_2023,stg.src_04_fitur_kabkota,population_2023,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0059
-ML-0060,raw.src_04_fitur_kabkota,population_2024,stg.src_04_fitur_kabkota,population_2024,CAST integer -> integer,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0060
-ML-0061,raw.src_04_fitur_kabkota,ntl_radiance_mean,stg.src_04_fitur_kabkota,ntl_radiance_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0061
-ML-0062,raw.src_04_fitur_kabkota,ntl_no_data,stg.src_04_fitur_kabkota,ntl_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0062
-ML-0063,raw.src_04_fitur_kabkota,elevation_mean_m,stg.src_04_fitur_kabkota,elevation_mean_m,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0063
-ML-0064,raw.src_04_fitur_kabkota,elevation_std_m,stg.src_04_fitur_kabkota,elevation_std_m,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0064
-ML-0065,raw.src_04_fitur_kabkota,elevation_no_data,stg.src_04_fitur_kabkota,elevation_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0065
-ML-0066,raw.src_04_fitur_kabkota,pct_tree_cover,stg.src_04_fitur_kabkota,pct_tree_cover,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0066
-ML-0067,raw.src_04_fitur_kabkota,pct_shrubland,stg.src_04_fitur_kabkota,pct_shrubland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0067
-ML-0068,raw.src_04_fitur_kabkota,pct_grassland,stg.src_04_fitur_kabkota,pct_grassland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0068
-ML-0069,raw.src_04_fitur_kabkota,pct_cropland,stg.src_04_fitur_kabkota,pct_cropland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0069
-ML-0070,raw.src_04_fitur_kabkota,pct_built_up,stg.src_04_fitur_kabkota,pct_built_up,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0070
-ML-0071,raw.src_04_fitur_kabkota,pct_bare_sparse_veg,stg.src_04_fitur_kabkota,pct_bare_sparse_veg,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0071
-ML-0072,raw.src_04_fitur_kabkota,pct_snow_ice,stg.src_04_fitur_kabkota,pct_snow_ice,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0072
-ML-0073,raw.src_04_fitur_kabkota,pct_water,stg.src_04_fitur_kabkota,pct_water,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0073
-ML-0074,raw.src_04_fitur_kabkota,pct_wetland,stg.src_04_fitur_kabkota,pct_wetland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0074
-ML-0075,raw.src_04_fitur_kabkota,pct_mangroves,stg.src_04_fitur_kabkota,pct_mangroves,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0075
-ML-0076,raw.src_04_fitur_kabkota,pct_moss_lichen,stg.src_04_fitur_kabkota,pct_moss_lichen,CAST numeric -> numeric; kolom KONSTAN (selalu '0.0'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0076
-ML-0077,raw.src_04_fitur_kabkota,landcover_no_data,stg.src_04_fitur_kabkota,landcover_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0077
-ML-0078,raw.src_04_fitur_kabkota,tertinggal_status,stg.src_04_fitur_kabkota,tertinggal_status,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0078
-ML-0079,raw.src_04_fitur_kabkota,is_tertinggal,stg.src_04_fitur_kabkota,is_tertinggal,CAST boolean -> boolean,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0079
-ML-0080,raw.src_04_fitur_kabkota,allsky_sfc_sw_dwn_mean,stg.src_04_fitur_kabkota,allsky_sfc_sw_dwn_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0080
-ML-0081,raw.src_04_fitur_kabkota,t2m_mean,stg.src_04_fitur_kabkota,t2m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0081
-ML-0082,raw.src_04_fitur_kabkota,ws10m_mean,stg.src_04_fitur_kabkota,ws10m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0082
-ML-0083,raw.src_04_fitur_kabkota,ws50m_mean,stg.src_04_fitur_kabkota,ws50m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0083
-ML-0084,raw.src_04_fitur_kabkota,rh2m_mean,stg.src_04_fitur_kabkota,rh2m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0084
-ML-0085,raw.src_04_fitur_kabkota,prectotcorr_mean,stg.src_04_fitur_kabkota,prectotcorr_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0085
-ML-0086,raw.src_04_fitur_kabkota,solar_zonal_fallback,stg.src_04_fitur_kabkota,solar_zonal_fallback,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0086
-ML-0087,raw.src_04_fitur_kabkota,weather_zonal_fallback,stg.src_04_fitur_kabkota,weather_zonal_fallback,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0087
-ML-0088,raw.src_04_fitur_kabkota,wind_speed_100m_mean_ms,stg.src_04_fitur_kabkota,wind_speed_100m_mean_ms,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0088
-ML-0089,raw.src_04_fitur_kabkota,wind_no_data,stg.src_04_fitur_kabkota,wind_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0089
-ML-0090,raw.src_04_fitur_kabkota,road_length_km,stg.src_04_fitur_kabkota,road_length_km,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0090
-ML-0091,raw.src_04_fitur_kabkota,road_density_km_per_km2,stg.src_04_fitur_kabkota,road_density_km_per_km2,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0091
-ML-0092,raw.src_04_fitur_kabkota,dist_to_primary_trunk_km,stg.src_04_fitur_kabkota,dist_to_primary_trunk_km,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0092
-ML-0093,raw.src_04_fitur_kabkota,centroid_type,stg.src_04_fitur_kabkota,centroid_type,CAST text -> text; kolom KONSTAN (selalu 'geometric'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-ML-0093
-ML-0094,raw.src_05_opencellid,radio,stg.src_05_opencellid,radio,CAST text -> text,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0094
-ML-0095,raw.src_05_opencellid,mcc,stg.src_05_opencellid,mcc,CAST integer -> integer; kolom KONSTAN (selalu '510'),,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0095
-ML-0096,raw.src_05_opencellid,net,stg.src_05_opencellid,net,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0096
-ML-0097,raw.src_05_opencellid,area,stg.src_05_opencellid,area,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0097
-ML-0098,raw.src_05_opencellid,cell,stg.src_05_opencellid,cell,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0098
-ML-0099,raw.src_05_opencellid,unit,stg.src_05_opencellid,unit,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0099
-ML-0100,raw.src_05_opencellid,lon,stg.src_05_opencellid,lon,"CAST numeric -> numeric(10,7)",,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0100
-ML-0101,raw.src_05_opencellid,lat,stg.src_05_opencellid,lat,"CAST numeric -> numeric(10,7)",,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0101
-ML-0102,raw.src_05_opencellid,range,stg.src_05_opencellid,range,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0102
-ML-0103,raw.src_05_opencellid,samples,stg.src_05_opencellid,samples,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0103
-ML-0104,raw.src_05_opencellid,changeable,stg.src_05_opencellid,changeable,CAST integer -> integer; kolom KONSTAN (selalu '1'),,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0104
-ML-0105,raw.src_05_opencellid,created,stg.src_05_opencellid,created,CAST epoch_seconds -> timestamptz,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0105
-ML-0106,raw.src_05_opencellid,updated,stg.src_05_opencellid,updated,CAST epoch_seconds -> timestamptz,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0106
-ML-0107,raw.src_05_opencellid,averageSignal,stg.src_05_opencellid,averagesignal,CAST integer -> integer; kolom KONSTAN (selalu '0'),,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-ML-0107
-ML-0108,raw.src_06_ookla_tiles,quadkey,stg.src_06_ookla_tiles,quadkey,CAST text -> text; ID numerik 16 digit - simpan sebagai text (hindari kehilangan presisi),,BUSINESS KEY,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0108
-ML-0109,raw.src_06_ookla_tiles,tile,stg.src_06_ookla_tiles,tile,CAST geometry_wkt -> text,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0109
-ML-0110,raw.src_06_ookla_tiles,tile_x,stg.src_06_ookla_tiles,tile_x,CAST numeric -> numeric,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0110
-ML-0111,raw.src_06_ookla_tiles,tile_y,stg.src_06_ookla_tiles,tile_y,CAST numeric -> numeric,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0111
-ML-0112,raw.src_06_ookla_tiles,avg_d_kbps,stg.src_06_ookla_tiles,avg_d_kbps,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0112
-ML-0113,raw.src_06_ookla_tiles,avg_u_kbps,stg.src_06_ookla_tiles,avg_u_kbps,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0113
-ML-0114,raw.src_06_ookla_tiles,avg_lat_ms,stg.src_06_ookla_tiles,avg_lat_ms,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 3..127,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0114
-ML-0115,raw.src_06_ookla_tiles,avg_lat_down_ms,stg.src_06_ookla_tiles,avg_lat_down_ms,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0115
-ML-0116,raw.src_06_ookla_tiles,avg_lat_up_ms,stg.src_06_ookla_tiles,avg_lat_up_ms,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0116
-ML-0117,raw.src_06_ookla_tiles,tests,stg.src_06_ookla_tiles,tests,CAST integer -> integer; NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..290,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0117
-ML-0118,raw.src_06_ookla_tiles,devices,stg.src_06_ookla_tiles,devices,CAST integer -> integer; NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..84,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0118
-ML-0119,raw.src_06_ookla_tiles,quarter,stg.src_06_ookla_tiles,quarter,CAST integer -> integer; kolom KONSTAN (selalu '4'),,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0119
-ML-0120,raw.src_06_ookla_tiles,type,stg.src_06_ookla_tiles,type,CAST text -> text; kolom KONSTAN (selalu 'fixed'),,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0120
-ML-0121,raw.src_06_ookla_tiles,year,stg.src_06_ookla_tiles,year,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0121
-ML-0122,raw.src_06_ookla_tiles,lon,stg.src_06_ookla_tiles,lon,"CAST numeric -> numeric(10,7)",,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0122
-ML-0123,raw.src_06_ookla_tiles,lat,stg.src_06_ookla_tiles,lat,"CAST numeric -> numeric(10,7)",,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-ML-0123
-ML-0124,raw.src_07_gppd,country,stg.src_07_gppd,country,CAST text -> text; kolom KONSTAN (selalu 'IDN'),,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0124
-ML-0125,raw.src_07_gppd,country_long,stg.src_07_gppd,country_long,CAST text -> text; kolom KONSTAN (selalu 'Indonesia'),,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0125
-ML-0126,raw.src_07_gppd,name,stg.src_07_gppd,name,CAST text -> text,,BUSINESS KEY,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0126
-ML-0127,raw.src_07_gppd,gppd_idnr,stg.src_07_gppd,gppd_idnr,CAST text -> text,,BUSINESS KEY,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0127
-ML-0128,raw.src_07_gppd,capacity_mw,stg.src_07_gppd,capacity_mw,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0128
-ML-0129,raw.src_07_gppd,latitude,stg.src_07_gppd,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0129
-ML-0130,raw.src_07_gppd,longitude,stg.src_07_gppd,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0130
-ML-0131,raw.src_07_gppd,primary_fuel,stg.src_07_gppd,primary_fuel,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0131
-ML-0132,raw.src_07_gppd,other_fuel1,stg.src_07_gppd,other_fuel1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0132
-ML-0133,raw.src_07_gppd,other_fuel2,stg.src_07_gppd,other_fuel2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0133
-ML-0134,raw.src_07_gppd,other_fuel3,stg.src_07_gppd,other_fuel3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0134
-ML-0135,raw.src_07_gppd,commissioning_year,stg.src_07_gppd,commissioning_year,CAST integer -> integer,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0135
-ML-0136,raw.src_07_gppd,owner,stg.src_07_gppd,owner,CAST text -> text; 1 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0136
-ML-0137,raw.src_07_gppd,source,stg.src_07_gppd,source,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0137
-ML-0138,raw.src_07_gppd,url,stg.src_07_gppd,url,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0138
-ML-0139,raw.src_07_gppd,geolocation_source,stg.src_07_gppd,geolocation_source,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0139
-ML-0140,raw.src_07_gppd,wepp_id,stg.src_07_gppd,wepp_id,CAST integer -> integer,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0140
-ML-0141,raw.src_07_gppd,year_of_capacity_data,stg.src_07_gppd,year_of_capacity_data,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0141
-ML-0142,raw.src_07_gppd,generation_gwh_2013,stg.src_07_gppd,generation_gwh_2013,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0142
-ML-0143,raw.src_07_gppd,generation_gwh_2014,stg.src_07_gppd,generation_gwh_2014,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0143
-ML-0144,raw.src_07_gppd,generation_gwh_2015,stg.src_07_gppd,generation_gwh_2015,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0144
-ML-0145,raw.src_07_gppd,generation_gwh_2016,stg.src_07_gppd,generation_gwh_2016,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0145
-ML-0146,raw.src_07_gppd,generation_gwh_2017,stg.src_07_gppd,generation_gwh_2017,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0146
-ML-0147,raw.src_07_gppd,generation_gwh_2018,stg.src_07_gppd,generation_gwh_2018,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0147
-ML-0148,raw.src_07_gppd,generation_gwh_2019,stg.src_07_gppd,generation_gwh_2019,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0148
-ML-0149,raw.src_07_gppd,generation_data_source,stg.src_07_gppd,generation_data_source,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0149
-ML-0150,raw.src_07_gppd,estimated_generation_gwh_2013,stg.src_07_gppd,estimated_generation_gwh_2013,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0150
-ML-0151,raw.src_07_gppd,estimated_generation_gwh_2014,stg.src_07_gppd,estimated_generation_gwh_2014,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0151
-ML-0152,raw.src_07_gppd,estimated_generation_gwh_2015,stg.src_07_gppd,estimated_generation_gwh_2015,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0152
-ML-0153,raw.src_07_gppd,estimated_generation_gwh_2016,stg.src_07_gppd,estimated_generation_gwh_2016,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0153
-ML-0154,raw.src_07_gppd,estimated_generation_gwh_2017,stg.src_07_gppd,estimated_generation_gwh_2017,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0154
-ML-0155,raw.src_07_gppd,estimated_generation_note_2013,stg.src_07_gppd,estimated_generation_note_2013,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0155
-ML-0156,raw.src_07_gppd,estimated_generation_note_2014,stg.src_07_gppd,estimated_generation_note_2014,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0156
-ML-0157,raw.src_07_gppd,estimated_generation_note_2015,stg.src_07_gppd,estimated_generation_note_2015,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0157
-ML-0158,raw.src_07_gppd,estimated_generation_note_2016,stg.src_07_gppd,estimated_generation_note_2016,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0158
-ML-0159,raw.src_07_gppd,estimated_generation_note_2017,stg.src_07_gppd,estimated_generation_note_2017,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-ML-0159
-ML-0160,raw.src_08_osm_gardu,id,stg.src_08_osm_gardu,id,CAST text -> text,,BUSINESS KEY,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0160
-ML-0161,raw.src_08_osm_gardu,@id,stg.src_08_osm_gardu,id_2,CAST text -> text,,BUSINESS KEY,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0161
-ML-0162,raw.src_08_osm_gardu,M:hazard_prone,stg.src_08_osm_gardu,m_hazard_prone,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0162
-ML-0163,raw.src_08_osm_gardu,access:roof,stg.src_08_osm_gardu,access_roof,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0163
-ML-0164,raw.src_08_osm_gardu,addr:city,stg.src_08_osm_gardu,addr_city,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0164
-ML-0165,raw.src_08_osm_gardu,addr:country,stg.src_08_osm_gardu,addr_country,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0165
-ML-0166,raw.src_08_osm_gardu,addr:full,stg.src_08_osm_gardu,addr_full,CAST text -> text; 2 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0166
-ML-0167,raw.src_08_osm_gardu,addr:housenumber,stg.src_08_osm_gardu,addr_housenumber,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0167
-ML-0168,raw.src_08_osm_gardu,addr:postcode,stg.src_08_osm_gardu,addr_postcode,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0168
-ML-0169,raw.src_08_osm_gardu,addr:street,stg.src_08_osm_gardu,addr_street,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0169
-ML-0170,raw.src_08_osm_gardu,addr:subdistrict,stg.src_08_osm_gardu,addr_subdistrict,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0170
-ML-0171,raw.src_08_osm_gardu,alt_name,stg.src_08_osm_gardu,alt_name,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0171
-ML-0172,raw.src_08_osm_gardu,amenity,stg.src_08_osm_gardu,amenity,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0172
-ML-0173,raw.src_08_osm_gardu,backup_generator,stg.src_08_osm_gardu,backup_generator,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0173
-ML-0174,raw.src_08_osm_gardu,barrier,stg.src_08_osm_gardu,barrier,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0174
-ML-0175,raw.src_08_osm_gardu,building,stg.src_08_osm_gardu,building,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0175
-ML-0176,raw.src_08_osm_gardu,building:condition,stg.src_08_osm_gardu,building_condition,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0176
-ML-0177,raw.src_08_osm_gardu,building:levels,stg.src_08_osm_gardu,building_levels,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0177
-ML-0178,raw.src_08_osm_gardu,building:material,stg.src_08_osm_gardu,building_material,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0178
-ML-0179,raw.src_08_osm_gardu,building:roof,stg.src_08_osm_gardu,building_roof,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0179
-ML-0180,raw.src_08_osm_gardu,building:structure,stg.src_08_osm_gardu,building_structure,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0180
-ML-0181,raw.src_08_osm_gardu,building:use,stg.src_08_osm_gardu,building_use,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0181
-ML-0182,raw.src_08_osm_gardu,building:walls,stg.src_08_osm_gardu,building_walls,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0182
-ML-0183,raw.src_08_osm_gardu,cables,stg.src_08_osm_gardu,cables,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0183
-ML-0184,raw.src_08_osm_gardu,capacity,stg.src_08_osm_gardu,capacity,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0184
-ML-0185,raw.src_08_osm_gardu,check_date,stg.src_08_osm_gardu,check_date,CAST date -> date,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0185
-ML-0186,raw.src_08_osm_gardu,description,stg.src_08_osm_gardu,description,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0186
-ML-0187,raw.src_08_osm_gardu,design,stg.src_08_osm_gardu,design,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0187
-ML-0188,raw.src_08_osm_gardu,designation,stg.src_08_osm_gardu,designation,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0188
-ML-0189,raw.src_08_osm_gardu,fixme,stg.src_08_osm_gardu,fixme,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0189
-ML-0190,raw.src_08_osm_gardu,frequency,stg.src_08_osm_gardu,frequency,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0190
-ML-0191,raw.src_08_osm_gardu,gas_insulated,stg.src_08_osm_gardu,gas_insulated,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0191
-ML-0192,raw.src_08_osm_gardu,generator:source,stg.src_08_osm_gardu,generator_source,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0192
-ML-0193,raw.src_08_osm_gardu,height,stg.src_08_osm_gardu,height,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0193
-ML-0194,raw.src_08_osm_gardu,landuse,stg.src_08_osm_gardu,landuse,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0194
-ML-0195,raw.src_08_osm_gardu,layer,stg.src_08_osm_gardu,layer,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0195
-ML-0196,raw.src_08_osm_gardu,leisure,stg.src_08_osm_gardu,leisure,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0196
-ML-0197,raw.src_08_osm_gardu,location,stg.src_08_osm_gardu,location,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0197
-ML-0198,raw.src_08_osm_gardu,man_made,stg.src_08_osm_gardu,man_made,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0198
-ML-0199,raw.src_08_osm_gardu,name,stg.src_08_osm_gardu,name,CAST text -> text; 4 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0199
-ML-0200,raw.src_08_osm_gardu,name:en,stg.src_08_osm_gardu,name_en,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0200
-ML-0201,raw.src_08_osm_gardu,name:id,stg.src_08_osm_gardu,name_id,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0201
-ML-0202,raw.src_08_osm_gardu,name:ms,stg.src_08_osm_gardu,name_ms,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0202
-ML-0203,raw.src_08_osm_gardu,not:operator:wikidata,stg.src_08_osm_gardu,not_operator_wikidata,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0203
-ML-0204,raw.src_08_osm_gardu,note,stg.src_08_osm_gardu,note,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0204
-ML-0205,raw.src_08_osm_gardu,office,stg.src_08_osm_gardu,office,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0205
-ML-0206,raw.src_08_osm_gardu,official_name,stg.src_08_osm_gardu,official_name,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0206
-ML-0207,raw.src_08_osm_gardu,opening_date,stg.src_08_osm_gardu,opening_date,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0207
-ML-0208,raw.src_08_osm_gardu,opening_hours,stg.src_08_osm_gardu,opening_hours,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0208
-ML-0209,raw.src_08_osm_gardu,operator,stg.src_08_osm_gardu,operator,CAST text -> text; 1 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0209
-ML-0210,raw.src_08_osm_gardu,operator:short,stg.src_08_osm_gardu,operator_short,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0210
-ML-0211,raw.src_08_osm_gardu,operator:wikidata,stg.src_08_osm_gardu,operator_wikidata,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0211
-ML-0212,raw.src_08_osm_gardu,operator:wikipedia,stg.src_08_osm_gardu,operator_wikipedia,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0212
-ML-0213,raw.src_08_osm_gardu,phone,stg.src_08_osm_gardu,phone,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0213
-ML-0214,raw.src_08_osm_gardu,power,stg.src_08_osm_gardu,power,CAST text -> text; kolom KONSTAN (selalu 'substation'),,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0214
-ML-0215,raw.src_08_osm_gardu,power_supply,stg.src_08_osm_gardu,power_supply,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0215
-ML-0216,raw.src_08_osm_gardu,public_service_provider:type_idn,stg.src_08_osm_gardu,public_service_provider_type_idn,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0216
-ML-0217,raw.src_08_osm_gardu,rating,stg.src_08_osm_gardu,rating,CAST text -> text; 4 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0217
-ML-0218,raw.src_08_osm_gardu,ref,stg.src_08_osm_gardu,ref,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0218
-ML-0219,raw.src_08_osm_gardu,roof:levels,stg.src_08_osm_gardu,roof_levels,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0219
-ML-0220,raw.src_08_osm_gardu,roof:material,stg.src_08_osm_gardu,roof_material,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0220
-ML-0221,raw.src_08_osm_gardu,roof:orientation,stg.src_08_osm_gardu,roof_orientation,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0221
-ML-0222,raw.src_08_osm_gardu,roof:shape,stg.src_08_osm_gardu,roof_shape,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0222
-ML-0223,raw.src_08_osm_gardu,shelter_type,stg.src_08_osm_gardu,shelter_type,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0223
-ML-0224,raw.src_08_osm_gardu,short_name,stg.src_08_osm_gardu,short_name,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0224
-ML-0225,raw.src_08_osm_gardu,source,stg.src_08_osm_gardu,source,CAST text -> text; 2 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0225
-ML-0226,raw.src_08_osm_gardu,start_date,stg.src_08_osm_gardu,start_date,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0226
-ML-0227,raw.src_08_osm_gardu,substation,stg.src_08_osm_gardu,substation,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0227
-ML-0228,raw.src_08_osm_gardu,type,stg.src_08_osm_gardu,type,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0228
-ML-0229,raw.src_08_osm_gardu,utility,stg.src_08_osm_gardu,utility,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0229
-ML-0230,raw.src_08_osm_gardu,voltage,stg.src_08_osm_gardu,voltage,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0230
-ML-0231,raw.src_08_osm_gardu,@geometry,stg.src_08_osm_gardu,geometry,CAST text -> text; kolom KONSTAN (selalu 'center'),,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0231
-ML-0232,raw.src_08_osm_gardu,longitude,stg.src_08_osm_gardu,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0232
-ML-0233,raw.src_08_osm_gardu,latitude,stg.src_08_osm_gardu,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0233
-ML-0234,raw.src_08_osm_gardu,geometry_wkt,stg.src_08_osm_gardu,geometry_wkt,CAST geometry_wkt -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-ML-0234
-ML-0235,raw.src_09_pop_isp,Provinsi,stg.src_09_pop_isp,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-ML-0235
-ML-0236,raw.src_09_pop_isp,Sebaran PoP ISP,stg.src_09_pop_isp,sebaran_pop_isp,CAST integer -> integer,,,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-ML-0236
-ML-0237,raw.src_09_pop_isp,Tahun,stg.src_09_pop_isp,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-ML-0237
-ML-0238,raw.src_09_pop_isp,Source,stg.src_09_pop_isp,source,CAST text -> text; kolom KONSTAN (selalu 'https://datahub.komdigi.go.id'),,,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-ML-0238
-ML-0239,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0239
-ML-0240,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0240
-ML-0241,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0241
-ML-0242,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0242
-ML-0243,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0243
-ML-0244,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 19 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0244
-ML-0245,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0245
-ML-0246,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2021'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0246
-ML-0247,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0247
-ML-0248,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0248
-ML-0249,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0249
-ML-0250,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0250
-ML-0251,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0251
-ML-0252,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 19 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0252
-ML-0253,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0253
-ML-0254,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2022'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0254
-ML-0255,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0255
-ML-0256,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0256
-ML-0257,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0257
-ML-0258,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0258
-ML-0259,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0259
-ML-0260,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 15 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0260
-ML-0261,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 2 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0261
-ML-0262,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2023'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0262
-ML-0263,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0263
-ML-0264,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0264
-ML-0265,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0265
-ML-0266,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0266
-ML-0267,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0267
-ML-0268,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 15 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0268
-ML-0269,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 1 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0269
-ML-0270,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-ML-0270
-ML-0271,raw.src_11_adm2,adm2_name,stg.src_11_adm2,adm2_name,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0271
-ML-0272,raw.src_11_adm2,adm2_name1,stg.src_11_adm2,adm2_name1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0272
-ML-0273,raw.src_11_adm2,adm2_name2,stg.src_11_adm2,adm2_name2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0273
-ML-0274,raw.src_11_adm2,adm2_name3,stg.src_11_adm2,adm2_name3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0274
-ML-0275,raw.src_11_adm2,adm2_pcode,stg.src_11_adm2,adm2_pcode,CAST text -> text,,BUSINESS KEY,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0275
-ML-0276,raw.src_11_adm2,adm1_name,stg.src_11_adm2,adm1_name,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0276
-ML-0277,raw.src_11_adm2,adm1_name1,stg.src_11_adm2,adm1_name1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0277
-ML-0278,raw.src_11_adm2,adm1_name2,stg.src_11_adm2,adm1_name2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0278
-ML-0279,raw.src_11_adm2,adm1_name3,stg.src_11_adm2,adm1_name3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0279
-ML-0280,raw.src_11_adm2,adm1_pcode,stg.src_11_adm2,adm1_pcode,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0280
-ML-0281,raw.src_11_adm2,adm0_name,stg.src_11_adm2,adm0_name,CAST text -> text; kolom KONSTAN (selalu 'Indonesia'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0281
-ML-0282,raw.src_11_adm2,adm0_name1,stg.src_11_adm2,adm0_name1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0282
-ML-0283,raw.src_11_adm2,adm0_name2,stg.src_11_adm2,adm0_name2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0283
-ML-0284,raw.src_11_adm2,adm0_name3,stg.src_11_adm2,adm0_name3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0284
-ML-0285,raw.src_11_adm2,adm0_pcode,stg.src_11_adm2,adm0_pcode,CAST text -> text; kolom KONSTAN (selalu 'ID'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0285
-ML-0286,raw.src_11_adm2,valid_on,stg.src_11_adm2,valid_on,CAST date -> date; kolom KONSTAN (selalu '2020-04-01'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0286
-ML-0287,raw.src_11_adm2,valid_to,stg.src_11_adm2,valid_to,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0287
-ML-0288,raw.src_11_adm2,area_sqkm,stg.src_11_adm2,area_sqkm,CAST numeric -> numeric,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0288
-ML-0289,raw.src_11_adm2,version,stg.src_11_adm2,version,CAST text -> text; kolom KONSTAN (selalu 'v01'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0289
-ML-0290,raw.src_11_adm2,lang,stg.src_11_adm2,lang,CAST text -> text; kolom KONSTAN (selalu 'en'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0290
-ML-0291,raw.src_11_adm2,lang1,stg.src_11_adm2,lang1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0291
-ML-0292,raw.src_11_adm2,lang2,stg.src_11_adm2,lang2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0292
-ML-0293,raw.src_11_adm2,lang3,stg.src_11_adm2,lang3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0293
-ML-0294,raw.src_11_adm2,adm2_ref_name,stg.src_11_adm2,adm2_ref_name,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0294
-ML-0295,raw.src_11_adm2,center_lat,stg.src_11_adm2,center_lat,"CAST numeric -> numeric(10,7)",,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0295
-ML-0296,raw.src_11_adm2,center_lon,stg.src_11_adm2,center_lon,"CAST numeric -> numeric(10,7)",,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0296
-ML-0297,raw.src_11_adm2,geom_geojson,stg.src_11_adm2,geom_geojson,CAST geometry_geojson -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0297
-ML-0298,raw.src_11_adm2,_geometry_type,stg.src_11_adm2,geometry_type,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-ML-0298
-ML-0299,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0299
-ML-0300,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0300
-ML-0301,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0301
-ML-0302,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0302
-ML-0303,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0303
-ML-0304,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0304
-ML-0305,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2022'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0305
-ML-0306,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0306
-ML-0307,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0307
-ML-0308,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0308
-ML-0309,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0309
-ML-0310,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0310
-ML-0311,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0311
-ML-0312,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2023'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0312
-ML-0313,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0313
-ML-0314,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0314
-ML-0315,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0315
-ML-0316,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0316
-ML-0317,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0317
-ML-0318,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0318
-ML-0319,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0319
-ML-0320,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0320
-ML-0321,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0321
-ML-0322,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0322
-ML-0323,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0323
-ML-0324,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0324
-ML-0325,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0325
-ML-0326,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2025'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0326
-ML-0327,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0327
-ML-0328,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0328
-ML-0329,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0329
-ML-0330,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0330
-ML-0331,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0331
-ML-0332,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0332
-ML-0333,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2026'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-ML-0333
+ML-0001,raw.src_01_bmkg_gempa,No,stg.src_01_bmkg_gempa,no,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0002,raw.src_01_bmkg_gempa,Event ID,stg.src_01_bmkg_gempa,event_id,CAST text -> text,,BUSINESS KEY,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0003,raw.src_01_bmkg_gempa,Date,stg.src_01_bmkg_gempa,date,CAST date -> date,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0004,raw.src_01_bmkg_gempa,Time (UTC),stg.src_01_bmkg_gempa,time_utc,CAST text -> text,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0005,raw.src_01_bmkg_gempa,Latitude,stg.src_01_bmkg_gempa,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0006,raw.src_01_bmkg_gempa,Longitude,stg.src_01_bmkg_gempa,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0007,raw.src_01_bmkg_gempa,Magnitude,stg.src_01_bmkg_gempa,magnitude,CAST numeric -> numeric,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0008,raw.src_01_bmkg_gempa,Mag Type,stg.src_01_bmkg_gempa,mag_type,"CAST text -> text; 95,455 nilai berupa token kosong ('-') - jadikan NULL di staging | 1 nilai berbeda hanya karena huruf besar/kecil/spasi",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0009,raw.src_01_bmkg_gempa,Depth (km),stg.src_01_bmkg_gempa,depth_km,CAST integer -> integer,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0010,raw.src_01_bmkg_gempa,Source,stg.src_01_bmkg_gempa,source,CAST text -> text,,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0011,raw.src_01_bmkg_gempa,Source Event ID,stg.src_01_bmkg_gempa,source_event_id,"CAST text -> text; 118,828 nilai berupa token kosong ('-') - jadikan NULL di staging",,,pl_stg_src_01_bmkg_gempa.hpl,SRC-01,EV-11
+ML-0012,raw.src_02_bnpb_bencana,city_id,stg.src_02_bnpb_bencana,city_id,CAST integer -> integer,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0013,raw.src_02_bnpb_bencana,date,stg.src_02_bnpb_bencana,date,CAST date -> date,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0014,raw.src_02_bnpb_bencana,disaster_type,stg.src_02_bnpb_bencana,disaster_type,CAST text -> text,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0015,raw.src_02_bnpb_bencana,city,stg.src_02_bnpb_bencana,city,CAST text -> text; 7 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0016,raw.src_02_bnpb_bencana,province,stg.src_02_bnpb_bencana,province,CAST text -> text,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0017,raw.src_02_bnpb_bencana,cause,stg.src_02_bnpb_bencana,cause,CAST text -> text; 375 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0018,raw.src_02_bnpb_bencana,death,stg.src_02_bnpb_bencana,death,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 3624 vs p01-p99 = 0..4,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0019,raw.src_02_bnpb_bencana,missing_person,stg.src_02_bnpb_bencana,missing_person,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 570 vs p01-p99 = 0..0.0569948,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0020,raw.src_02_bnpb_bencana,injured_person,stg.src_02_bnpb_bencana,injured_person,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 11124 vs p01-p99 = 0..7,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0021,raw.src_02_bnpb_bencana,damaged_house,stg.src_02_bnpb_bencana,damaged_house,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 72194 vs p01-p99 = 0..188.28,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0022,raw.src_02_bnpb_bencana,flooded_house,stg.src_02_bnpb_bencana,flooded_house,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 104114 vs p01-p99 = 0..4577.62,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0023,raw.src_02_bnpb_bencana,damaged_facility,stg.src_02_bnpb_bencana,damaged_facility,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 2037 vs p01-p99 = 0..11,,,pl_stg_src_02_bnpb_bencana.hpl,SRC-02,EV-11
+ML-0024,raw.src_03_iklim_harian,date,stg.src_03_iklim_harian,date,CAST date -> date; Format dd/mm/yyyy (day-first) terdeteksi; parse dengan format eksplisit,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0025,raw.src_03_iklim_harian,Tn,stg.src_03_iklim_harian,tn,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 246 vs p01-p99 = 15..27,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0026,raw.src_03_iklim_harian,Tx,stg.src_03_iklim_harian,tx,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 334 vs p01-p99 = 24.8..35.6,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0027,raw.src_03_iklim_harian,Tavg,stg.src_03_iklim_harian,tavg,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 141.6 vs p01-p99 = 19.7..30.1,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0028,raw.src_03_iklim_harian,RH_avg,stg.src_03_iklim_harian,rh_avg,CAST integer -> integer; NILAI EKSTREM: min 24 / maks 7520 vs p01-p99 = 63..96,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0029,raw.src_03_iklim_harian,RR,stg.src_03_iklim_harian,rr,CAST numeric -> numeric; NILAI EKSTREM: min -1 / maks 1965.5 vs p01-p99 = 0..82.2,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0030,raw.src_03_iklim_harian,ss,stg.src_03_iklim_harian,ss,CAST numeric -> numeric; NILAI EKSTREM: min 0 / maks 705 vs p01-p99 = 0..10.8,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0031,raw.src_03_iklim_harian,ff_x,stg.src_03_iklim_harian,ff_x,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 185 vs p01-p99 = 0..12,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0032,raw.src_03_iklim_harian,ddd_x,stg.src_03_iklim_harian,ddd_x,CAST integer -> integer,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0033,raw.src_03_iklim_harian,ff_avg,stg.src_03_iklim_harian,ff_avg,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 160 vs p01-p99 = 0..6,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0034,raw.src_03_iklim_harian,ddd_car,stg.src_03_iklim_harian,ddd_car,"CAST text -> text; 432,118 nilai punya spasi di awal/akhir (perlu TRIM)",,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0035,raw.src_03_iklim_harian,station_id,stg.src_03_iklim_harian,station_id,CAST integer -> integer,,,pl_stg_src_03_iklim_harian.hpl,SRC-03,EV-11
+ML-0036,raw.src_03_iklim_provinsi,province_id,stg.src_03_iklim_provinsi,province_id,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_03_iklim_provinsi.hpl,SRC-03,EV-11
+ML-0037,raw.src_03_iklim_provinsi,province_name,stg.src_03_iklim_provinsi,province_name,CAST text -> text,,BUSINESS KEY,pl_stg_src_03_iklim_provinsi.hpl,SRC-03,EV-11
+ML-0038,raw.src_03_iklim_stasiun,station_id,stg.src_03_iklim_stasiun,station_id,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-11
+ML-0039,raw.src_03_iklim_stasiun,station_name,stg.src_03_iklim_stasiun,station_name,CAST text -> text; 4 nilai punya spasi di awal/akhir (perlu TRIM),,BUSINESS KEY,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-11
+ML-0040,raw.src_03_iklim_stasiun,region_name,stg.src_03_iklim_stasiun,region_name,CAST text -> text,,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-11
+ML-0041,raw.src_03_iklim_stasiun,latitude,stg.src_03_iklim_stasiun,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-11
+ML-0042,raw.src_03_iklim_stasiun,longitude,stg.src_03_iklim_stasiun,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-11
+ML-0043,raw.src_03_iklim_stasiun,region_id,stg.src_03_iklim_stasiun,region_id,CAST integer -> integer,,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-11
+ML-0044,raw.src_03_iklim_stasiun,province_id,stg.src_03_iklim_stasiun,province_id,CAST integer -> integer,,,pl_stg_src_03_iklim_stasiun.hpl,SRC-03,EV-11
+ML-0045,raw.src_04_fitur_kabkota,column_name,stg.src_04_fitur_kabkota,column_name,CAST text -> text,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0046,raw.src_04_fitur_kabkota,type_unit,stg.src_04_fitur_kabkota,type_unit,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0047,raw.src_04_fitur_kabkota,group,stg.src_04_fitur_kabkota,group_col,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0048,raw.src_04_fitur_kabkota,description,stg.src_04_fitur_kabkota,description,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0049,raw.src_04_fitur_kabkota,bps_kabkota_code,stg.src_04_fitur_kabkota,bps_kabkota_code,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0050,raw.src_04_fitur_kabkota,kabkota_name,stg.src_04_fitur_kabkota,kabkota_name,CAST text -> text,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0051,raw.src_04_fitur_kabkota,prov_name,stg.src_04_fitur_kabkota,prov_name,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0052,raw.src_04_fitur_kabkota,shapeName,stg.src_04_fitur_kabkota,shapename,CAST text -> text,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0053,raw.src_04_fitur_kabkota,crosswalk_match_type,stg.src_04_fitur_kabkota,crosswalk_match_type,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0054,raw.src_04_fitur_kabkota,crosswalk_match_score,stg.src_04_fitur_kabkota,crosswalk_match_score,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0055,raw.src_04_fitur_kabkota,ipm_2023,stg.src_04_fitur_kabkota,ipm_2023,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0056,raw.src_04_fitur_kabkota,ipm_2024,stg.src_04_fitur_kabkota,ipm_2024,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0057,raw.src_04_fitur_kabkota,ppm_2023,stg.src_04_fitur_kabkota,ppm_2023,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0058,raw.src_04_fitur_kabkota,ppm_2024,stg.src_04_fitur_kabkota,ppm_2024,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0059,raw.src_04_fitur_kabkota,population_2023,stg.src_04_fitur_kabkota,population_2023,CAST integer -> integer,,BUSINESS KEY,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0060,raw.src_04_fitur_kabkota,population_2024,stg.src_04_fitur_kabkota,population_2024,CAST integer -> integer,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0061,raw.src_04_fitur_kabkota,ntl_radiance_mean,stg.src_04_fitur_kabkota,ntl_radiance_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0062,raw.src_04_fitur_kabkota,ntl_no_data,stg.src_04_fitur_kabkota,ntl_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0063,raw.src_04_fitur_kabkota,elevation_mean_m,stg.src_04_fitur_kabkota,elevation_mean_m,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0064,raw.src_04_fitur_kabkota,elevation_std_m,stg.src_04_fitur_kabkota,elevation_std_m,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0065,raw.src_04_fitur_kabkota,elevation_no_data,stg.src_04_fitur_kabkota,elevation_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0066,raw.src_04_fitur_kabkota,pct_tree_cover,stg.src_04_fitur_kabkota,pct_tree_cover,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0067,raw.src_04_fitur_kabkota,pct_shrubland,stg.src_04_fitur_kabkota,pct_shrubland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0068,raw.src_04_fitur_kabkota,pct_grassland,stg.src_04_fitur_kabkota,pct_grassland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0069,raw.src_04_fitur_kabkota,pct_cropland,stg.src_04_fitur_kabkota,pct_cropland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0070,raw.src_04_fitur_kabkota,pct_built_up,stg.src_04_fitur_kabkota,pct_built_up,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0071,raw.src_04_fitur_kabkota,pct_bare_sparse_veg,stg.src_04_fitur_kabkota,pct_bare_sparse_veg,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0072,raw.src_04_fitur_kabkota,pct_snow_ice,stg.src_04_fitur_kabkota,pct_snow_ice,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0073,raw.src_04_fitur_kabkota,pct_water,stg.src_04_fitur_kabkota,pct_water,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0074,raw.src_04_fitur_kabkota,pct_wetland,stg.src_04_fitur_kabkota,pct_wetland,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0075,raw.src_04_fitur_kabkota,pct_mangroves,stg.src_04_fitur_kabkota,pct_mangroves,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0076,raw.src_04_fitur_kabkota,pct_moss_lichen,stg.src_04_fitur_kabkota,pct_moss_lichen,CAST numeric -> numeric; kolom KONSTAN (selalu '0.0'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0077,raw.src_04_fitur_kabkota,landcover_no_data,stg.src_04_fitur_kabkota,landcover_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0078,raw.src_04_fitur_kabkota,tertinggal_status,stg.src_04_fitur_kabkota,tertinggal_status,CAST text -> text,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0079,raw.src_04_fitur_kabkota,is_tertinggal,stg.src_04_fitur_kabkota,is_tertinggal,CAST boolean -> boolean,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0080,raw.src_04_fitur_kabkota,allsky_sfc_sw_dwn_mean,stg.src_04_fitur_kabkota,allsky_sfc_sw_dwn_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0081,raw.src_04_fitur_kabkota,t2m_mean,stg.src_04_fitur_kabkota,t2m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0082,raw.src_04_fitur_kabkota,ws10m_mean,stg.src_04_fitur_kabkota,ws10m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0083,raw.src_04_fitur_kabkota,ws50m_mean,stg.src_04_fitur_kabkota,ws50m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0084,raw.src_04_fitur_kabkota,rh2m_mean,stg.src_04_fitur_kabkota,rh2m_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0085,raw.src_04_fitur_kabkota,prectotcorr_mean,stg.src_04_fitur_kabkota,prectotcorr_mean,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0086,raw.src_04_fitur_kabkota,solar_zonal_fallback,stg.src_04_fitur_kabkota,solar_zonal_fallback,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0087,raw.src_04_fitur_kabkota,weather_zonal_fallback,stg.src_04_fitur_kabkota,weather_zonal_fallback,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0088,raw.src_04_fitur_kabkota,wind_speed_100m_mean_ms,stg.src_04_fitur_kabkota,wind_speed_100m_mean_ms,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0089,raw.src_04_fitur_kabkota,wind_no_data,stg.src_04_fitur_kabkota,wind_no_data,CAST boolean -> boolean; kolom KONSTAN (selalu 'False'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0090,raw.src_04_fitur_kabkota,road_length_km,stg.src_04_fitur_kabkota,road_length_km,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0091,raw.src_04_fitur_kabkota,road_density_km_per_km2,stg.src_04_fitur_kabkota,road_density_km_per_km2,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0092,raw.src_04_fitur_kabkota,dist_to_primary_trunk_km,stg.src_04_fitur_kabkota,dist_to_primary_trunk_km,CAST numeric -> numeric,,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0093,raw.src_04_fitur_kabkota,centroid_type,stg.src_04_fitur_kabkota,centroid_type,CAST text -> text; kolom KONSTAN (selalu 'geometric'),,,pl_stg_src_04_fitur_kabkota.hpl,SRC-04,EV-11
+ML-0094,raw.src_05_opencellid,radio,stg.src_05_opencellid,radio,CAST text -> text,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0095,raw.src_05_opencellid,mcc,stg.src_05_opencellid,mcc,CAST integer -> integer; kolom KONSTAN (selalu '510'),,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0096,raw.src_05_opencellid,net,stg.src_05_opencellid,net,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0097,raw.src_05_opencellid,area,stg.src_05_opencellid,area,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0098,raw.src_05_opencellid,cell,stg.src_05_opencellid,cell,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0099,raw.src_05_opencellid,unit,stg.src_05_opencellid,unit,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0100,raw.src_05_opencellid,lon,stg.src_05_opencellid,lon,"CAST numeric -> numeric(10,7)",,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0101,raw.src_05_opencellid,lat,stg.src_05_opencellid,lat,"CAST numeric -> numeric(10,7)",,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0102,raw.src_05_opencellid,range,stg.src_05_opencellid,range,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0103,raw.src_05_opencellid,samples,stg.src_05_opencellid,samples,CAST integer -> integer,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0104,raw.src_05_opencellid,changeable,stg.src_05_opencellid,changeable,CAST integer -> integer; kolom KONSTAN (selalu '1'),,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0105,raw.src_05_opencellid,created,stg.src_05_opencellid,created,CAST epoch_seconds -> timestamptz,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0106,raw.src_05_opencellid,updated,stg.src_05_opencellid,updated,CAST epoch_seconds -> timestamptz,,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0107,raw.src_05_opencellid,averageSignal,stg.src_05_opencellid,averagesignal,CAST integer -> integer; kolom KONSTAN (selalu '0'),,,pl_stg_src_05_opencellid.hpl,SRC-05,EV-11
+ML-0108,raw.src_06_ookla_tiles,quadkey,stg.src_06_ookla_tiles,quadkey,CAST text -> text; ID numerik 16 digit - simpan sebagai text (hindari kehilangan presisi),,BUSINESS KEY,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0109,raw.src_06_ookla_tiles,tile,stg.src_06_ookla_tiles,tile,CAST geometry_wkt -> text,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0110,raw.src_06_ookla_tiles,tile_x,stg.src_06_ookla_tiles,tile_x,CAST numeric -> numeric,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0111,raw.src_06_ookla_tiles,tile_y,stg.src_06_ookla_tiles,tile_y,CAST numeric -> numeric,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0112,raw.src_06_ookla_tiles,avg_d_kbps,stg.src_06_ookla_tiles,avg_d_kbps,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0113,raw.src_06_ookla_tiles,avg_u_kbps,stg.src_06_ookla_tiles,avg_u_kbps,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0114,raw.src_06_ookla_tiles,avg_lat_ms,stg.src_06_ookla_tiles,avg_lat_ms,CAST integer -> integer; NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 3..127,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0115,raw.src_06_ookla_tiles,avg_lat_down_ms,stg.src_06_ookla_tiles,avg_lat_down_ms,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0116,raw.src_06_ookla_tiles,avg_lat_up_ms,stg.src_06_ookla_tiles,avg_lat_up_ms,CAST integer -> integer,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0117,raw.src_06_ookla_tiles,tests,stg.src_06_ookla_tiles,tests,CAST integer -> integer; NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..290,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0118,raw.src_06_ookla_tiles,devices,stg.src_06_ookla_tiles,devices,CAST integer -> integer; NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..84,,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0119,raw.src_06_ookla_tiles,quarter,stg.src_06_ookla_tiles,quarter,CAST integer -> integer; kolom KONSTAN (selalu '4'),,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0120,raw.src_06_ookla_tiles,type,stg.src_06_ookla_tiles,type,CAST text -> text; kolom KONSTAN (selalu 'fixed'),,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0121,raw.src_06_ookla_tiles,year,stg.src_06_ookla_tiles,year,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0122,raw.src_06_ookla_tiles,lon,stg.src_06_ookla_tiles,lon,"CAST numeric -> numeric(10,7)",,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0123,raw.src_06_ookla_tiles,lat,stg.src_06_ookla_tiles,lat,"CAST numeric -> numeric(10,7)",,,pl_stg_src_06_ookla_tiles.hpl,SRC-06,EV-11
+ML-0124,raw.src_07_gppd,country,stg.src_07_gppd,country,CAST text -> text; kolom KONSTAN (selalu 'IDN'),,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0125,raw.src_07_gppd,country_long,stg.src_07_gppd,country_long,CAST text -> text; kolom KONSTAN (selalu 'Indonesia'),,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0126,raw.src_07_gppd,name,stg.src_07_gppd,name,CAST text -> text,,BUSINESS KEY,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0127,raw.src_07_gppd,gppd_idnr,stg.src_07_gppd,gppd_idnr,CAST text -> text,,BUSINESS KEY,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0128,raw.src_07_gppd,capacity_mw,stg.src_07_gppd,capacity_mw,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0129,raw.src_07_gppd,latitude,stg.src_07_gppd,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0130,raw.src_07_gppd,longitude,stg.src_07_gppd,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0131,raw.src_07_gppd,primary_fuel,stg.src_07_gppd,primary_fuel,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0132,raw.src_07_gppd,other_fuel1,stg.src_07_gppd,other_fuel1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0133,raw.src_07_gppd,other_fuel2,stg.src_07_gppd,other_fuel2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0134,raw.src_07_gppd,other_fuel3,stg.src_07_gppd,other_fuel3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0135,raw.src_07_gppd,commissioning_year,stg.src_07_gppd,commissioning_year,CAST integer -> integer,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0136,raw.src_07_gppd,owner,stg.src_07_gppd,owner,CAST text -> text; 1 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0137,raw.src_07_gppd,source,stg.src_07_gppd,source,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0138,raw.src_07_gppd,url,stg.src_07_gppd,url,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0139,raw.src_07_gppd,geolocation_source,stg.src_07_gppd,geolocation_source,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0140,raw.src_07_gppd,wepp_id,stg.src_07_gppd,wepp_id,CAST integer -> integer,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0141,raw.src_07_gppd,year_of_capacity_data,stg.src_07_gppd,year_of_capacity_data,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0142,raw.src_07_gppd,generation_gwh_2013,stg.src_07_gppd,generation_gwh_2013,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0143,raw.src_07_gppd,generation_gwh_2014,stg.src_07_gppd,generation_gwh_2014,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0144,raw.src_07_gppd,generation_gwh_2015,stg.src_07_gppd,generation_gwh_2015,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0145,raw.src_07_gppd,generation_gwh_2016,stg.src_07_gppd,generation_gwh_2016,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0146,raw.src_07_gppd,generation_gwh_2017,stg.src_07_gppd,generation_gwh_2017,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0147,raw.src_07_gppd,generation_gwh_2018,stg.src_07_gppd,generation_gwh_2018,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0148,raw.src_07_gppd,generation_gwh_2019,stg.src_07_gppd,generation_gwh_2019,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0149,raw.src_07_gppd,generation_data_source,stg.src_07_gppd,generation_data_source,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0150,raw.src_07_gppd,estimated_generation_gwh_2013,stg.src_07_gppd,estimated_generation_gwh_2013,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0151,raw.src_07_gppd,estimated_generation_gwh_2014,stg.src_07_gppd,estimated_generation_gwh_2014,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0152,raw.src_07_gppd,estimated_generation_gwh_2015,stg.src_07_gppd,estimated_generation_gwh_2015,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0153,raw.src_07_gppd,estimated_generation_gwh_2016,stg.src_07_gppd,estimated_generation_gwh_2016,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0154,raw.src_07_gppd,estimated_generation_gwh_2017,stg.src_07_gppd,estimated_generation_gwh_2017,CAST numeric -> numeric,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0155,raw.src_07_gppd,estimated_generation_note_2013,stg.src_07_gppd,estimated_generation_note_2013,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0156,raw.src_07_gppd,estimated_generation_note_2014,stg.src_07_gppd,estimated_generation_note_2014,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0157,raw.src_07_gppd,estimated_generation_note_2015,stg.src_07_gppd,estimated_generation_note_2015,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0158,raw.src_07_gppd,estimated_generation_note_2016,stg.src_07_gppd,estimated_generation_note_2016,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0159,raw.src_07_gppd,estimated_generation_note_2017,stg.src_07_gppd,estimated_generation_note_2017,CAST text -> text,,,pl_stg_src_07_gppd.hpl,SRC-07,EV-11
+ML-0160,raw.src_08_osm_gardu,id,stg.src_08_osm_gardu,id,CAST text -> text,,BUSINESS KEY,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0161,raw.src_08_osm_gardu,@id,stg.src_08_osm_gardu,id_2,CAST text -> text,,BUSINESS KEY,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0162,raw.src_08_osm_gardu,M:hazard_prone,stg.src_08_osm_gardu,m_hazard_prone,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0163,raw.src_08_osm_gardu,access:roof,stg.src_08_osm_gardu,access_roof,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0164,raw.src_08_osm_gardu,addr:city,stg.src_08_osm_gardu,addr_city,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0165,raw.src_08_osm_gardu,addr:country,stg.src_08_osm_gardu,addr_country,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0166,raw.src_08_osm_gardu,addr:full,stg.src_08_osm_gardu,addr_full,CAST text -> text; 2 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0167,raw.src_08_osm_gardu,addr:housenumber,stg.src_08_osm_gardu,addr_housenumber,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0168,raw.src_08_osm_gardu,addr:postcode,stg.src_08_osm_gardu,addr_postcode,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0169,raw.src_08_osm_gardu,addr:street,stg.src_08_osm_gardu,addr_street,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0170,raw.src_08_osm_gardu,addr:subdistrict,stg.src_08_osm_gardu,addr_subdistrict,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0171,raw.src_08_osm_gardu,alt_name,stg.src_08_osm_gardu,alt_name,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0172,raw.src_08_osm_gardu,amenity,stg.src_08_osm_gardu,amenity,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0173,raw.src_08_osm_gardu,backup_generator,stg.src_08_osm_gardu,backup_generator,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0174,raw.src_08_osm_gardu,barrier,stg.src_08_osm_gardu,barrier,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0175,raw.src_08_osm_gardu,building,stg.src_08_osm_gardu,building,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0176,raw.src_08_osm_gardu,building:condition,stg.src_08_osm_gardu,building_condition,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0177,raw.src_08_osm_gardu,building:levels,stg.src_08_osm_gardu,building_levels,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0178,raw.src_08_osm_gardu,building:material,stg.src_08_osm_gardu,building_material,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0179,raw.src_08_osm_gardu,building:roof,stg.src_08_osm_gardu,building_roof,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0180,raw.src_08_osm_gardu,building:structure,stg.src_08_osm_gardu,building_structure,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0181,raw.src_08_osm_gardu,building:use,stg.src_08_osm_gardu,building_use,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0182,raw.src_08_osm_gardu,building:walls,stg.src_08_osm_gardu,building_walls,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0183,raw.src_08_osm_gardu,cables,stg.src_08_osm_gardu,cables,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0184,raw.src_08_osm_gardu,capacity,stg.src_08_osm_gardu,capacity,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0185,raw.src_08_osm_gardu,check_date,stg.src_08_osm_gardu,check_date,CAST date -> date,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0186,raw.src_08_osm_gardu,description,stg.src_08_osm_gardu,description,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0187,raw.src_08_osm_gardu,design,stg.src_08_osm_gardu,design,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0188,raw.src_08_osm_gardu,designation,stg.src_08_osm_gardu,designation,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0189,raw.src_08_osm_gardu,fixme,stg.src_08_osm_gardu,fixme,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0190,raw.src_08_osm_gardu,frequency,stg.src_08_osm_gardu,frequency,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0191,raw.src_08_osm_gardu,gas_insulated,stg.src_08_osm_gardu,gas_insulated,CAST boolean -> boolean,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0192,raw.src_08_osm_gardu,generator:source,stg.src_08_osm_gardu,generator_source,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0193,raw.src_08_osm_gardu,height,stg.src_08_osm_gardu,height,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0194,raw.src_08_osm_gardu,landuse,stg.src_08_osm_gardu,landuse,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0195,raw.src_08_osm_gardu,layer,stg.src_08_osm_gardu,layer,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0196,raw.src_08_osm_gardu,leisure,stg.src_08_osm_gardu,leisure,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0197,raw.src_08_osm_gardu,location,stg.src_08_osm_gardu,location,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0198,raw.src_08_osm_gardu,man_made,stg.src_08_osm_gardu,man_made,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0199,raw.src_08_osm_gardu,name,stg.src_08_osm_gardu,name,CAST text -> text; 4 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0200,raw.src_08_osm_gardu,name:en,stg.src_08_osm_gardu,name_en,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0201,raw.src_08_osm_gardu,name:id,stg.src_08_osm_gardu,name_id,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0202,raw.src_08_osm_gardu,name:ms,stg.src_08_osm_gardu,name_ms,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0203,raw.src_08_osm_gardu,not:operator:wikidata,stg.src_08_osm_gardu,not_operator_wikidata,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0204,raw.src_08_osm_gardu,note,stg.src_08_osm_gardu,note,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0205,raw.src_08_osm_gardu,office,stg.src_08_osm_gardu,office,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0206,raw.src_08_osm_gardu,official_name,stg.src_08_osm_gardu,official_name,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0207,raw.src_08_osm_gardu,opening_date,stg.src_08_osm_gardu,opening_date,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0208,raw.src_08_osm_gardu,opening_hours,stg.src_08_osm_gardu,opening_hours,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0209,raw.src_08_osm_gardu,operator,stg.src_08_osm_gardu,operator,CAST text -> text; 1 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0210,raw.src_08_osm_gardu,operator:short,stg.src_08_osm_gardu,operator_short,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0211,raw.src_08_osm_gardu,operator:wikidata,stg.src_08_osm_gardu,operator_wikidata,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0212,raw.src_08_osm_gardu,operator:wikipedia,stg.src_08_osm_gardu,operator_wikipedia,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0213,raw.src_08_osm_gardu,phone,stg.src_08_osm_gardu,phone,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0214,raw.src_08_osm_gardu,power,stg.src_08_osm_gardu,power,CAST text -> text; kolom KONSTAN (selalu 'substation'),,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0215,raw.src_08_osm_gardu,power_supply,stg.src_08_osm_gardu,power_supply,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0216,raw.src_08_osm_gardu,public_service_provider:type_idn,stg.src_08_osm_gardu,public_service_provider_type_idn,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0217,raw.src_08_osm_gardu,rating,stg.src_08_osm_gardu,rating,CAST text -> text; 4 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0218,raw.src_08_osm_gardu,ref,stg.src_08_osm_gardu,ref,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0219,raw.src_08_osm_gardu,roof:levels,stg.src_08_osm_gardu,roof_levels,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0220,raw.src_08_osm_gardu,roof:material,stg.src_08_osm_gardu,roof_material,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0221,raw.src_08_osm_gardu,roof:orientation,stg.src_08_osm_gardu,roof_orientation,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0222,raw.src_08_osm_gardu,roof:shape,stg.src_08_osm_gardu,roof_shape,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0223,raw.src_08_osm_gardu,shelter_type,stg.src_08_osm_gardu,shelter_type,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0224,raw.src_08_osm_gardu,short_name,stg.src_08_osm_gardu,short_name,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0225,raw.src_08_osm_gardu,source,stg.src_08_osm_gardu,source,CAST text -> text; 2 nilai berbeda hanya karena huruf besar/kecil/spasi,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0226,raw.src_08_osm_gardu,start_date,stg.src_08_osm_gardu,start_date,CAST integer -> integer,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0227,raw.src_08_osm_gardu,substation,stg.src_08_osm_gardu,substation,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0228,raw.src_08_osm_gardu,type,stg.src_08_osm_gardu,type,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0229,raw.src_08_osm_gardu,utility,stg.src_08_osm_gardu,utility,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0230,raw.src_08_osm_gardu,voltage,stg.src_08_osm_gardu,voltage,CAST text -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0231,raw.src_08_osm_gardu,@geometry,stg.src_08_osm_gardu,geometry,CAST text -> text; kolom KONSTAN (selalu 'center'),,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0232,raw.src_08_osm_gardu,longitude,stg.src_08_osm_gardu,longitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0233,raw.src_08_osm_gardu,latitude,stg.src_08_osm_gardu,latitude,"CAST numeric -> numeric(10,7)",,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0234,raw.src_08_osm_gardu,geometry_wkt,stg.src_08_osm_gardu,geometry_wkt,CAST geometry_wkt -> text,,,pl_stg_src_08_osm_gardu.hpl,SRC-08,EV-11
+ML-0235,raw.src_09_pop_isp,Provinsi,stg.src_09_pop_isp,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-11
+ML-0236,raw.src_09_pop_isp,Sebaran PoP ISP,stg.src_09_pop_isp,sebaran_pop_isp,CAST integer -> integer,,,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-11
+ML-0237,raw.src_09_pop_isp,Tahun,stg.src_09_pop_isp,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-11
+ML-0238,raw.src_09_pop_isp,Source,stg.src_09_pop_isp,source,CAST text -> text; kolom KONSTAN (selalu 'https://datahub.komdigi.go.id'),,,pl_stg_src_09_pop_isp.hpl,SRC-09,EV-11
+ML-0239,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0240,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0241,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0242,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0243,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0244,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 19 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0245,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0246,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2021'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0247,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0248,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0249,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0250,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0251,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0252,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 19 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0253,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 4 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0254,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2022'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0255,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0256,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0257,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0258,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0259,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0260,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 15 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0261,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 2 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0262,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2023'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0263,raw.src_10_iklh_provinsi,provinsi,stg.src_10_iklh_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0264,raw.src_10_iklh_provinsi,Indeks Kualitas Udara,stg.src_10_iklh_provinsi,indeks_kualitas_udara,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0265,raw.src_10_iklh_provinsi,Indeks Kualitas Air,stg.src_10_iklh_provinsi,indeks_kualitas_air,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0266,raw.src_10_iklh_provinsi,Indeks Kualitas Tutupan Lahan (IKTL),stg.src_10_iklh_provinsi,indeks_kualitas_tutupan_lahan_iktl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0267,raw.src_10_iklh_provinsi,Indeks Kualitas Lahan (IKL),stg.src_10_iklh_provinsi,indeks_kualitas_lahan_ikl,CAST numeric -> numeric,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0268,raw.src_10_iklh_provinsi,Indeks Kualitas Ekosistem Gambut (IKEG),stg.src_10_iklh_provinsi,indeks_kualitas_ekosistem_gambut_ikeg,CAST numeric -> numeric; 15 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0269,raw.src_10_iklh_provinsi,Indeks Kualitas Air Laut (IKAL),stg.src_10_iklh_provinsi,indeks_kualitas_air_laut_ikal,CAST numeric -> numeric; 1 nilai berupa token kosong ('-') - jadikan NULL di staging,,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0270,raw.src_10_iklh_provinsi,tahun,stg.src_10_iklh_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_10_iklh_provinsi.hpl,SRC-10,EV-11
+ML-0271,raw.src_11_adm2,adm2_name,stg.src_11_adm2,adm2_name,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0272,raw.src_11_adm2,adm2_name1,stg.src_11_adm2,adm2_name1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0273,raw.src_11_adm2,adm2_name2,stg.src_11_adm2,adm2_name2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0274,raw.src_11_adm2,adm2_name3,stg.src_11_adm2,adm2_name3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0275,raw.src_11_adm2,adm2_pcode,stg.src_11_adm2,adm2_pcode,CAST text -> text,,BUSINESS KEY,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0276,raw.src_11_adm2,adm1_name,stg.src_11_adm2,adm1_name,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0277,raw.src_11_adm2,adm1_name1,stg.src_11_adm2,adm1_name1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0278,raw.src_11_adm2,adm1_name2,stg.src_11_adm2,adm1_name2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0279,raw.src_11_adm2,adm1_name3,stg.src_11_adm2,adm1_name3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0280,raw.src_11_adm2,adm1_pcode,stg.src_11_adm2,adm1_pcode,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0281,raw.src_11_adm2,adm0_name,stg.src_11_adm2,adm0_name,CAST text -> text; kolom KONSTAN (selalu 'Indonesia'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0282,raw.src_11_adm2,adm0_name1,stg.src_11_adm2,adm0_name1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0283,raw.src_11_adm2,adm0_name2,stg.src_11_adm2,adm0_name2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0284,raw.src_11_adm2,adm0_name3,stg.src_11_adm2,adm0_name3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0285,raw.src_11_adm2,adm0_pcode,stg.src_11_adm2,adm0_pcode,CAST text -> text; kolom KONSTAN (selalu 'ID'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0286,raw.src_11_adm2,valid_on,stg.src_11_adm2,valid_on,CAST date -> date; kolom KONSTAN (selalu '2020-04-01'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0287,raw.src_11_adm2,valid_to,stg.src_11_adm2,valid_to,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0288,raw.src_11_adm2,area_sqkm,stg.src_11_adm2,area_sqkm,CAST numeric -> numeric,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0289,raw.src_11_adm2,version,stg.src_11_adm2,version,CAST text -> text; kolom KONSTAN (selalu 'v01'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0290,raw.src_11_adm2,lang,stg.src_11_adm2,lang,CAST text -> text; kolom KONSTAN (selalu 'en'),,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0291,raw.src_11_adm2,lang1,stg.src_11_adm2,lang1,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0292,raw.src_11_adm2,lang2,stg.src_11_adm2,lang2,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0293,raw.src_11_adm2,lang3,stg.src_11_adm2,lang3,CAST empty -> text; Kolom kosong seluruhnya.,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0294,raw.src_11_adm2,adm2_ref_name,stg.src_11_adm2,adm2_ref_name,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0295,raw.src_11_adm2,center_lat,stg.src_11_adm2,center_lat,"CAST numeric -> numeric(10,7)",,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0296,raw.src_11_adm2,center_lon,stg.src_11_adm2,center_lon,"CAST numeric -> numeric(10,7)",,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0297,raw.src_11_adm2,geom_geojson,stg.src_11_adm2,geom_geojson,CAST geometry_geojson -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0298,raw.src_11_adm2,_geometry_type,stg.src_11_adm2,geometry_type,CAST text -> text,,,pl_stg_src_11_adm2.hpl,SRC-11,EV-11
+ML-0299,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0300,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0301,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0302,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0303,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0304,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0305,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2022'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0306,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0307,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0308,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0309,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0310,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0311,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric; 4 nilai berupa token kosong ('...') - jadikan NULL di staging,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0312,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2023'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0313,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0314,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0315,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0316,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0317,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0318,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0319,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2024'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0320,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0321,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0322,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0323,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0324,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0325,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0326,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2025'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0327,raw.src_12_penduduk_provinsi,Provinsi,stg.src_12_penduduk_provinsi,provinsi,CAST text -> text,,BUSINESS KEY,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0328,raw.src_12_penduduk_provinsi,Jumlah Penduduk (Ribu),stg.src_12_penduduk_provinsi,jumlah_penduduk_ribu,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0329,raw.src_12_penduduk_provinsi,Laju Pertumbuhan Penduduk per Tahun,stg.src_12_penduduk_provinsi,laju_pertumbuhan_penduduk_per_tahun,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0330,raw.src_12_penduduk_provinsi,Persentase Penduduk,stg.src_12_penduduk_provinsi,persentase_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0331,raw.src_12_penduduk_provinsi,Kepadatan Penduduk per km persegi (Km2),stg.src_12_penduduk_provinsi,kepadatan_penduduk_per_km_persegi_km2,CAST integer -> integer,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0332,raw.src_12_penduduk_provinsi,Rasio Jenis Kelamin Penduduk,stg.src_12_penduduk_provinsi,rasio_jenis_kelamin_penduduk,CAST numeric -> numeric,,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11
+ML-0333,raw.src_12_penduduk_provinsi,tahun,stg.src_12_penduduk_provinsi,tahun,CAST integer -> integer; kolom KONSTAN (selalu '2026'),,,pl_stg_src_12_penduduk_provinsi.hpl,SRC-12,EV-11

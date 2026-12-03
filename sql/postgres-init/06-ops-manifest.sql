@@ -184,6 +184,11 @@ ON CONFLICT (source_id, file_name) DO UPDATE SET
 DELETE FROM ops.source_file_manifest
 WHERE (source_id, file_name) IN (
   ('SRC-08', 'export.geojson'),
-  ('SRC-11', 'idn_adminpoints.geojson'),
-  ('SRC-09', 'sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv')
+  ('SRC-09', 'sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv'),
+  ('SRC-11', 'idn_admin0.geojson'),
+  ('SRC-11', 'idn_admin1.geojson'),
+  ('SRC-11', 'idn_admin3.geojson'),
+  ('SRC-11', 'idn_admin4.geojson'),
+  ('SRC-11', 'idn_adminlines.geojson'),
+  ('SRC-11', 'idn_adminpoints.geojson')
 );
