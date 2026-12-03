@@ -209,7 +209,8 @@ FILES = [
                "Indeks Kualitas Air Laut (IKAL)": "Komponen IKLH: air laut (0-100); '-' = tidak ada pengukuran"}),
     dict(src="SRC-11", pat=r"idn_admin0", table="adm0", reader="geojson", keys=[["adm0_pcode"]], geo=("center_lat", "center_lon"), role="di luar cakupan model (batas negara)"),
     dict(src="SRC-11", pat=r"idn_admin1", table="adm1", reader="geojson", keys=[["adm1_pcode"]], geo=("center_lat", "center_lon"), expect_rows=34,
-         rules=[R("area_sqkm", 0.0001, None, "luas > 0")]),
+         rules=[R("area_sqkm", 0.0001, None, "luas > 0")],
+         role="di luar cakupan model (atribut provinsi sudah ada di ADM2: adm1_pcode, adm1_name)"),
     dict(src="SRC-11", pat=r"idn_admin2", table="adm2", reader="geojson", keys=[["adm2_pcode"]], geo=("center_lat", "center_lon"), expect_rows=522, rows_tol=10,
          defs={"adm2_pcode": "Kode kab/kota OCHA: 'ID' + kode BPS 4 digit (mis. ID1107)", "adm2_name": "Nama kab/kota (awalan Kota; 4 poligon bernama Danau, waduk, hutan)",
                "adm1_pcode": "Kode provinsi OCHA (ID + kode BPS 2 digit)", "area_sqkm": "Luas poligon (km2)", "valid_on": "Tanggal berlaku batas wilayah"},
@@ -246,7 +247,7 @@ PROBES = [
     dict(id="P12", kind="names", level="prov", left=("SRC-09", ".csv", "Provinsi"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi PoP ISP -> SRC-04"),
     dict(id="P13", kind="names", level="prov", left=("SRC-10", ".csv", "provinsi"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi IKLH -> SRC-04"),
     dict(id="P14", kind="names", level="prov", left=("SRC-12", ".csv", "Provinsi"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi penduduk -> SRC-04"),
-    dict(id="P15", kind="names", level="prov", left=("SRC-11", "admin1", "adm1_name"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi ADM1 (SRC-11) -> SRC-04"),
+    dict(id="P15", kind="names", level="prov", left=("SRC-11", "admin2", "adm1_name"), right=("SRC-04", "master_features", "prov_name"), desc="Provinsi ADM1 (dari atribut ADM2, SRC-11) -> SRC-04"),
 ]
 PROBE_COLS = {}
 for _p in PROBES:
@@ -1779,7 +1780,6 @@ STG_GEOM_TYPES = {
     "src_06_ookla_tiles": "geometry(Polygon, 4326)",
     "src_07_gppd": "geometry(Point, 4326)",
     "src_08_osm_gardu": "geometry(Point, 4326)",
-    "src_11_adm1": "geometry(Geometry, 4326)",
     "src_11_adm2": "geometry(Geometry, 4326)",
 }
 

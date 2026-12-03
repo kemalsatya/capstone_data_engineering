@@ -495,7 +495,7 @@ COMMENT ON COLUMN stg.src_08_osm_gardu.m_hazard_prone IS 'sumber: M:hazard_prone
 COMMENT ON COLUMN stg.src_08_osm_gardu.access_roof IS 'sumber: access:roof; tipe terdeteksi: boolean; null 98.5%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_city IS 'sumber: addr:city; tipe terdeteksi: text; null 48.5%; panjang 6-20';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_country IS 'sumber: addr:country; tipe terdeteksi: text; null 100.0%; panjang 2-2';
-COMMENT ON COLUMN stg.src_08_osm_gardu.addr_full IS 'sumber: addr:full; tipe terdeteksi: text; null 56.4%; panjang 7-122';
+COMMENT ON COLUMN stg.src_08_osm_gardu.addr_full IS 'sumber: addr:full; tipe terdeteksi: text; null 56.5%; panjang 7-122';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_housenumber IS 'sumber: addr:housenumber; tipe terdeteksi: integer; null 99.9%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_postcode IS 'sumber: addr:postcode; tipe terdeteksi: integer; null 99.8%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.addr_street IS 'sumber: addr:street; tipe terdeteksi: text; null 99.7%; panjang 9-29';
@@ -538,7 +538,7 @@ COMMENT ON COLUMN stg.src_08_osm_gardu.office IS 'sumber: office; tipe terdeteks
 COMMENT ON COLUMN stg.src_08_osm_gardu.official_name IS 'sumber: official_name; tipe terdeteksi: text; null 99.8%; panjang 39-48';
 COMMENT ON COLUMN stg.src_08_osm_gardu.opening_date IS 'sumber: opening_date; tipe terdeteksi: integer; null 100.0%';
 COMMENT ON COLUMN stg.src_08_osm_gardu.opening_hours IS 'sumber: opening_hours; tipe terdeteksi: text; null 99.9%; panjang 4-17';
-COMMENT ON COLUMN stg.src_08_osm_gardu.operator IS 'sumber: operator; tipe terdeteksi: text; null 12.7%; panjang 3-48';
+COMMENT ON COLUMN stg.src_08_osm_gardu.operator IS 'sumber: operator; tipe terdeteksi: text; null 12.6%; panjang 3-48';
 COMMENT ON COLUMN stg.src_08_osm_gardu.operator_short IS 'sumber: operator:short; tipe terdeteksi: text; null 58.1%; panjang 3-3';
 COMMENT ON COLUMN stg.src_08_osm_gardu.operator_wikidata IS 'sumber: operator:wikidata; tipe terdeteksi: text; null 58.0%; panjang 7-8';
 COMMENT ON COLUMN stg.src_08_osm_gardu.operator_wikipedia IS 'sumber: operator:wikipedia; tipe terdeteksi: text; null 94.6%; panjang 28-28';
@@ -560,7 +560,7 @@ COMMENT ON COLUMN stg.src_08_osm_gardu.substation IS 'sumber: substation; tipe t
 COMMENT ON COLUMN stg.src_08_osm_gardu.type IS 'sumber: type; tipe terdeteksi: text; null 99.9%; panjang 12-12';
 COMMENT ON COLUMN stg.src_08_osm_gardu.utility IS 'sumber: utility; tipe terdeteksi: text; null 98.7%; panjang 5-5';
 COMMENT ON COLUMN stg.src_08_osm_gardu.voltage IS 'sumber: voltage; tipe terdeteksi: text; null 61.1%; panjang 3-20';
-COMMENT ON COLUMN stg.src_08_osm_gardu.geometry IS 'sumber: @geometry; tipe terdeteksi: text; null 2.4%; panjang 6-6';
+COMMENT ON COLUMN stg.src_08_osm_gardu.geometry IS 'sumber: @geometry; tipe terdeteksi: text; null 0.0%; panjang 6-6';
 COMMENT ON COLUMN stg.src_08_osm_gardu.longitude IS 'sumber: longitude; tipe terdeteksi: numeric; null 0.0%; bujur';
 COMMENT ON COLUMN stg.src_08_osm_gardu.latitude IS 'sumber: latitude; tipe terdeteksi: numeric; null 0.0%; lintang';
 COMMENT ON COLUMN stg.src_08_osm_gardu.geometry_wkt IS 'sumber: geometry_wkt; tipe terdeteksi: geometry_wkt; null 0.0%; WKT; jadikan geometry(...,4326) di staging bila PostGIS aktif';
@@ -606,63 +606,6 @@ COMMENT ON COLUMN stg.src_10_iklh_provinsi.indeks_kualitas_lahan_ikl IS 'sumber:
 COMMENT ON COLUMN stg.src_10_iklh_provinsi.indeks_kualitas_ekosistem_gambut_ikeg IS 'sumber: Indeks Kualitas Ekosistem Gambut (IKEG); tipe terdeteksi: numeric; null 0.0%; maks 2 digit desimal';
 COMMENT ON COLUMN stg.src_10_iklh_provinsi.indeks_kualitas_air_laut_ikal IS 'sumber: Indeks Kualitas Air Laut (IKAL); tipe terdeteksi: numeric; null 0.0%; maks 2 digit desimal';
 COMMENT ON COLUMN stg.src_10_iklh_provinsi.tahun IS 'sumber: tahun; tipe terdeteksi: integer; null 0.0%; tahun';
-
-CREATE TABLE IF NOT EXISTS stg.src_11_adm1 (
-    _batch_id   bigint      NOT NULL,           -- = ops.pipeline_runs.run_id
-    _src_id     text        NOT NULL DEFAULT 'SRC-11',
-    _src_file   text        NOT NULL,
-    _row_no     bigint      NOT NULL,           -- nomor baris pada file sumber
-    _loaded_at  timestamptz NOT NULL DEFAULT now(),
-    adm1_name text,
-    adm1_name1 text,
-    adm1_name2 text,
-    adm1_name3 text,
-    adm1_pcode text,
-    adm0_name text,
-    adm0_name1 text,
-    adm0_name2 text,
-    adm0_name3 text,
-    adm0_pcode text,
-    valid_on date,
-    valid_to text,
-    area_sqkm numeric,
-    version text,
-    lang text,
-    lang1 text,
-    lang2 text,
-    lang3 text,
-    adm1_ref_name text,
-    center_lat numeric(10,7),
-    center_lon numeric(10,7),
-    geom_geojson text,
-    geometry_type text,
-    geom geometry(Geometry, 4326),
-    PRIMARY KEY (_batch_id, _src_file, _row_no)
-);
-CREATE INDEX IF NOT EXISTS idx_stg_src_11_adm1_geom ON stg.src_11_adm1 USING GIST (geom);
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name IS 'sumber: adm1_name; tipe terdeteksi: text; null 0.0%; panjang 4-26';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name1 IS 'sumber: adm1_name1; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name2 IS 'sumber: adm1_name2; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_name3 IS 'sumber: adm1_name3; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_pcode IS 'sumber: adm1_pcode; tipe terdeteksi: text; null 0.0%; panjang 4-4';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name IS 'sumber: adm0_name; tipe terdeteksi: text; null 0.0%; panjang 9-9';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name1 IS 'sumber: adm0_name1; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name2 IS 'sumber: adm0_name2; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_name3 IS 'sumber: adm0_name3; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm0_pcode IS 'sumber: adm0_pcode; tipe terdeteksi: text; null 0.0%; panjang 2-2';
-COMMENT ON COLUMN stg.src_11_adm1.valid_on IS 'sumber: valid_on; tipe terdeteksi: date; null 0.0%';
-COMMENT ON COLUMN stg.src_11_adm1.valid_to IS 'sumber: valid_to; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.area_sqkm IS 'sumber: area_sqkm; tipe terdeteksi: numeric; null 0.0%; maks 8 digit desimal';
-COMMENT ON COLUMN stg.src_11_adm1.version IS 'sumber: version; tipe terdeteksi: text; null 0.0%; panjang 3-3';
-COMMENT ON COLUMN stg.src_11_adm1.lang IS 'sumber: lang; tipe terdeteksi: text; null 0.0%; panjang 2-2';
-COMMENT ON COLUMN stg.src_11_adm1.lang1 IS 'sumber: lang1; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.lang2 IS 'sumber: lang2; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.lang3 IS 'sumber: lang3; tipe terdeteksi: empty; null 100.0%';
-COMMENT ON COLUMN stg.src_11_adm1.adm1_ref_name IS 'sumber: adm1_ref_name; tipe terdeteksi: text; null 0.0%; panjang 4-26';
-COMMENT ON COLUMN stg.src_11_adm1.center_lat IS 'sumber: center_lat; tipe terdeteksi: numeric; null 0.0%; lintang';
-COMMENT ON COLUMN stg.src_11_adm1.center_lon IS 'sumber: center_lon; tipe terdeteksi: numeric; null 0.0%; bujur';
-COMMENT ON COLUMN stg.src_11_adm1.geom_geojson IS 'sumber: geom_geojson; tipe terdeteksi: geometry_geojson; null 0.0%';
-COMMENT ON COLUMN stg.src_11_adm1.geometry_type IS 'sumber: _geometry_type; tipe terdeteksi: text; null 0.0%; panjang 12-12';
 
 CREATE TABLE IF NOT EXISTS stg.src_11_adm2 (
     _batch_id   bigint      NOT NULL,           -- = ops.pipeline_runs.run_id

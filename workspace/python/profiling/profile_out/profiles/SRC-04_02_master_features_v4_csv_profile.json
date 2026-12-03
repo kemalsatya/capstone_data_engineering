@@ -4,7 +4,7 @@
   "file_name": "master_features_v4.csv",
   "name": "master_features_v4",
   "table_hint": "fitur_kabkota",
-  "path": "/config/workspace/data/Sumber Data/SRC-04/master_features_v4.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-04\\master_features_v4.csv",
   "size_bytes": 222578,
   "sha256": "320d1eb62f0e828b03b1ed694943d1d534b36807edc538a566384e4eb201970f",
   "total_rows": 514,
@@ -1303,7 +1303,7 @@
       "bps_kabkota_code"
     ]
   ],
-  "elapsed": 0.2,
+  "elapsed": 0.3,
   "from_zip": null,
   "spec_defs": null,
   "table": "src_04_fitur_kabkota",

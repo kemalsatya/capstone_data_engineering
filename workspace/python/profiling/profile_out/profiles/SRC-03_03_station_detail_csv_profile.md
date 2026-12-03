@@ -13,7 +13,7 @@
 | 4 | latitude | latitude | numeric | numeric(10,7) | 0.0% | 187 | -10.76662 | 5.87655 | 5.87655; -8.7381; -5.14283 | Lintang stasiun | lintang |
 | 5 | longitude | longitude | numeric | numeric(10,7) | 0.0% | 188 | 95.296 | 140.72 | 95.33785; 115.1786; 119.45227 | Bujur stasiun | bujur |
 | 6 | region_id | region_id | integer | integer | 0.0% | 150 | 1 | 507 | 20; 272; 412 | ID wilayah internal dataset (bukan kode BPS) |  |
-| 7 | province_id | province_id | integer | integer | 0.0% | 34 | 1 | 34 | 32 (15); 19 (13); 30 (11); 15 (11); 2 (10); 20 (8); 26 (7); 1 (7) | ID provinsi internal dataset (FK ke province_detail; bukan kode BPS) |  |
+| 7 | province_id | province_id | integer | integer | 0.0% | 34 | 1 | 34 | 32 (15); 19 (13); 15 (11); 30 (11); 2 (10); 20 (8); 1 (7); 26 (7) | ID provinsi internal dataset (FK ke province_detail; bukan kode BPS) |  |
 
 Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
 

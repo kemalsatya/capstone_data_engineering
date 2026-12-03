@@ -4,4 +4,4 @@ UAT-02,PASS,"0 NULL pada Skor Komposit, 4 Pilar, Region Pulau, & PoP ISP",Baris 
 UAT-03,PASS,Total Bobot 4 Pilar = 1.00 & Akurasi Formula Composite Score (tol <= 0.03),"Sum bobot=1.00, deviasi >0.03=0"
 UAT-04,PASS,Konsistensi Aturan Knock-Out (Disqualified tidak masuk national_rank_eligible),"Total KO=45, Eligible=469"
 UAT-05,PASS,Validitas Geometri PostGIS 100% (0 Invalid Geom di mart.dim_wilayah),Invalid/NULL geom: 0
-UAT-06,PASS,Kelengkapan Governance 12 Sumber Data (SRC-01..SRC-12) & 0 Karantina Kritis,"Sumber=12, Karantina=0, Warning=15625"
+UAT-06,PASS,Kelengkapan Governance 12 Sumber Data (SRC-01..SRC-12) & 0 Karantina Kritis,"Sumber=12, Karantina=0, Warning=15626"

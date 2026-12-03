@@ -4,7 +4,7 @@
   "file_name": "data_dictionary.csv",
   "name": "data_dictionary",
   "table_hint": "kamus_fitur",
-  "path": "/config/workspace/data/Sumber Data/SRC-04/data_dictionary.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-04\\data_dictionary.csv",
   "size_bytes": 6442,
   "sha256": "39c8a1b4b1d981ad4802c24699365d88366dd2ff0cb7ac4369017d6b42e49bbc",
   "total_rows": 45,
@@ -61,12 +61,12 @@
       "examples": [
         "float, percent (14)",
         "boolean (7)",
-        "categorical (3)",
         "text (3)",
+        "categorical (3)",
         "float, m/s (3)",
-        "float, kilometers (2)",
+        "float, index 0-100 (2)",
         "integer, persons (2)",
-        "float, index 0-100 (2)"
+        "float, meters (2)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -92,8 +92,8 @@
         "weather (5)",
         "identifier (4)",
         "infrastructure (4)",
-        "target label (2)",
-        "join-quality diagnostic (2)"
+        "join-quality diagnostic (2)",
+        "terrain (2)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -114,13 +114,13 @@
       "max": null,
       "examples": [
         "True if the zonal-statistics pull returned no valid pixels for this district (False for all 514 rows). (3)",
-        "Regency/city name as recorded by BPS (matched_bps_name). (1)",
         "Official BPS kode wilayah for the regency, resolved through the boundary-to-BPS crosswalk. (1)",
+        "Regency/city name as recorded by BPS (matched_bps_name). (1)",
+        "Province name, BPS naming, 38 distinct values. (1)",
         "Regency name as recorded in the geoBoundaries ADM2 boundary layer (join key used before the crosswalk). (1)",
         "How this row's shapeName was matched to a BPS record: exact (n=503), manual_alias (n=7), or fuzzy (n=4). (1)",
         "String-similarity score of the match. 1.0 for exact and manual_alias rows; 0.82-1.0 for fuzzy rows. (1)",
-        "Human Development Index (IPM), 2023, BPS Web API var_id 413 (new methodology series). (1)",
-        "Human Development Index (IPM), 2024, BPS Web API var_id 413. (1)"
+        "Human Development Index (IPM), 2023, BPS Web API var_id 413 (new methodology series). (1)"
       ],
       "warnings": [],
       "candidate_key": false,

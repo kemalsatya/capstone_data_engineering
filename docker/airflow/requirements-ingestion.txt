@@ -1,0 +1,21 @@
+# Paket Python untuk workspace/python/ingestion/* dan run_ingestion.py.
+# Dipasang ke image Airflow oleh docker/airflow/Dockerfile, dengan constraint resmi
+# Apache Airflow agar versi tetap kompatibel dengan image dasar.
+#
+# Daftar ini mengikuti workspace/python/check_dependencies.py (level "required"
+# plus paket opsional yang dibutuhkan alur ingestion SRC-01..SRC-12).
+# Jalankan `python workspace/python/check_dependencies.py` untuk memeriksa ulang.
+
+# --- wajib: dipakai semua sumber ---
+pandas
+requests
+python-dotenv
+openpyxl
+psycopg2-binary
+
+# --- wajib: hanya untuk sumber tertentu ---
+kaggle          # SRC-02, SRC-03
+duckdb          # SRC-06 (filter Parquet)
+pyarrow         # SRC-06 (pembacaan Parquet) + profile_sources.py
+numpy           # profile_sources.py
+shapely         # profile_sources.py --spatial (SRC-11)

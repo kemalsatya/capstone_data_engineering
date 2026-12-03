@@ -4,7 +4,7 @@
   "file_name": "station_detail.csv",
   "name": "station_detail",
   "table_hint": "iklim_stasiun",
-  "path": "/config/workspace/data/Sumber Data/SRC-03/station_detail.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-03\\station_detail.csv",
   "size_bytes": 14985,
   "sha256": "63e96ad743ebad6328628de0d4ff289678a78fdb3d88c6067fe5345dcb6d6d6c",
   "total_rows": 192,
@@ -184,12 +184,12 @@
       "examples": [
         "32 (15)",
         "19 (13)",
-        "30 (11)",
         "15 (11)",
+        "30 (11)",
         "2 (10)",
         "20 (8)",
-        "26 (7)",
-        "1 (7)"
+        "1 (7)",
+        "26 (7)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -234,7 +234,7 @@
       "station_id"
     ]
   ],
-  "elapsed": 0.0,
+  "elapsed": 0.1,
   "from_zip": null,
   "spec_defs": {
     "station_id": "ID stasiun BMKG",

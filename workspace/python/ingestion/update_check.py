@@ -46,6 +46,13 @@ PROBES = {
     "SRC-11": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-idn",
 }
 
+# Sumber yang tidak bisa dicek otomatis, tetapi tetap ditampilkan dengan status "-".
+UNCHECKABLE = {
+    "SRC-05": "OpenCelliD: unduhan ber-token, tanpa ETag/Last-Modified untuk perbandingan",
+    "SRC-08": "Overpass Turbo: query live, tanpa URL/header versi tetap untuk perbandingan",
+    "SRC-09": "Portal HTML Komdigi: unduhan manual",
+}
+
 # SRC-02/03: Kaggle API publik (tanpa kredensial), dibandingkan lewat lastUpdated.
 KAGGLE_SLUGS = {
     "SRC-02": "maudiana/indonesia-natural-disaster-dataset-bnpb-records",
@@ -57,6 +64,28 @@ REPO_DIR = Path(__file__).resolve().parents[3]
 WORKSPACE_DIR = REPO_DIR / "workspace"
 DATA_ROOT = WORKSPACE_DIR / "data" / "Sumber Data"
 MANIFEST_CSV = WORKSPACE_DIR / "evidence" / "csv" / "02_Sources_Manifest.csv"
+
+# Sama seperti api_ingest.py: kredensial dibaca dari <repo>/.env lalu workspace/.env.
+# Dibaca tanpa python-dotenv agar skrip tetap berjalan dengan stdlib saja.
+def load_env(*paths: Path) -> None:
+    """Muat pasangan KEY=VALUE dari berkas .env; nilai yang sudah ada tidak ditimpa."""
+    for path in paths:
+        try:
+            text = path.read_text(encoding="utf-8-sig")
+        except OSError:
+            continue
+        for line in text.splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+
+
+load_env(REPO_DIR / ".env", WORKSPACE_DIR / ".env")
 
 
 def hdx_metadata(previous: str | None = None) -> dict:
@@ -101,8 +130,17 @@ def hdx_metadata(previous: str | None = None) -> dict:
 
 def head(url: str, etag: str | None = None, last_modified: str | None = None,
          timeout: int = 30) -> dict:
-    """Permintaan kondisional. Mengembalikan status + header relevan."""
-    req = urllib.request.Request(url, headers=dict(HEADERS))
+    """Permintaan kondisional HEAD: status + header relevan, tanpa mengunduh isi."""
+    r = _conditional(url, "HEAD", etag, last_modified, timeout)
+    if r.get("status") == 405:
+        # Sebagian server menolak HEAD; ulangi dengan GET agar hasil tetap akurat.
+        return _conditional(url, "GET", etag, last_modified, timeout)
+    return r
+
+
+def _conditional(url: str, method: str, etag: str | None, last_modified: str | None,
+                 timeout: int = 30) -> dict:
+    req = urllib.request.Request(url, headers=dict(HEADERS), method=method)
     if etag:
         req.add_header("If-None-Match", etag)
     if last_modified:
@@ -272,6 +310,13 @@ def main() -> int:
         r["compared"] = True
         results[sid] = r
 
+    for sid, note in UNCHECKABLE.items():
+        if only and sid not in only:
+            continue
+        results[sid] = {"status": None, "changed": None, "etag": None,
+                        "last_modified": None, "length": None, "error": None,
+                        "compared": False, "note": note}
+
     if a.json:
         print(json.dumps(results, indent=2, ensure_ascii=False))
     else:
@@ -279,7 +324,9 @@ def main() -> int:
         print("-" * 72)
         for sid in sorted(results):
             r = results[sid]
-            if r.get("error"):
+            if r.get("note"):
+                note = r["note"]
+            elif r.get("error"):
                 note = r["error"]
             elif r["changed"] is True:
                 note = "versi baru tersedia"
@@ -325,7 +372,7 @@ def _save(results: dict, known: dict) -> None:
     changed = 0
     for row in rows:
         r = results.get(row.get("source_id"))
-        if not r:
+        if not r or r.get("note"):
             continue
         if r.get("etag"):
             row["etag"] = r["etag"]

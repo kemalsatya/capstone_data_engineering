@@ -1,11 +1,10 @@
 ### SRC-12 / Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2022.csv
-- Format: csv (reader: bps) | 2,831 byte
-- SHA-256: `f0e9540cff81f7f6f7360f65b36f1b721a69edfe753a3e7e8bad58c10ae33044`
+- Format: csv (reader: bps) | 1,539 byte
+- SHA-256: `1ab0c34b7355c823b8ef3a9e7aff1949dfd322b516f22332338f1e9bf8883b57`
 - Baris: 34 | kolom: 7 | baris duplikat penuh: 0
 - Uji kunci (Provinsi, tahun): UNIK (0 duplikat, 0 baris ber-null)
 - Catatan: Kolom tahun diturunkan dari nama file (2022).
 - Catatan: 1 baris total nasional (INDONESIA) dilewati; bukan data wilayah.
-- Catatan: 6 baris catatan kaki setelah tabel diabaikan (mis. '1 Hasil Sensus Penduduk (SP) 2020 (September)/The Result of Population Census 2020 (September) ').
 - Catatan: Header memakai baris 1; data baris 2-36.
 - Sebaran per tahun, kolom `tahun` (2022 s.d. 2022): 2022:34
 

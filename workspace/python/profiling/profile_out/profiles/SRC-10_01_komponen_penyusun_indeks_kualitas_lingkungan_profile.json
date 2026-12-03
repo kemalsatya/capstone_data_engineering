@@ -4,7 +4,7 @@
   "file_name": "Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2021.csv",
   "name": "komponen_penyusun_indeks_kua",
   "table_hint": "iklh_provinsi",
-  "path": "/config/workspace/data/Sumber Data/SRC-10/Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2021.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-10\\Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2021.csv",
   "size_bytes": 2038,
   "sha256": "5852fc451eb750b86c48ec6365d5584766d8f3d7719192747bfdeab4069fcaba",
   "total_rows": 38,
@@ -325,7 +325,7 @@
       "tahun"
     ]
   ],
-  "elapsed": 0.0,
+  "elapsed": 0.1,
   "from_zip": null,
   "spec_defs": {
     "provinsi": "Nama provinsi (HURUF BESAR; 38 provinsi)",

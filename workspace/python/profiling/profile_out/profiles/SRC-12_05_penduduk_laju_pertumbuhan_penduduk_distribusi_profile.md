@@ -1,11 +1,10 @@
 ### SRC-12 / Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2026.csv
-- Format: csv (reader: bps) | 2,599 byte
-- SHA-256: `64c20c111add7c5c243e01447256372c9fc9308efecdf360998f1fcaaacf4255`
+- Format: csv (reader: bps) | 1,693 byte
+- SHA-256: `f89686261b627e4f1975b8e80f4e4a7f12e687b4ec6cf2a36600f5227a779791`
 - Baris: 38 | kolom: 7 | baris duplikat penuh: 0
 - Uji kunci (Provinsi, tahun): UNIK (0 duplikat, 0 baris ber-null)
 - Catatan: Kolom tahun diturunkan dari nama file (2026).
 - Catatan: 1 baris total nasional (INDONESIA) dilewati; bukan data wilayah.
-- Catatan: 2 baris catatan kaki setelah tabel diabaikan (mis. '1Proyeksi Penduduk Indonesia 2020-2050 Hasil Sensus Penduduk 2020 (Pertengahan tahun/Juni)/ Indonesia Populati').
 - Catatan: Header memakai baris 1; data baris 2-40.
 - Sebaran per tahun, kolom `tahun` (2026 s.d. 2026): 2026:38
 
@@ -23,7 +22,7 @@ Aturan domain (USULAN; konfirmasi pemilik data) dan hasil pengukuran pada data:
 | 2 | Jumlah Penduduk (Ribu) | jumlah_penduduk_ribu | numeric | numeric | 0.0% | 38 | 557.2 | 51163.9 | 5695.9; 15978.6; 5991.6 | Jumlah penduduk (ribu jiwa) | maks 1 digit desimal |
 | 3 | Laju Pertumbuhan Penduduk per Tahun | laju_pertumbuhan_penduduk_per_tahun | numeric | numeric | 0.0% | 29 | 0.18 | 3.06 | 1.34; 1.39; 1.31 | Laju pertumbuhan penduduk per tahun (%) | maks 2 digit desimal |
 | 4 | Persentase Penduduk | persentase_penduduk | numeric | numeric | 0.0% | 35 | 0.19 | 17.81 | 1.98; 5.56; 2.09 | Distribusi persentase penduduk (%) | maks 2 digit desimal |
-| 5 | Kepadatan Penduduk per km persegi (Km2) | kepadatan_penduduk_per_km_persegi_km2 | integer | integer | 0.0% | 37 | 5 | 16129 | 104 (2); 221 (1); 142 (1); 77 (1); 100 (1); 78 (1); 108 (1); 287 (1) | Kepadatan penduduk (jiwa/km2) |  |
+| 5 | Kepadatan Penduduk per km persegi (Km2) | kepadatan_penduduk_per_km_persegi_km2 | integer | integer | 0.0% | 37 | 5 | 16129 | 104 (2); 100 (1); 221 (1); 142 (1); 77 (1); 78 (1); 108 (1); 287 (1) | Kepadatan penduduk (jiwa/km2) |  |
 | 6 | Rasio Jenis Kelamin Penduduk | rasio_jenis_kelamin_penduduk | numeric | numeric | 0.0% | 33 | 97.7 | 113.5 | 100.9; 100.8; 101.5 | Rasio jenis kelamin (laki-laki per 100 perempuan) | maks 1 digit desimal |
 | 7 | tahun | tahun | integer | integer | 0.0% | 1 | 2026 | 2026 | 2026 (38) | Tahun (diturunkan dari nama file) | kolom KONSTAN (selalu '2026'); tahun |
 

@@ -15,6 +15,15 @@ RUN curl -fL --retry 4 \
     && rm -f /tmp/hop.zip
 COPY docker/airflow/bootstrap.sh /usr/local/bin/bootstrap-airflow.sh
 RUN chmod 755 /usr/local/bin/bootstrap-airflow.sh
+
+# Dependency workspace/python/ingestion/* (SRC-01..SRC-12) dan run_ingestion.py.
+# Harus dipasang sebagai user airflow: image dasar menolak pip sebagai root, dan
+# paket masuk ke /home/airflow/.local yang memang ada di PATH.
+# Constraint resmi Airflow menjaga versi tetap kompatibel dengan image dasar.
+ARG AIRFLOW_VERSION=3.1.2
+ARG PYTHON_VERSION=3.12
+COPY docker/airflow/requirements-ingestion.txt /tmp/requirements-ingestion.txt
 USER airflow
-RUN pip install --no-cache-dir pandas openpyxl requests python-dotenv \
-    kaggle duckdb pyarrow numpy shapely psycopg2-binary
+RUN pip install --no-cache-dir \
+       --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt" \
+       -r /tmp/requirements-ingestion.txt

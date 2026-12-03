@@ -1,10 +1,10 @@
 # Paket Mini-Sample Tersanitasi (DE Capstone)
 
-Folder ini menyediakan cuplikan data tersanitasi dari seluruh **15 tabel `raw.*`** (12 sumber data `SRC-01` s.d. `SRC-12`) berukuran ringan untuk keperluan inspeksi struktur skema dan uji reproduksibilitas reviewer tanpa harus mengunduh 1,8 GB dataset mentah.
+Folder ini menyediakan cuplikan data tersanitasi dari seluruh **14 tabel `raw.*`** (12 sumber data `SRC-01` s.d. `SRC-12`) berukuran ringan untuk keperluan inspeksi struktur skema dan uji reproduksibilitas reviewer tanpa harus mengunduh 1,8 GB dataset mentah.
 
 ## Catatan Sanitasi & Lisensi
 - Kolom `_src_file` disanitasi menjadi `SAMPLE_<table>.csv` (tidak mengandung path direktori lokal).
-- Geometri poligon resolusi tinggi pada `src_11_adm1` dan `src_11_adm2` disederhanakan menggunakan `ST_Envelope` PostGIS agar ukuran berkas ringan namun tetap berformat GeoJSON valid.
+- Geometri poligon resolusi tinggi pada `src_11_adm2` disederhanakan menggunakan `ST_Envelope` PostGIS agar ukuran berkas ringan namun tetap berformat GeoJSON valid.
 - Tidak mengandung kredensial, data LABFIK non-sintetis, atau PII pribadi.
 - Sampel `SRC-06` (Ookla) tetap tunduk pada lisensi **CC BY-NC-SA 4.0 (Non-Commercial)**.
 
@@ -24,8 +24,7 @@ Folder ini menyediakan cuplikan data tersanitasi dari seluruh **15 tabel `raw.*`
 | `raw.src_08_osm_gardu` | `raw_csv/sample_src_08_osm_gardu.csv` | 100 | 30.62 |
 | `raw.src_09_pop_isp` | `raw_csv/sample_src_09_pop_isp.csv` | 34 | 4.21 |
 | `raw.src_10_iklh_provinsi` | `raw_csv/sample_src_10_iklh_provinsi.csv` | 50 | 6.50 |
-| `raw.src_11_adm1` | `raw_csv/sample_src_11_adm1.csv` | 10 | 3.44 |
 | `raw.src_11_adm2` | `raw_csv/sample_src_11_adm2.csv` | 25 | 8.66 |
 | `raw.src_12_penduduk_provinsi` | `raw_csv/sample_src_12_penduduk_provinsi.csv` | 50 | 6.40 |
 
-**Total ukuran paket sampel:** `210.22 KB` (`0.205 MB`).
+**Total ukuran paket sampel:** `206.78 KB` (`0.202 MB`).

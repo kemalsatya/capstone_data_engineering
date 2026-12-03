@@ -4,7 +4,7 @@
   "file_name": "province_detail.csv",
   "name": "province_detail",
   "table_hint": "iklim_provinsi",
-  "path": "/config/workspace/data/Sumber Data/SRC-03/province_detail.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-03\\province_detail.csv",
   "size_bytes": 614,
   "sha256": "54b4f3b291ba1809a50c2f6b6d05d70e70fc5bc1803c292a76d8f12541b1f8b8",
   "total_rows": 34,

@@ -4,9 +4,9 @@
   "file_name": "Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2026.csv",
   "name": "penduduk_laju_pertumbuhan_pe",
   "table_hint": "penduduk_provinsi",
-  "path": "/config/workspace/data/Sumber Data/SRC-12/Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2026.csv",
-  "size_bytes": 2599,
-  "sha256": "64c20c111add7c5c243e01447256372c9fc9308efecdf360998f1fcaaacf4255",
+  "path": "..\\..\\data\\Sumber Data\\SRC-12\\Penduduk, Laju Pertumbuhan Penduduk, Distribusi Persentase Penduduk, Kepadatan Penduduk, Rasio Jenis Kelamin Penduduk Menurut Provinsi, 2026.csv",
+  "size_bytes": 1693,
+  "sha256": "f89686261b627e4f1975b8e80f4e4a7f12e687b4ec6cf2a36600f5227a779791",
   "total_rows": 38,
   "profiled_rows": 38,
   "n_columns": 7,
@@ -17,7 +17,6 @@
     "notes": [
       "Kolom tahun diturunkan dari nama file (2026).",
       "1 baris total nasional (INDONESIA) dilewati; bukan data wilayah.",
-      "2 baris catatan kaki setelah tabel diabaikan (mis. '1Proyeksi Penduduk Indonesia 2020-2050 Hasil Sensus Penduduk 2020 (Pertengahan tahun/Juni)/ Indonesia Populati').",
       "Header memakai baris 1; data baris 2-40."
     ],
     "encoding": null,
@@ -145,10 +144,10 @@
       "max": 16129,
       "examples": [
         "104 (2)",
+        "100 (1)",
         "221 (1)",
         "142 (1)",
         "77 (1)",
-        "100 (1)",
         "78 (1)",
         "108 (1)",
         "287 (1)"

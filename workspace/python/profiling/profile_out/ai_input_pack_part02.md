@@ -9,9 +9,7 @@ Cara membaca: 'Tipe terdeteksi' = heuristik dari data; 'Tipe PG (usulan)' hanya 
 - Lisensi: CC BY 4.0
 - Grain: titik: 1 baris = 1 pembangkit (global; saring country = IDN)
 - Status kesiapan: **READY**
-  - (info) [duplikat] globalpowerplantdatabasev130.zip:global_power_plant_database.csv identik dengan global_power_plant_database.csv (dilewati)
 - Pemeriksaan kolom yang diharapkan: negara: ADA; ID pembangkit: ADA; kapasitas MW: ADA; lintang: ADA; bujur: ADA; bahan bakar: ADA
-- Dokumen pendamping (tidak dimuat sebagai data): globalpowerplantdatabasev130.zip:A_Global_Database_of_Power_Plants.pdf, globalpowerplantdatabasev130.zip:Estimating_Power_Plant_Generation_in_the_Global_Power_Plant_Database.pdf, globalpowerplantdatabasev130.zip:README.txt, globalpowerplantdatabasev130.zip:RELEASE_NOTES.txt
 
 ### SRC-07 / global_power_plant_database.csv
 - Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 11,973,385 byte
@@ -30,42 +28,42 @@ Aturan domain (USULAN; konfirmasi pemilik data) dan hasil pengukuran pada data:
 
 | # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | country | country | text | text | 0.0% | 1 |  |  | IDN (178) | 3 character country code corresponding to the ISO 3166-1 alpha-3 specification [5] [text] | kolom KONSTAN (selalu 'IDN'); panjang 3-3 |
-| 2 | country_long | country_long | text | text | 0.0% | 1 |  |  | Indonesia (178) | longer form of the country designation [text] | kolom KONSTAN (selalu 'Indonesia'); panjang 9-9 |
-| 3 | name | name | text | text | 0.0% | 178 |  |  | Amamapare Port power station; Ampenan; Amurang power station | name or title of the power plant, generally in Romanized form [text] | panjang 4-41; KANDIDAT KUNCI |
-| 4 | gppd_idnr | gppd_idnr | text | text | 0.0% | 178 |  |  | WRI1075798; WRI1000736; WRI1075799 | 10 or 12 character identifier for the power plant [text] | panjang 10-10; KANDIDAT KUNCI |
-| 5 | capacity_mw | capacity_mw | numeric | numeric | 0.0% | 127 | 1.0 | 5355.0 | 195.0; 56.284; 60.0 | electrical generating capacity in megawatts [number] | maks 3 digit desimal |
-| 6 | latitude | latitude | numeric | numeric(10,7) | 0.0% | 132 | -10.1667 | 4.1196 | -4.8278; -8.5667; 1.1825 | geolocation in decimal degrees; WGS84 (EPSG:4326) [number] | lintang |
-| 7 | longitude | longitude | numeric | numeric(10,7) | 0.0% | 131 | 96.1972 | 136.8391 | 136.8391; 116.0667; 124.4806 | geolocation in decimal degrees; WGS84 (EPSG:4326) [number] | bujur |
-| 8 | primary_fuel | primary_fuel | text | text | 0.0% | 5 |  |  | Coal (70); Hydro (41); Gas (41); Oil (16); Geothermal (10) | energy source used in primary electricity generation or export [text] | panjang 3-10 |
-| 9 | other_fuel1 | other_fuel1 | empty | text | 100.0% | 0 |  |  |  | energy source used in electricity generation or export [text] | Kolom kosong seluruhnya. |
-| 10 | other_fuel2 | other_fuel2 | empty | text | 100.0% | 0 |  |  |  | energy source used in electricity generation or export [text] | Kolom kosong seluruhnya. |
-| 11 | other_fuel3 | other_fuel3 | empty | text | 100.0% | 0 |  |  |  | energy source used in electricity generation or export [text] | Kolom kosong seluruhnya. |
-| 12 | commissioning_year | commissioning_year | integer | integer | 88.8% | 10 | 1998 | 2017 | 2015.0 (5); 2017.0 (3); 2016.0 (3); 2012.0 (2); 2011.0 (2); 1998.0 (1… | year of plant operation, weighted by unit-capacity when data is available [number] | tahun |
-| 13 | owner | owner | text | text | 0.0% | 96 |  |  | PT Puncakjaya Power; PLN - West Nusa Tenggara Regional Unit/NTB; PLN | majority shareholder of the power plant, generally in Romanized form [text] | 1 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 3-111 |
-| 14 | source | source | text | text | 0.0% | 2 |  |  | Indonesia Power Generation (158); GCPT (20) | entity reporting the data; could be an organization, report, or document, generally in Romanized form [text] | panjang 4-26 |
-| 15 | url | url | text | text | 0.0% | 2 |  |  | https://repit.wordpress.com/ (158); https://endcoal.org/global-coal-p… | web document corresponding to the `source` field [text] | panjang 28-46 |
-| 16 | geolocation_source | geolocation_source | text | text | 0.0% | 4 |  |  | CARMA (88); WRI (40); GEODB (30); GCPT (20) | attribution for geolocation information [text] | panjang 3-5 |
-| 17 | wepp_id | wepp_id | integer | integer | 34.3% | 88 | 1010414 | 1102412 | 1026032; 1076093; 1026035 | a reference to a unique plant identifier in the widely-used PLATTS-WEPP database. [text] |  |
-| 18 | year_of_capacity_data | year_of_capacity_data | empty | text | 100.0% | 0 |  |  |  | year the capacity information was reported [number] | Kolom kosong seluruhnya. |
-| 19 | generation_gwh_2013 | generation_gwh_2013 | empty | text | 100.0% | 0 |  |  |  | electricity generation in gigawatt-hours reported for the year 2013 [number] | Kolom kosong seluruhnya. |
-| 20 | generation_gwh_2014 | generation_gwh_2014 | empty | text | 100.0% | 0 |  |  |  | electricity generation in gigawatt-hours reported for the year 2014 [number] | Kolom kosong seluruhnya. |
-| 21 | generation_gwh_2015 | generation_gwh_2015 | empty | text | 100.0% | 0 |  |  |  | electricity generation in gigawatt-hours reported for the year 2015 [number] | Kolom kosong seluruhnya. |
-| 22 | generation_gwh_2016 | generation_gwh_2016 | empty | text | 100.0% | 0 |  |  |  | electricity generation in gigawatt-hours reported for the year 2016 [number] | Kolom kosong seluruhnya. |
-| 23 | generation_gwh_2017 | generation_gwh_2017 | empty | text | 100.0% | 0 |  |  |  | electricity generation in gigawatt-hours reported for the year 2017 [number] | Kolom kosong seluruhnya. |
-| 24 | generation_gwh_2018 | generation_gwh_2018 | empty | text | 100.0% | 0 |  |  |  | electricity generation in gigawatt-hours reported for the year 2018 [number] | Kolom kosong seluruhnya. |
-| 25 | generation_gwh_2019 | generation_gwh_2019 | empty | text | 100.0% | 0 |  |  |  | electricity generation in gigawatt-hours reported for the year 2019 [number] | Kolom kosong seluruhnya. |
-| 26 | generation_data_source | generation_data_source | empty | text | 100.0% | 0 |  |  |  | attribution for the reported generation information [text] | Kolom kosong seluruhnya. |
-| 27 | estimated_generation_gwh_2013 | estimated_generation_gwh_2013 | numeric | numeric | 77.0% | 40 | 2.83 | 3426.09 | 614.23; 423.60; 338.09 | estimated electricity generation in gigawatt-hours for the year 2013 (see [2]) [number] | maks 2 digit desimal |
-| 28 | estimated_generation_gwh_2014 | estimated_generation_gwh_2014 | numeric | numeric | 77.0% | 41 | 2.23 | 2354.32 | 443.82; 334.58; 252.07 | estimated electricity generation in gigawatt-hours for the year 2014 (see [2]) [number] | maks 2 digit desimal |
-| 29 | estimated_generation_gwh_2015 | estimated_generation_gwh_2015 | numeric | numeric | 77.0% | 41 | 2.96 | 3099.69 | 523.30; 350.67; 306.96 | estimated electricity generation in gigawatt-hours for the year 2015 (see [2]) [number] | maks 2 digit desimal |
-| 30 | estimated_generation_gwh_2016 | estimated_generation_gwh_2016 | numeric | numeric | 77.0% | 41 | 3.02 | 3272.44 | 555.94; 415.34; 344.30 | estimated electricity generation in gigawatt-hours for the year 2016 (see [2]) [number] | maks 2 digit desimal |
-| 31 | estimated_generation_gwh_2017 | estimated_generation_gwh_2017 | numeric | numeric | 5.6% | 139 | 3.01 | 29141.78 | 1061.18; 101.59; 326.51 | estimated electricity generation in gigawatt-hours for the year 2017 (see [2]) [number] | maks 2 digit desimal |
-| 32 | estimated_generation_note_2013 | estimated_generation_note_2013 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) | label of the model/method used to estimate generation for the year 2013 (see section on this field below) [te… | panjang 8-13 |
-| 33 | estimated_generation_note_2014 | estimated_generation_note_2014 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) | label of the model/method used to estimate generation for the year 2014 (see section on this field below) [te… | panjang 8-13 |
-| 34 | estimated_generation_note_2015 | estimated_generation_note_2015 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) | label of the model/method used to estimate generation for the year 2015 (see section on this field below) [te… | panjang 8-13 |
-| 35 | estimated_generation_note_2016 | estimated_generation_note_2016 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) | label of the model/method used to estimate generation for the year 2016 (see section on this field below) [te… | panjang 8-13 |
-| 36 | estimated_generation_note_2017 | estimated_generation_note_2017 | text | text | 0.0% | 3 |  |  | CAPACITY-FACTOR-V1 (127); HYDRO-V1 (41); NO-ESTIMATION (10) | label of the model/method used to estimate generation for the year 2017 (see section on this field below) [te… | panjang 8-18 |
+| 1 | country | country | text | text | 0.0% | 1 |  |  | IDN (178) |  | kolom KONSTAN (selalu 'IDN'); panjang 3-3 |
+| 2 | country_long | country_long | text | text | 0.0% | 1 |  |  | Indonesia (178) |  | kolom KONSTAN (selalu 'Indonesia'); panjang 9-9 |
+| 3 | name | name | text | text | 0.0% | 178 |  |  | Amamapare Port power station; Ampenan; Amurang power station |  | panjang 4-41; KANDIDAT KUNCI |
+| 4 | gppd_idnr | gppd_idnr | text | text | 0.0% | 178 |  |  | WRI1075798; WRI1000736; WRI1075799 |  | panjang 10-10; KANDIDAT KUNCI |
+| 5 | capacity_mw | capacity_mw | numeric | numeric | 0.0% | 127 | 1.0 | 5355.0 | 195.0; 56.284; 60.0 |  | maks 3 digit desimal |
+| 6 | latitude | latitude | numeric | numeric(10,7) | 0.0% | 132 | -10.1667 | 4.1196 | -4.8278; -8.5667; 1.1825 |  | lintang |
+| 7 | longitude | longitude | numeric | numeric(10,7) | 0.0% | 131 | 96.1972 | 136.8391 | 136.8391; 116.0667; 124.4806 |  | bujur |
+| 8 | primary_fuel | primary_fuel | text | text | 0.0% | 5 |  |  | Coal (70); Hydro (41); Gas (41); Oil (16); Geothermal (10) |  | panjang 3-10 |
+| 9 | other_fuel1 | other_fuel1 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 10 | other_fuel2 | other_fuel2 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 11 | other_fuel3 | other_fuel3 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 12 | commissioning_year | commissioning_year | integer | integer | 88.8% | 10 | 1998 | 2017 | 2015.0 (5); 2017.0 (3); 2016.0 (3); 2012.0 (2); 2011.0 (2); 1998.0 (1… |  | tahun |
+| 13 | owner | owner | text | text | 0.0% | 96 |  |  | PT Puncakjaya Power; PLN - West Nusa Tenggara Regional Unit/NTB; PLN |  | 1 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 3-111 |
+| 14 | source | source | text | text | 0.0% | 2 |  |  | Indonesia Power Generation (158); GCPT (20) |  | panjang 4-26 |
+| 15 | url | url | text | text | 0.0% | 2 |  |  | https://repit.wordpress.com/ (158); https://endcoal.org/global-coal-p… |  | panjang 28-46 |
+| 16 | geolocation_source | geolocation_source | text | text | 0.0% | 4 |  |  | CARMA (88); WRI (40); GEODB (30); GCPT (20) |  | panjang 3-5 |
+| 17 | wepp_id | wepp_id | integer | integer | 34.3% | 88 | 1010414 | 1102412 | 1026032; 1076093; 1026035 |  |  |
+| 18 | year_of_capacity_data | year_of_capacity_data | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 19 | generation_gwh_2013 | generation_gwh_2013 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 20 | generation_gwh_2014 | generation_gwh_2014 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 21 | generation_gwh_2015 | generation_gwh_2015 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 22 | generation_gwh_2016 | generation_gwh_2016 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 23 | generation_gwh_2017 | generation_gwh_2017 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 24 | generation_gwh_2018 | generation_gwh_2018 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 25 | generation_gwh_2019 | generation_gwh_2019 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 26 | generation_data_source | generation_data_source | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 27 | estimated_generation_gwh_2013 | estimated_generation_gwh_2013 | numeric | numeric | 77.0% | 40 | 2.83 | 3426.09 | 614.23; 423.60; 338.09 |  | maks 2 digit desimal |
+| 28 | estimated_generation_gwh_2014 | estimated_generation_gwh_2014 | numeric | numeric | 77.0% | 41 | 2.23 | 2354.32 | 443.82; 334.58; 252.07 |  | maks 2 digit desimal |
+| 29 | estimated_generation_gwh_2015 | estimated_generation_gwh_2015 | numeric | numeric | 77.0% | 41 | 2.96 | 3099.69 | 523.30; 350.67; 306.96 |  | maks 2 digit desimal |
+| 30 | estimated_generation_gwh_2016 | estimated_generation_gwh_2016 | numeric | numeric | 77.0% | 41 | 3.02 | 3272.44 | 555.94; 415.34; 344.30 |  | maks 2 digit desimal |
+| 31 | estimated_generation_gwh_2017 | estimated_generation_gwh_2017 | numeric | numeric | 5.6% | 139 | 3.01 | 29141.78 | 1061.18; 101.59; 326.51 |  | maks 2 digit desimal |
+| 32 | estimated_generation_note_2013 | estimated_generation_note_2013 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) |  | panjang 8-13 |
+| 33 | estimated_generation_note_2014 | estimated_generation_note_2014 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) |  | panjang 8-13 |
+| 34 | estimated_generation_note_2015 | estimated_generation_note_2015 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) |  | panjang 8-13 |
+| 35 | estimated_generation_note_2016 | estimated_generation_note_2016 | text | text | 0.0% | 2 |  |  | NO-ESTIMATION (137); HYDRO-V1 (41) |  | panjang 8-13 |
+| 36 | estimated_generation_note_2017 | estimated_generation_note_2017 | text | text | 0.0% | 3 |  |  | CAPACITY-FACTOR-V1 (127); HYDRO-V1 (41); NO-ESTIMATION (10) |  | panjang 8-18 |
 
 Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
 
@@ -90,35 +88,35 @@ row,country,country_long,name,gppd_idnr,capacity_mw,latitude,longitude,primary_f
 - Pemeriksaan kolom yang diharapkan: id elemen: ADA; tag power: ADA; tag voltage: ADA; operator: ADA
 
 ### SRC-08 / Gardu Induk dan Elektrik.csv
-- Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 716,359 byte
-- SHA-256: `53c62cea0e1694a068625cb23a268863a365014764e213e709e4f6e9cfb226dc`
-- Baris: 2,821 | kolom: 75 | baris duplikat penuh: 0
+- Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 720,104 byte
+- SHA-256: `a8f597d8fc53d08f5bc57a56964fac25ffe4576fb5696c49c72d4d69f8156eaa`
+- Baris: 2,823 | kolom: 75 | baris duplikat penuh: 0
 - Uji kunci (id): UNIK (0 duplikat, 0 baris ber-null)
-- Koordinat (latitude, longitude): 2,821 valid; 0 di luar bounding box Indonesia kasar; 0 kemungkinan tertukar
-- Geometri WKT (geometry_wkt): 0 dari 2,821 titik awal di luar bounding box Indonesia kasar
-- voltage: terisi 1,098 dari 2,821 (39%); angka tunggal 981; multi-nilai ';' 116; format lain 1
-- voltage maks per gardu: >=150 kV 960; 70-149 kV 122; <70 kV 15; tak terbaca 1
-- operator: 34 variasi penulisan; teratas: Perusahaan Listrik Negara (1209), PT Perusahaan Listrik Negara (598), PLN (584), Pertamina Hulu Rokan (32)
+- Koordinat (latitude, longitude): 2,823 valid; 0 di luar bounding box Indonesia kasar; 0 kemungkinan tertukar
+- Geometri WKT (geometry_wkt): 0 dari 2,823 titik awal di luar bounding box Indonesia kasar
+- voltage: terisi 1,099 dari 2,823 (39%); angka tunggal 982; multi-nilai ';' 116; format lain 1
+- voltage maks per gardu: >=150 kV 961; 70-149 kV 122; <70 kV 15; tak terbaca 1
+- operator: 34 variasi penulisan; teratas: Perusahaan Listrik Negara (1210), PT Perusahaan Listrik Negara (598), PLN (586), Pertamina Hulu Rokan (32)
 - Sebaran per tahun, kolom `check_date` (2026-08-08 s.d. 2026-08-08): 2026:1
 
 | # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | id | id | text | text | 0.0% | 2,821 |  |  | relation/8162884; relation/17905075; relation/18678451 | ID elemen OSM (tipe/id) | panjang 12-17; KANDIDAT KUNCI |
-| 2 | @id | id_2 | text | text | 0.0% | 2,821 |  |  | relation/8162884; relation/17905075; relation/18678451 | ID elemen OSM (tipe/id) | panjang 12-17; KANDIDAT KUNCI |
+| 1 | id | id | text | text | 0.0% | 2,823 |  |  | node/1384091927; node/1588591974; node/1743289266 | ID elemen OSM (tipe/id) | panjang 12-17; KANDIDAT KUNCI |
+| 2 | @id | id_2 | text | text | 0.0% | 2,823 |  |  | node/1384091927; node/1588591974; node/1743289266 | ID elemen OSM (tipe/id) | panjang 12-17; KANDIDAT KUNCI |
 | 3 | M:hazard_prone | m_hazard_prone | boolean | boolean | 99.9% | 1 |  |  | no (2) |  |  |
 | 4 | access:roof | access_roof | boolean | boolean | 98.5% | 2 |  |  | no (41); yes (2) |  |  |
-| 5 | addr:city | addr_city | text | text | 48.5% | 12 |  |  | DKI Jakarta (1407); Semarang (29); Surabaya (9); Lhokseumawe (1); Cia… |  | panjang 6-20 |
+| 5 | addr:city | addr_city | text | text | 48.5% | 12 |  |  | DKI Jakarta (1407); Semarang (29); Surabaya (9); Kulon Progo (1); Pan… |  | panjang 6-20 |
 | 6 | addr:country | addr_country | text | text | 100.0% | 1 |  |  | ID (1) |  | panjang 2-2 |
-| 7 | addr:full | addr_full | text | text | 56.4% | 1,109 |  |  | Jalan Sisingamangaraja; Jalan Yos Sudarso No.1; Jalan Plumpang Semper |  | 2 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 7-122 |
-| 8 | addr:housenumber | addr_housenumber | integer | integer | 99.9% | 3 | 1 | 102 | 102 (1); 29 (1); 1 (1) |  |  |
-| 9 | addr:postcode | addr_postcode | integer | integer | 99.8% | 5 | 11460 | 57772 | 57772 (1); 24353 (1); 46211 (1); 25217 (1); 11460 (1) |  |  |
-| 10 | addr:street | addr_street | text | text | 99.7% | 9 |  |  | Jalan Letda. Sucipto (1); Jl. Perigi II (1); Jalan Rumah Sakit (1); J… |  | panjang 9-29 |
+| 7 | addr:full | addr_full | text | text | 56.5% | 1,109 |  |  | Jalan Dermaga Muara Angke; Jalan Pluit Karang Asri I; Jalan Ciliwung |  | 2 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 7-122 |
+| 8 | addr:housenumber | addr_housenumber | integer | integer | 99.9% | 3 | 1 | 102 | 29 (1); 1 (1); 102 (1) |  |  |
+| 9 | addr:postcode | addr_postcode | integer | integer | 99.8% | 5 | 11460 | 57772 | 11460 (1); 57772 (1); 24353 (1); 46211 (1); 25217 (1) |  |  |
+| 10 | addr:street | addr_street | text | text | 99.7% | 9 |  |  | Jalan Ke Namorih (1); Jalan Jelambar Selatan XVII E (1); Jl. Perigi I… |  | panjang 9-29 |
 | 11 | addr:subdistrict | addr_subdistrict | text | text | 100.0% | 1 |  |  | Ciamis (1) |  | panjang 6-6 |
 | 12 | alt_name | alt_name | text | text | 99.4% | 16 |  |  | Transformator (1); Gardu Induk Tegangan Ekstra Tinggi Mandirancan (1)… |  | panjang 9-98 |
 | 13 | amenity | amenity | text | text | 100.0% | 1 |  |  | playground (1) |  | panjang 10-10 |
 | 14 | backup_generator | backup_generator | boolean | boolean | 98.4% | 2 |  |  | no (35); yes (11) |  |  |
 | 15 | barrier | barrier | text | text | 99.1% | 3 |  |  | fence (19); wall (4); yes (2) |  | panjang 3-5 |
-| 16 | building | building | text | text | 45.3% | 12 |  |  | power_substation (1412); yes (75); service (42); house (4); public (2… |  | panjang 2-16 |
+| 16 | building | building | text | text | 45.3% | 12 |  |  | power_substation (1412); yes (75); service (42); house (4); industria… |  | panjang 2-16 |
 | 17 | building:condition | building_condition | text | text | 99.6% | 3 |  |  | good (7); poor (2); Baik (1) |  | panjang 4-4 |
 | 18 | building:levels | building_levels | integer | integer | 99.5% | 3 | 1 | 3 | 1 (12); 3 (1); 2 (1) |  |  |
 | 19 | building:material | building_material | text | text | 100.0% | 1 |  |  | brick (1) |  | panjang 5-5 |
@@ -129,123 +127,68 @@ row,country,country_long,name,gppd_idnr,capacity_mw,latitude,longitude,primary_f
 | 24 | cables | cables | integer | integer | 99.9% | 2 | 2 | 6 | 6 (1); 2 (1) |  |  |
 | 25 | capacity | capacity | text | text | 100.0% | 1 |  |  | 20 kv (1) |  | panjang 5-5 |
 | 26 | check_date | check_date | date | date | 100.0% | 1 | 2026-08-08 | 2026-08-08 | 2026-08-08 |  |  |
-| 27 | description | description | text | text | 99.9% | 2 |  |  | Restaurant (1); Public Park (1) |  | panjang 10-11 |
+| 27 | description | description | text | text | 99.9% | 2 |  |  | Public Park (1); Restaurant (1) |  | panjang 10-11 |
 | 28 | design | design | text | text | 100.0% | 1 |  |  | three-level (1) |  | panjang 11-11 |
-| 29 | designation | designation | text | text | 99.9% | 3 |  |  | tower GSM (1); Gardu Induk PLN Pendem (1); GI Hittu (1) |  | panjang 8-22 |
+| 29 | designation | designation | text | text | 99.9% | 3 |  |  | GI Hittu (1); tower GSM (1); Gardu Induk PLN Pendem (1) |  | panjang 8-22 |
 | 30 | fixme | fixme | text | text | 99.6% | 7 |  |  | name,operator,frequency,voltage (3); name,operator,voltage,frequency … |  | panjang 6-31 |
 | 31 | frequency | frequency | integer | integer | 97.3% | 2 | 50 | 60 | 50 (43); 60 (34) |  |  |
 | 32 | gas_insulated | gas_insulated | boolean | boolean | 98.9% | 1 |  |  | yes (30) |  |  |
 | 33 | generator:source | generator_source | text | text | 100.0% | 1 |  |  | solar (1) |  | panjang 5-5 |
-| 34 | height | height | integer | integer | 99.8% | 4 | 3 | 9 | 3 (2); 4 (1); 6 (1); 9 (1) |  |  |
+| 34 | height | height | integer | integer | 99.8% | 4 | 3 | 9 | 3 (2); 6 (1); 9 (1); 4 (1) |  |  |
 | 35 | landuse | landuse | text | text | 99.9% | 1 |  |  | industrial (3) |  | panjang 10-10 |
 | 36 | layer | layer | integer | integer | 99.9% | 2 | -1 | 1 | 1 (1); -1 (1) |  |  |
 | 37 | leisure | leisure | text | text | 100.0% | 1 |  |  | park (1) |  | panjang 4-4 |
-| 38 | location | location | text | text | 62.0% | 2 |  |  | outdoor (952); indoor (120) |  | panjang 6-7 |
+| 38 | location | location | text | text | 62.0% | 2 |  |  | outdoor (954); indoor (120) |  | panjang 6-7 |
 | 39 | man_made | man_made | text | text | 100.0% | 1 |  |  | works (1) |  | panjang 5-5 |
-| 40 | name | name | text | text | 14.1% | 2,356 |  |  | Gardu Induk Tuban PT. PLN (Persero) UIT JBTB; GITET Pedan; Gardu Indu… | Nama gardu | 4 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 2-71 |
+| 40 | name | name | text | text | 14.1% | 2,358 |  |  | GI Hittu; Kantor Layanan PLN Unit Kopang; PLN Temon | Nama gardu | 4 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 2-71 |
 | 41 | name:en | name_en | text | text | 99.9% | 2 |  |  | Trisakti Substation (1); Bangkanai Substation (1) |  | panjang 19-20 |
 | 42 | name:id | name_id | text | text | 99.9% | 3 |  |  | Gardu Induk Mariana (1); Gardu Induk Dumai (1); Travo KT 137 Gardu Be… |  | panjang 17-24 |
 | 43 | name:ms | name_ms | text | text | 100.0% | 1 |  |  | Travo KT 137 Gardu Beton (1) |  | panjang 24-24 |
 | 44 | not:operator:wikidata | not_operator_wikidata | text | text | 99.9% | 1 |  |  | Q4201636 (4) |  | panjang 8-8 |
-| 45 | note | note | text | text | 99.9% | 3 |  |  | 20.000 Volt (1); Dusun 2; RT 17 (1); Public Park (1) |  | panjang 11-14 |
+| 45 | note | note | text | text | 99.9% | 3 |  |  | Public Park (1); 20.000 Volt (1); Dusun 2; RT 17 (1) |  | panjang 11-14 |
 | 46 | office | office | text | text | 99.9% | 2 |  |  | public_service_provider (1); company (1) |  | panjang 7-23 |
 | 47 | official_name | official_name | text | text | 99.8% | 5 |  |  | Gardu Induk 150 kV dan 70 kV Sengkaling (1); Gardu Induk Tegangan Eks… |  | panjang 39-48 |
 | 48 | opening_date | opening_date | integer | integer | 100.0% | 1 | 2026 | 2026 | 2026 (1) |  |  |
-| 49 | opening_hours | opening_hours | text | text | 99.9% | 2 |  |  | Mo-Su 09:00-18:00 (1); 24/7 (1) |  | panjang 4-17 |
-| 50 | operator | operator | text | text | 12.7% | 34 |  |  | Perusahaan Listrik Negara (1209); PT Perusahaan Listrik Negara (598);… | Operator (variasi penulisan PLN) | 1 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 3-48 |
-| 51 | operator:short | operator_short | text | text | 58.1% | 2 |  |  | PLN (1181); EDF (1) |  | panjang 3-3 |
-| 52 | operator:wikidata | operator_wikidata | text | text | 58.0% | 2 |  |  | Q4201636 (1183); Q274591 (1) |  | panjang 7-8 |
+| 49 | opening_hours | opening_hours | text | text | 99.9% | 2 |  |  | 24/7 (1); Mo-Su 09:00-18:00 (1) |  | panjang 4-17 |
+| 50 | operator | operator | text | text | 12.6% | 34 |  |  | Perusahaan Listrik Negara (1210); PT Perusahaan Listrik Negara (598);… | Operator (variasi penulisan PLN) | 1 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 3-48 |
+| 51 | operator:short | operator_short | text | text | 58.1% | 2 |  |  | PLN (1182); EDF (1) |  | panjang 3-3 |
+| 52 | operator:wikidata | operator_wikidata | text | text | 58.0% | 2 |  |  | Q4201636 (1184); Q274591 (1) |  | panjang 7-8 |
 | 53 | operator:wikipedia | operator_wikipedia | text | text | 94.6% | 1 |  |  | id:Perusahaan Listrik Negara (153) |  | panjang 28-28 |
-| 54 | phone | phone | text | text | 99.9% | 2 |  |  | +62 356 322101 (1); +62 265 772690 (1) |  | panjang 14-14 |
-| 55 | power | power | text | text | 0.0% | 1 |  |  | substation (2821) | Tag power (selalu substation pada ekspor ini) | kolom KONSTAN (selalu 'substation'); panjang 10-10 |
+| 54 | phone | phone | text | text | 99.9% | 2 |  |  | +62 265 772690 (1); +62 356 322101 (1) |  | panjang 14-14 |
+| 55 | power | power | text | text | 0.0% | 1 |  |  | substation (2823) | Tag power (selalu substation pada ekspor ini) | kolom KONSTAN (selalu 'substation'); panjang 10-10 |
 | 56 | power_supply | power_supply | text | text | 100.0% | 1 |  |  | 120 MVA (1) |  | panjang 7-7 |
 | 57 | public_service_provider:type_idn | public_service_provider_type_idn | text | text | 100.0% | 1 |  |  | pln (1) |  | panjang 3-3 |
 | 58 | rating | rating | text | text | 89.7% | 63 |  |  | kV; KV; Kilovolt |  | 4 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 1-13 |
-| 59 | ref | ref | text | text | 98.7% | 37 |  |  | PLN (2); UNGR (1); BRJ (1); BTRTI (1); PDN (1); PSGRN (1); GLNUK (1);… |  | panjang 2-12 |
+| 59 | ref | ref | text | text | 98.7% | 37 |  |  | PLN (2); GARDU PLN (1); UNGR (1); BRJ (1); BTRTI (1); PSGRN (1); GLNU… |  | panjang 2-12 |
 | 60 | roof:levels | roof_levels | integer | integer | 99.9% | 1 | 1 | 1 | 1 (2) |  |  |
 | 61 | roof:material | roof_material | text | text | 99.9% | 1 |  |  | roof_tiles (2) |  | panjang 10-10 |
 | 62 | roof:orientation | roof_orientation | text | text | 99.9% | 1 |  |  | along (2) |  | panjang 5-5 |
 | 63 | roof:shape | roof_shape | text | text | 99.8% | 2 |  |  | flat (3); gabled (2) |  | panjang 4-6 |
 | 64 | shelter_type | shelter_type | text | text | 100.0% | 1 |  |  | building (1) |  | panjang 8-8 |
-| 65 | short_name | short_name | text | text | 99.4% | 18 |  |  | GITET Pedan (1); GI Kayutangi (1); GI Barikin (1); GI Tanjung (1); GI… |  | panjang 7-28 |
+| 65 | short_name | short_name | text | text | 99.4% | 18 |  |  | GI Kayutangi (1); GI Barikin (1); GI Tanjung (1); GI Amuntai (1); GI … |  | panjang 7-28 |
 | 66 | source | source | text | text | 47.3% | 13 |  |  | HOT_InAWARESurvey_2017 (1404); HOT_InAWARESurvey_2018 (29); Bing (19)… |  | 2 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 4-38 |
 | 67 | start_date | start_date | integer | integer | 100.0% | 1 | 2022 | 2022 | 2022 (1) |  |  |
-| 68 | substation | substation | text | text | 15.1% | 10 |  |  | distribution (1573); transmission (691); minor_distribution (90); tra… | Jenis gardu (transmission, distribution, minor_distribution, ...) | panjang 3-26 |
+| 68 | substation | substation | text | text | 15.1% | 10 |  |  | distribution (1575); transmission (691); minor_distribution (90); tra… | Jenis gardu (transmission, distribution, minor_distribution, ...) | panjang 3-26 |
 | 69 | type | type | text | text | 99.9% | 1 |  |  | multipolygon (3) |  | panjang 12-12 |
 | 70 | utility | utility | text | text | 98.7% | 1 |  |  | power (37) |  | panjang 5-5 |
-| 71 | voltage | voltage | text | text | 61.1% | 21 |  |  | 150000 (815); 70000 (95); 150000;20000 (32); 150000;70000 (30); 11500… | Tegangan dalam volt; dapat multi-nilai dipisah ';' | panjang 3-20 |
-| 72 | @geometry | geometry | text | text | 2.4% | 1 |  |  | center (2753) |  | panjang 6-6 |
-| 73 | longitude | longitude | numeric | numeric(10,7) | 0.0% | 2,821 | 95.3426542 | 140.7903099 | 108.9800899; 112.0349575; 110.7100882 | Bujur titik pusat | bujur |
-| 74 | latitude | latitude | numeric | numeric(10,7) | 0.0% | 2,821 | -10.2384623 | 5.6412332 | 0.9116867; -6.8885034; -7.6773354 | Lintang titik pusat | lintang |
-| 75 | geometry_wkt | geometry_wkt | geometry_wkt | text | 0.0% | 2,821 |  |  | POINT (108.98009 0.911687); POINT (112.034958 -6.888503); POINT (110.… | Geometri titik pusat (WKT) | WKT; jadikan geometry(...,4326) di staging bila PostGIS aktif |
+| 71 | voltage | voltage | text | text | 61.1% | 21 |  |  | 150000 (816); 70000 (95); 150000;20000 (32); 150000;70000 (30); 11500… | Tegangan dalam volt; dapat multi-nilai dipisah ';' | panjang 3-20 |
+| 72 | @geometry | geometry | text | text | 0.0% | 1 |  |  | center (2823) |  | kolom KONSTAN (selalu 'center'); panjang 6-6 |
+| 73 | longitude | longitude | numeric | numeric(10,7) | 0.0% | 2,823 | 95.3426542 | 140.7903099 | 118.3359346; 117.1155996; 128.163002 | Bujur titik pusat | bujur |
+| 74 | latitude | latitude | numeric | numeric(10,7) | 0.0% | 2,823 | -10.2384623 | 5.6412332 | -8.4710076; -0.5037041; -3.704968 | Lintang titik pusat | lintang |
+| 75 | geometry_wkt | geometry_wkt | geometry_wkt | text | 0.0% | 2,823 |  |  | POINT (118.335935 -8.471008); POINT (117.1156 -0.503704); POINT (128.… | Geometri titik pusat (WKT) | WKT; jadikan geometry(...,4326) di staging bila PostGIS aktif |
 
 Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
 
 ```csv
 row,id,@id,M:hazard_prone,access:roof,addr:city,addr:country,addr:full,addr:housenumber,addr:postcode,addr:street,addr:subdistrict,alt_name,amenity,backup_generator,barrier,building,building:condition,building:levels,building:material,building:roof,building:structure,building:use,building:walls,cables,capacity,check_date,description,design,designation,fixme,frequency,gas_insulated,generator:source,height,landuse,layer,leisure,location,man_made,name
-1,relation/8162884,relation/8162884,,,,,,,,,,,,,,yes,,1,,,,,,,,,,,,,,,,4,,,,,,
-2,relation/17905075,relation/17905075,,,,,,102,,Jalan Letda. Sucipto,,,,,,,,,,,,,,,,,,,,,,,,,,,,outdoor,,Gardu Induk Tuban PT. PLN (Persero) UIT JBTB
-3,relation/18678451,relation/18678451,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,outdoor,,GITET Pedan
-4,way/48213156,way/48213156,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-2813,node/13115784374,node/13115784374,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-2814,node/13115784388,node/13115784388,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-2286,way/966209489,way/966209489,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,outdoor,,Gardu Induk Pangeran Karang
-2264,way/960747936,way/960747936,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,outdoor,,GITET Deltamas
-547,way/494571065,way/494571065,,,DKI Jakarta,,Jalan Gebang Mutiara V,,,,,,,,,power_substation,,,,,,,,,,,,,,,,,,,,,,,,Gardu Area Pondok Kopi PB 7
-```
-
-### SRC-08 / export.geojson   [setara dengan CSV (pilih salah satu untuk ingestion)]
-- Format: geojson (reader: geojson) | 1,613,507 byte
-- SHA-256: `4d387f18beffbd808c66f18377725f3b67c15a6d730819f5e4fee82085edfb73`
-- Baris: 2,821 | kolom: 24 | baris duplikat penuh: 0
-- Uji kunci (@id): UNIK (0 duplikat, 0 baris ber-null)
-- Geometri: fitur 2,821; jenis (sampel) {'Point': 2821}; bbox [xmin,ymin,xmax,ymax] = [95.3427, -9.7122, 125.4862, 5.5133]; CRS: (tidak dinyatakan; GeoJSON baku = WGS84)
-- voltage: terisi 1,098 dari 2,821 (39%); angka tunggal 981; multi-nilai ';' 116; format lain 1
-- voltage maks per gardu: >=150 kV 960; 70-149 kV 122; <70 kV 15; tak terbaca 1
-- operator: 34 variasi penulisan; teratas: Perusahaan Listrik Negara (1209), PT Perusahaan Listrik Negara (598), PLN (584), Pertamina Hulu Rokan (32)
-- Catatan: GeoJSON dibaca streaming: hanya atribut yang diprofil; geometri hanya dilaporkan jenis dan bounding box (dari 600 fitur pertama).
-- Catatan: 49 kolom dengan isi < 1% tidak ditampilkan (mis. building:levels, height, type, addr:housenumber, addr:street, phone); kolom tersebut tetap ada di file sumber.
-
-| # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | @id | id | text | text | 0.0% | 2,821 |  |  | relation/8162884; relation/17905075; relation/18678451 |  | panjang 12-17; KANDIDAT KUNCI |
-| 2 | building | building | text | text | 45.3% | 12 |  |  | power_substation (1412); yes (75); service (42); house (4); public (2… |  | panjang 2-16 |
-| 3 | operator | operator | text | text | 12.7% | 34 |  |  | Perusahaan Listrik Negara (1209); PT Perusahaan Listrik Negara (598);… |  | 1 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 3-48 |
-| 4 | operator:short | operator_short | text | text | 58.1% | 2 |  |  | PLN (1181); EDF (1) |  | panjang 3-3 |
-| 5 | operator:wikidata | operator_wikidata | text | text | 58.0% | 2 |  |  | Q4201636 (1183); Q274591 (1) |  | panjang 7-8 |
-| 6 | power | power | text | text | 0.0% | 1 |  |  | substation (2821) |  | kolom KONSTAN (selalu 'substation'); panjang 10-10 |
-| 7 | @geometry | geometry | text | text | 2.4% | 1 |  |  | center (2753) |  | panjang 6-6 |
-| 8 | _feature_id | feature_id | text | text | 0.0% | 2,821 |  |  | relation/8162884; relation/17905075; relation/18678451 |  | panjang 12-17; KANDIDAT KUNCI |
-| 9 | _geometry_type | geometry_type | text | text | 0.0% | 1 |  |  | Point (2821) |  | kolom KONSTAN (selalu 'Point'); panjang 5-5 |
-| 10 | location | location | text | text | 62.0% | 2 |  |  | outdoor (952); indoor (120) |  | panjang 6-7 |
-| 11 | name | name | text | text | 14.1% | 2,356 |  |  | Gardu Induk Tuban PT. PLN (Persero) UIT JBTB; GITET Pedan; Gardu Indu… |  | 4 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 2-71 |
-| 12 | substation | substation | text | text | 15.1% | 10 |  |  | distribution (1573); transmission (691); minor_distribution (90); tra… |  | panjang 3-26 |
-| 13 | voltage | voltage | text | text | 61.1% | 21 |  |  | 150000 (815); 70000 (95); 150000;20000 (32); 150000;70000 (30); 11500… |  | panjang 3-20 |
-| 14 | operator:wikipedia | operator_wikipedia | text | text | 94.6% | 1 |  |  | id:Perusahaan Listrik Negara (153) |  | panjang 28-28 |
-| 15 | ref | ref | text | text | 98.7% | 37 |  |  | PLN (2); UNGR (1); BRJ (1); BTRTI (1); PDN (1); PSGRN (1); GLNUK (1);… |  | panjang 2-12 |
-| 16 | addr:city | addr_city | text | text | 48.5% | 12 |  |  | DKI Jakarta (1407); Semarang (29); Surabaya (9); Lhokseumawe (1); Cia… |  | panjang 6-20 |
-| 17 | source | source | text | text | 47.3% | 13 |  |  | HOT_InAWARESurvey_2017 (1404); HOT_InAWARESurvey_2018 (29); Bing (19)… |  | 2 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 4-38 |
-| 18 | access:roof | access_roof | boolean | boolean | 98.5% | 2 |  |  | no (41); yes (2) |  |  |
-| 19 | addr:full | addr_full | text | text | 56.4% | 1,109 |  |  | Jalan Sisingamangaraja; Jalan Yos Sudarso No.1; Jalan Plumpang Semper |  | 2 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 7-122 |
-| 20 | frequency | frequency | integer | integer | 97.3% | 2 | 50 | 60 | 50 (43); 60 (34) |  |  |
-| 21 | gas_insulated | gas_insulated | boolean | boolean | 98.9% | 1 |  |  | yes (30) |  |  |
-| 22 | rating | rating | text | text | 89.7% | 63 |  |  | kV; KV; Kilovolt |  | 4 nilai berbeda hanya karena huruf besar/kecil/spasi; panjang 1-13 |
-| 23 | backup_generator | backup_generator | boolean | boolean | 98.4% | 2 |  |  | no (35); yes (11) |  |  |
-| 24 | utility | utility | text | text | 98.7% | 1 |  |  | power (37) |  | panjang 5-5 |
-
-Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
-
-```csv
-row,@id,building,operator,operator:short,operator:wikidata,power,@geometry,_feature_id,_geometry_type,location,name,substation,voltage,operator:wikipedia,ref,addr:city,source,access:roof,addr:full,frequency,gas_insulated,rating,backup_generator,utility
-1,relation/8162884,yes,Perusahaan Listrik Negara,PLN,Q4201636,substation,center,relation/8162884,Point,,,,,,,,,,,,,,,
-2,relation/17905075,,Perusahaan Listrik Negara,PLN,Q4201636,substation,center,relation/17905075,Point,outdoor,Gardu Induk Tuban PT. PLN (Persero) UIT JBTB,transmission,150000,,,,,,,,,,,
-3,relation/18678451,,Perusahaan Listrik Negara,PLN,Q4201636,substation,center,relation/18678451,Point,outdoor,GITET Pedan,transmission,500000;150000;20000,id:Perusahaan Listrik Negara,PDN,,,,,,,,,
-4,way/48213156,,PLN,,,substation,center,way/48213156,Point,,,,,,,,,,,,,,,
-2807,node/11078010994,,,,,substation,,node/11078010994,Point,,,,,,,,,,,,,,,
-2808,node/11078010995,,,,,substation,,node/11078010995,Point,,,,,,,,,,,,,,,
-2286,way/966209489,,Perusahaan Listrik Negara,PLN,Q4201636,substation,center,way/966209489,Point,outdoor,Gardu Induk Pangeran Karang,distribution,150000,,,,,,,,,,,
-2264,way/960747936,,Perusahaan Listrik Negara,PLN,Q4201636,substation,center,way/960747936,Point,outdoor,GITET Deltamas,transmission,500000;150000,id:Perusahaan Listrik Negara,,,,,,,,,,
-547,way/494571065,power_substation,PT Perusahaan Listrik Negara,,,substation,center,way/494571065,Point,,Gardu Area Pondok Kopi PB 7,distribution,,,,DKI Jakarta,HOT_InAWARESurvey_2017,,Jalan Gebang Mutiara V,,,,,
+1,node/1384091927,node/1384091927,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2,node/1588591974,node/1588591974,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,works,
+3,node/1743289266,node/1743289266,,,,,,,,,,,,,,,,,,,,,,,,,,,GI Hittu,,,,,,,,,,,GI Hittu
+4,node/1743299984,node/1743299984,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6,node/1897670417,node/1897670417,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+718,way/497570474,way/497570474,,,DKI Jakarta,,Jalan Veteran,,,,,,,,,power_substation,,,,,,,,,,,,,,,,,,,,,,,,P3B
+2121,way/756074086,way/756074086,,,,,,,,,,,,,,,,,,,,,,,,,,,,,50,,,,,,,outdoor,,
+1691,way/526627984,way/526627984,,,DKI Jakarta,,Jalan Summagung III,,,,,,,,,power_substation,,,,,,,,,,,,,,,,,,,,,,,,KG 154
 ```
 
 ## SRC-09 - Sebaran PoP ISP (Komdigi)
@@ -255,7 +198,7 @@ row,@id,building,operator,operator:short,operator:wikidata,power,@geometry,_feat
 - Status kesiapan: **READY**
 - Pemeriksaan kolom yang diharapkan: provinsi: ADA; jumlah PoP: ADA; tahun: ADA
 
-### SRC-09 / sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv
+### SRC-09 / sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv
 - Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 1,842 byte
 - SHA-256: `dc50bd60bee47916822c5c8312e81ebe0eb97b293bd0a312595a4e5ab9985383`
 - Baris: 34 | kolom: 4 | baris duplikat penuh: 0
@@ -271,7 +214,7 @@ Aturan domain (USULAN; konfirmasi pemilik data) dan hasil pengukuran pada data:
 | # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Provinsi | provinsi | text | text | 0.0% | 34 |  |  | Aceh (1); Bali (1); Banten (1); Bengkulu (1); Gorontalo (1); DKI Jaka… | Nama provinsi (34 provinsi; penamaan sebelum pemekaran Papua) | panjang 4-25; KANDIDAT KUNCI |
-| 2 | Sebaran PoP ISP | sebaran_pop_isp | integer | integer | 0.0% | 32 | 3 | 1175 | 13 (2); 23 (2); 205 (1); 45 (1); 17 (1); 489 (1); 49 (1); 362 (1) | Jumlah Point of Presence ISP |  |
+| 2 | Sebaran PoP ISP | sebaran_pop_isp | integer | integer | 0.0% | 32 | 3 | 1175 | 13 (2); 23 (2); 45 (1); 205 (1); 362 (1); 17 (1); 489 (1); 49 (1) | Jumlah Point of Presence ISP |  |
 | 3 | Tahun | tahun | integer | integer | 0.0% | 1 | 2024 | 2024 | 2024 (34) | Tahun data | kolom KONSTAN (selalu '2024'); tahun |
 | 4 | Source | source | text | text | 0.0% | 1 |  |  | https://datahub.komdigi.go.id (34) | URL sumber (konstan) | kolom KONSTAN (selalu 'https://datahub.komdigi.go.id'); panjang 29-29 |
 
@@ -468,4 +411,73 @@ row,provinsi,Indeks Kualitas Udara,Indeks Kualitas Air,Indeks Kualitas Tutupan L
 4,RIAU,89.66,52.69,51.29,51.25,66.65,77.47,2024
 10,KEP. RIAU,92.12,53.98,66.18,66.18,63.77,85.53,2024
 22,KALIMANTAN SELATAN,96.41,56.08,52.2,52,44.54,84.27,2024
+```
+
+## SRC-11 - COD-AB Indonesia (OCHA/BPS via HDX)
+- Sumber: https://data.humdata.org/dataset/cod-ab-idn
+- Lisensi: CC BY-IGO (atribusi OCHA/BPS)
+- Grain: poligon batas wilayah ADM0..ADM4 + garis + titik
+- Status kesiapan: **CHECK**
+  - [relasi P9] Nama ADM2 (SRC-11) -> SRC-04: nama cocok pada 97.3% baris; 11 nama perlu alias/crosswalk.
+  - [relasi P4] Kode BPS (SRC-04) <-> pcode ADM2 tanpa awalan ID (SRC-11): cakupan baris 94.9% (hanya-kiri 26, hanya-kanan 34).
+- Pemeriksaan kolom yang diharapkan: kode ADM2: ADA; nama ADM2: ADA; kode ADM1: ADA
+
+### SRC-11 / idn_admin2.geojson
+- Format: geojson (reader: geojson) | 149,707,552 byte
+- SHA-256: `15c1c0b449c5be5bd639c3fd39febf188842d026ddf448f7194799835d6f59ca`
+- Baris: 522 | kolom: 28 | baris duplikat penuh: 0
+- Uji kunci (adm2_pcode): UNIK (0 duplikat, 0 baris ber-null)
+- Geometri: fitur 522; jenis (sampel) {'Polygon': 274, 'MultiPolygon': 248}; bbox [xmin,ymin,xmax,ymax] = [95.0108, -11.0076, 141.0194, 6.0769]; CRS: urn:ogc:def:crs:OGC:1.3:CRS84
+- Koordinat (center_lat, center_lon): 522 valid; 0 di luar bounding box Indonesia kasar; 0 kemungkinan tertukar
+- Catatan: GeoJSON dibaca streaming: hanya atribut yang diprofil; geometri hanya dilaporkan jenis dan bounding box (dari 522 fitur pertama).
+- Sebaran per tahun, kolom `valid_on` (2020-04-01 s.d. 2020-04-01): 2020:522
+
+Aturan domain (USULAN; konfirmasi pemilik data) dan hasil pengukuran pada data:
+
+| Aturan | Kolom | Valid | Pelanggaran | % | Contoh pelanggaran |
+|---|---|---|---|---|---|
+| luas > 0: `0.0001 <= area_sqkm <= +inf` | area_sqkm | 522 | 0 | 0.00% |  |
+
+| # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | adm2_name | adm2_name | text | text | 0.0% | 519 |  |  | Aceh Barat; Aceh Barat Daya; Aceh Besar | Nama kab/kota (awalan Kota; 4 poligon bernama Danau, waduk, hutan) | panjang 4-26 |
+| 2 | adm2_name1 | adm2_name1 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 3 | adm2_name2 | adm2_name2 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 4 | adm2_name3 | adm2_name3 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 5 | adm2_pcode | adm2_pcode | text | text | 0.0% | 522 |  |  | ID1107; ID1112; ID1108 | Kode kab/kota OCHA: 'ID' + kode BPS 4 digit (mis. ID1107) | panjang 6-6; KANDIDAT KUNCI |
+| 6 | adm1_name | adm1_name | text | text | 0.0% | 34 |  |  | Jawa Timur (38); Jawa Tengah (37); Sumatera Utara (34); Papua (29); J… |  | panjang 4-26 |
+| 7 | adm1_name1 | adm1_name1 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 8 | adm1_name2 | adm1_name2 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 9 | adm1_name3 | adm1_name3 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 10 | adm1_pcode | adm1_pcode | text | text | 0.0% | 34 |  |  | ID35 (38); ID33 (37); ID12 (34); ID94 (29); ID32 (28); ID73 (24); ID1… | Kode provinsi OCHA (ID + kode BPS 2 digit) | panjang 4-4 |
+| 11 | adm0_name | adm0_name | text | text | 0.0% | 1 |  |  | Indonesia (522) |  | kolom KONSTAN (selalu 'Indonesia'); panjang 9-9 |
+| 12 | adm0_name1 | adm0_name1 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 13 | adm0_name2 | adm0_name2 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 14 | adm0_name3 | adm0_name3 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 15 | adm0_pcode | adm0_pcode | text | text | 0.0% | 1 |  |  | ID (522) |  | kolom KONSTAN (selalu 'ID'); panjang 2-2 |
+| 16 | valid_on | valid_on | date | date | 0.0% | 1 | 2020-04-01 | 2020-04-01 | 2020-04-01 | Tanggal berlaku batas wilayah | kolom KONSTAN (selalu '2020-04-01') |
+| 17 | valid_to | valid_to | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 18 | area_sqkm | area_sqkm | numeric | numeric | 0.0% | 522 | 10.78310453 | 44014.03200064 | 2810.08034723; 1893.15343909; 2897.32665547 | Luas poligon (km2) | maks 8 digit desimal |
+| 19 | version | version | text | text | 0.0% | 1 |  |  | v01 (522) |  | kolom KONSTAN (selalu 'v01'); panjang 3-3 |
+| 20 | lang | lang | text | text | 0.0% | 1 |  |  | en (522) |  | kolom KONSTAN (selalu 'en'); panjang 2-2 |
+| 21 | lang1 | lang1 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 22 | lang2 | lang2 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 23 | lang3 | lang3 | empty | text | 100.0% | 0 |  |  |  |  | Kolom kosong seluruhnya. |
+| 24 | adm2_ref_name | adm2_ref_name | text | text | 0.0% | 519 |  |  | Aceh Barat; Aceh Barat Daya; Aceh Besar |  | panjang 4-26 |
+| 25 | center_lat | center_lat | numeric | numeric(10,7) | 0.0% | 522 | -10.686985 | 5.83949875 | 4.4522484; 3.83582325; 5.3545992 |  | lintang |
+| 26 | center_lon | center_lon | numeric | numeric(10,7) | 0.0% | 522 | 95.33093506 | 140.81141547 | 96.20150419; 96.84792396; 95.49617027 |  | bujur |
+| 27 | geom_geojson | geom_geojson | geometry_geojson | text | 0.0% | 522 |  |  | {"type":"Polygon","coordinates":[[[96.26835780000016,4.76799810000017… |  |  |
+| 28 | _geometry_type | geometry_type | text | text | 0.0% | 2 |  |  | Polygon (274); MultiPolygon (248) |  | panjang 7-12 |
+
+Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
+
+```csv
+row,adm2_name,adm2_name1,adm2_name2,adm2_name3,adm2_pcode,adm1_name,adm1_name1,adm1_name2,adm1_name3,adm1_pcode,adm0_name,adm0_name1,adm0_name2,adm0_name3,adm0_pcode,valid_on,valid_to,area_sqkm,version,lang,lang1,lang2,lang3,adm2_ref_name,center_lat,center_lon,geom_geojson,_geometry_type
+1,Aceh Barat,,,,ID1107,Aceh,,,,ID11,Indonesia,,,,ID,2020-04-01,,2810.08034723,v01,en,,,,Aceh Barat,4.4522484,96.20150419,"{""type"":""Polygon"",""coordinates"":[[[96.26835780000016,4.76799810000017]",Polygon
+2,Aceh Barat Daya,,,,ID1112,Aceh,,,,ID11,Indonesia,,,,ID,2020-04-01,,1893.15343909,v01,en,,,,Aceh Barat Daya,3.83582325,96.84792396,"{""type"":""MultiPolygon"",""coordinates"":[[[[96.72543270000006,4.096648900",MultiPolygon
+3,Aceh Besar,,,,ID1108,Aceh,,,,ID11,Indonesia,,,,ID,2020-04-01,,2897.32665547,v01,en,,,,Aceh Besar,5.3545992,95.49617027,"{""type"":""MultiPolygon"",""coordinates"":[[[[95.43560110000016,5.656503199",MultiPolygon
+4,Aceh Jaya,,,,ID1116,Aceh,,,,ID11,Indonesia,,,,ID,2020-04-01,,3878.16324023,v01,en,,,,Aceh Jaya,4.81059705,95.69887344,"{""type"":""MultiPolygon"",""coordinates"":[[[[95.36971380000006,5.253667800",MultiPolygon
+521,Yahukimo,,,,ID9416,Papua,,,,ID94,Indonesia,,,,ID,2020-04-01,,14614.75145649,v01,en,,,,Yahukimo,-4.38563325,139.40729215,"{""type"":""Polygon"",""coordinates"":[[[139.96223330000032,-3.609797],[139.",Polygon
+518,Way Kanan,,,,ID1807,Lampung,,,,ID18,Indonesia,,,,ID,2020-04-01,,3650.97164878,v01,en,,,,Way Kanan,-4.57303435,104.51563599,"{""type"":""Polygon"",""coordinates"":[[[104.92792880000007,-4.1923440999999",Polygon
+355,Muara Enim,,,,ID1603,Sumatera Selatan,,,,ID16,Indonesia,,,,ID,2020-04-01,,6751.48193861,v01,en,,,,Muara Enim,-3.84692495,103.95226769,"{""type"":""MultiPolygon"",""coordinates"":[[[[103.80847470000009,-3.3198884",MultiPolygon
 ```

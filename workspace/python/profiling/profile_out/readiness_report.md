@@ -1,6 +1,6 @@
 # Laporan kesiapan sumber (SRC-01..SRC-12)
 
-Dibuat: 2026-11-19 12:31 oleh profile_sources.py v3.0
+Dibuat: 2026-12-01 18:03 oleh profile_sources.py v3.0
 
 | Sumber | Nama | File | Baris (total) | Status |
 |---|---|---|---|---|
@@ -8,13 +8,13 @@ Dibuat: 2026-11-19 12:31 oleh profile_sources.py v3.0
 | SRC-02 | Kejadian Bencana BNPB (Kaggle maudiana) | 1 | 28,773 | **CHECK** |
 | SRC-03 | Iklim Harian BMKG (Kaggle greegtitan) | 3 | 589,491 | **CHECK** |
 | SRC-04 | District-Level Geospatial & Socioeconomic Dataset (514 kab/kota) | 2 | 559 | **CHECK** |
-| SRC-05 | OpenCelliD menara seluler MCC 510 | 1 | 66,059 | **READY** |
-| SRC-06 | Ookla Open Data fixed tiles 2024 Q4 (Indonesia) | 1 | 229,305 | **READY** |
+| SRC-05 | OpenCelliD menara seluler MCC 510 | 1 | 64,534 | **READY** |
+| SRC-06 | Ookla Open Data fixed tiles 2024 Q4 (Indonesia) | 1 | 236,268 | **READY** |
 | SRC-07 | Global Power Plant Database v1.3.0 (WRI) | 1 | 178 | **READY** |
-| SRC-08 | OpenStreetMap gardu induk (Overpass Turbo export) | 2 | 5,642 | **READY** |
+| SRC-08 | OpenStreetMap gardu induk (Overpass Turbo export) | 1 | 2,823 | **READY** |
 | SRC-09 | Sebaran PoP ISP (Komdigi) | 1 | 34 | **READY** |
 | SRC-10 | Komponen Penyusun Indeks Kualitas Lingkungan Hidup (BPS) | 4 | 152 | **CHECK** |
-| SRC-11 | COD-AB Indonesia (OCHA/BPS via HDX) | 7 | 372,905 | **CHECK** |
+| SRC-11 | COD-AB Indonesia (OCHA/BPS via HDX) | 1 | 522 | **CHECK** |
 | SRC-12 | Penduduk, Laju, Kepadatan menurut Provinsi (BPS) | 5 | 186 | **READY** |
 
 ## Temuan per sumber (urut: perlu tindakan, lalu info)
@@ -65,12 +65,9 @@ Dibuat: 2026-11-19 12:31 oleh profile_sources.py v3.0
 - [relasi P4] Kode BPS (SRC-04) <-> pcode ADM2 tanpa awalan ID (SRC-11): cakupan baris 94.9% (hanya-kiri 26, hanya-kanan 34).
 
 **SRC-06** (READY)
-- (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.avg_lat_ms: NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 2..125
-- (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.tests: NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..294
-- (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.devices: NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..85
-
-**SRC-07** (READY)
-- (info) [duplikat] globalpowerplantdatabasev130.zip:global_power_plant_database.csv identik dengan global_power_plant_database.csv (dilewati)
+- (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.avg_lat_ms: NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 3..127
+- (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.tests: NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..290
+- (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.devices: NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..84
 
 **SRC-10** (CHECK)
 - [rentang waktu] Rentang aktual 2021-2024 tidak mencakup rentang yang diklaim proposal (2019-2024).
@@ -78,9 +75,6 @@ Dibuat: 2026-11-19 12:31 oleh profile_sources.py v3.0
 **SRC-11** (CHECK)
 - [relasi P9] Nama ADM2 (SRC-11) -> SRC-04: nama cocok pada 97.3% baris; 11 nama perlu alias/crosswalk.
 - [relasi P4] Kode BPS (SRC-04) <-> pcode ADM2 tanpa awalan ID (SRC-11): cakupan baris 94.9% (hanya-kiri 26, hanya-kanan 34).
-- [duplikat baris] idn_adminlines.geojson: 19,995 baris duplikat penuh (100.0%); tentukan aturan dedup sebelum memilih kunci.
-- (info) [ekstrem] idn_admin4.geojson.area_sqkm: NILAI EKSTREM: min 6.029e-05 / maks 3363.81 vs p01-p99 = 0.200695..280.156
-- (info) [ekstrem] idn_adminpoints.geojson.area_sqkm: NILAI EKSTREM: min 6.029e-05 / maks 1.89108e+06 vs p01-p99 = 0.246809..2697.88
 
 ## Klaim proposal vs data aktual
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-loaders.py - Loader Python untuk memuat SRC-01..SRC-12 ke 15 tabel raw.src_*
+loaders.py - Loader Python untuk memuat SRC-01..SRC-12 ke 14 tabel raw.src_*
 Menggunakan parser yang sama dengan profile_sources.py agar 100% sinkron dengan 03-raw.sql,
 serta memakai PostgreSQL COPY untuk performa tinggi dan tracking batch di ops.pipeline_runs.
 """

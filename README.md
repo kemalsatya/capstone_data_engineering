@@ -28,12 +28,12 @@ Seluruh pemrosesan dirancang berlapis untuk memisahkan data mentah, validasi kua
                      │
                      ▼  Python Ingestion (run_ingestion.py)
         ┌────────────────────────┐
-        │   raw.* (15 Tabel)     │  Data mentah persis sumber + ops.source_file_manifest
+        │   raw.* (14 Tabel)     │  Data mentah persis sumber + ops.source_file_manifest
         └────────────┬───────────┘
-                     │  Apache Hop: wf_stg_master.hwf (15 Pipeline .hpl)
+                     │  Apache Hop: wf_stg_master.hwf (14 Pipeline .hpl)
                      ▼
    ┌─────────────────────────────────────┐
-   │  stg.* (15 Tabel + PostGIS GIST)    │──► dq.quarantine_records (0 CRITICAL)
+   │  stg.* (14 Tabel + PostGIS GIST)    │──► dq.quarantine_records (0 CRITICAL)
    │  mdm.* (Crosswalk 514 + 15 Alias)   │──► dq.capstone_quality_issues (15.625 WARNING)
    └─────────────────┬───────────────────┘
                      │  Apache Hop: wf_vault_bv_master.hwf
@@ -147,7 +147,7 @@ Seluruh bobot dan ambang batas dibaca secara dinamis dari `ops.scoring_parameter
 │   └── 13-ops-observability.sql              # Tabel run log, checkpoint, & SLI/SLO
 └── workspace/
     ├── hop-project/
-    │   ├── pipelines/                        # 15 pipeline pl_stg_src_*.hpl (Staging + DQ Gate)
+    │   ├── pipelines/                        # 14 pipeline pl_stg_src_*.hpl (Staging + DQ Gate)
     │   ├── workflows/                        # 6 workflow: wf_stg_master, wf_vault_load, wf_bv_load, wf_mart_load, wf_vault_bv_master, wf_capstone_e2e_master
     │   └── sql/                              # Loader idempotent: load_vault.sql, load_bv.sql, load_mart.sql
     ├── python/
@@ -218,7 +218,7 @@ dijalankan, ketika `db-init` dipanggil ulang.
 Setelah data mentah tersedia di volume proyek:
 
 ```powershell
-# 1. Muat 15 tabel raw.* dari berkas sumber lokal
+# 1. Muat 14 tabel raw.* dari berkas sumber lokal
 #    Path default: /config/workspace/data/Sumber Data (di host: workspace/data/Sumber Data)
 #    Gunakan --root "<path lain>" bila berkas diletakkan di tempat berbeda.
 docker compose exec -T -u abc workbench python3 /config/workspace/python/run_ingestion.py

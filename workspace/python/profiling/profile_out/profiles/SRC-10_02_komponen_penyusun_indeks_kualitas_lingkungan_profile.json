@@ -4,7 +4,7 @@
   "file_name": "Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2022.csv",
   "name": "komponen_penyusun_indeks_kua",
   "table_hint": "iklh_provinsi",
-  "path": "/config/workspace/data/Sumber Data/SRC-10/Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2022.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-10\\Komponen Penyusun Indeks Kualitas Lingkungan Hidup Menurut Provinsi, 2022.csv",
   "size_bytes": 2031,
   "sha256": "bc105c9ddf344f82b6c7cbf7e4ed24c1d2a576fb22848f4522ed22a1c0d3b780",
   "total_rows": 38,
@@ -325,7 +325,7 @@
       "tahun"
     ]
   ],
-  "elapsed": 0.0,
+  "elapsed": 0.1,
   "from_zip": null,
   "spec_defs": {
     "provinsi": "Nama provinsi (HURUF BESAR; 38 provinsi)",

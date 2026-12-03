@@ -12,13 +12,13 @@ Cara membaca: 'Tipe terdeteksi' = heuristik dari data; 'Tipe PG (usulan)' hanya 
 | SRC-02 | CHECK | 1 | 28,773 |
 | SRC-03 | CHECK | 3 | 589,491 |
 | SRC-04 | CHECK | 2 | 559 |
-| SRC-05 | READY | 1 | 66,059 |
-| SRC-06 | READY | 1 | 229,305 |
+| SRC-05 | READY | 1 | 64,534 |
+| SRC-06 | READY | 1 | 236,268 |
 | SRC-07 | READY | 1 | 178 |
-| SRC-08 | READY | 2 | 5,642 |
+| SRC-08 | READY | 1 | 2,823 |
 | SRC-09 | READY | 1 | 34 |
 | SRC-10 | CHECK | 4 | 152 |
-| SRC-11 | CHECK | 7 | 372,905 |
+| SRC-11 | CHECK | 1 | 522 |
 | SRC-12 | READY | 5 | 186 |
 
 ## Cakupan waktu dan klaim proposal
@@ -31,19 +31,18 @@ Cara membaca: 'Tipe terdeteksi' = heuristik dari data; 'Tipe PG (usulan)' hanya 
 
 - **P1** Pengamatan harian -> detail stasiun: kiri: 173 nilai unik; kanan: 192; irisan: 173 ; cakupan baris kiri yang ada di kanan: 100.0%; nilai unik kiri ada di kanan: 100.0%; unik kanan ada di kiri: 90.1% ; hanya di kanan (19): 96003, 96004, 96013, 96743, 96859, 97074, 97094, 97116
 - **P2** Stasiun -> provinsi (ID internal): kiri: 34 nilai unik; kanan: 34; irisan: 34 ; cakupan baris kiri yang ada di kanan: 100.0%; nilai unik kiri ada di kanan: 100.0%; unik kanan ada di kiri: 100.0%
-- **P3** SRC-08: CSV atribut <-> GeoJSON (ID elemen OSM): kiri: 2,821 nilai unik; kanan: 2,821; irisan: 2,821 ; cakupan baris kiri yang ada di kanan: 100.0%; nilai unik kiri ada di kanan: 100.0%; unik kanan ada di kiri: 100.0%
 - **P4** Kode BPS (SRC-04) <-> pcode ADM2 tanpa awalan ID (SRC-11): kiri: 514 nilai unik; kanan: 522; irisan: 488 ; cakupan baris kiri yang ada di kanan: 94.9%; nilai unik kiri ada di kanan: 94.9%; unik kanan ada di kiri: 93.5% ; hanya di kiri (26): 9201, 9202, 9203, 9204, 9205, 9271, 9501, 9502
 - **P5** city_id BNPB -> kode BPS (SRC-04): kiri: 521 nilai unik; kanan: 514; irisan: 493 ; cakupan baris kiri yang ada di kanan: 99.1%; nilai unik kiri ada di kanan: 94.6%; unik kanan ada di kiri: 95.9% ; hanya di kiri (28): 1472, 6407, 6408, 7324, 9108, 9109, 9110, 9114
 - **P6** Jika kode sama, apakah nama kab/kota juga sama? (menguji city_id BNPB): baris dengan kode ada di kanan: 99.1% (28,507 dari 28,773) ; di antara itu, nama SAMA dengan nama pada kode tersebut: 80.6%; nama BERBEDA: 19.4% (5,542 baris) ; contoh kode sama nama beda: 1305 'PADANG PARIAMAN' (BPS: 'TANAH DATAR'; 205 baris) | 2101 'BINTAN' (BPS: 'KARIMUN'; 174 baris) | 1106 'ACEH BESAR' (BPS: 'ACEH TENGAH'; 147 baris) | 1101 'ACEH SELATAN' (BPS: 'SIMEULUE'; 106 baris) | 1306 'AGAM' (BPS: 'PADANG PARIAMAN'; 101 baris) | 6503 'NUNUKAN' (BPS: 'TANA TIDUNG'; 98 baris)
-- **P7** Nama kab/kota BNPB -> SRC-04: nilai unik kiri: 538; cocok ke referensi: 525 (97.6%); cakupan baris: 99.4%; referensi unik: 514 (setelah normalisasi 514) ; TIDAK cocok (13): PANGKAJENE KEPULAUAN (36); PASANGKAYU (29); KUTAI KERTANEGARA (25); KOTA MAKASSAR (16); SELAYAR (15); KOTA PADANG SIDEMPUAN (15); TOBA (12); KEPULAUAN SIAU TAGULANDANG BIARO (8); KEPULAUAN TANIMBAR (6); TOBA SAMOSIR (5)
+- **P7** Nama kab/kota BNPB -> SRC-04: nilai unik kiri: 538; cocok ke referensi: 525 (97.6%); cakupan baris: 99.4%; referensi unik: 514 (setelah normalisasi 514) ; TIDAK cocok (13): PANGKAJENE KEPULAUAN (36); PASANGKAYU (29); KUTAI KERTANEGARA (25); KOTA MAKASSAR (16); KOTA PADANG SIDEMPUAN (15); SELAYAR (15); TOBA (12); KEPULAUAN SIAU TAGULANDANG BIARO (8); KEPULAUAN TANIMBAR (6); TOBA SAMOSIR (5)
 - **P8** Wilayah stasiun -> SRC-04: nilai unik kiri: 150; cocok ke referensi: 146 (97.3%); cakupan baris: 96.9%; referensi unik: 514 (setelah normalisasi 514) ; TIDAK cocok (4): Kota Makassar (2); Kab Maluku Tenggara Barat (2); Kab. Pontianak (1); Kota Tangerang Selata (1)
-- **P9** Nama ADM2 (SRC-11) -> SRC-04: nilai unik kiri: 519; cocok ke referensi: 508 (97.9%); cakupan baris: 97.3%; referensi unik: 514 (setelah normalisasi 514) ; TIDAK cocok (11): Danau (4); Mamuju Utara (1); Maluku Tenggara Barat (1); Mahakam Hulu (1); Wadung Kedungombo (1); Waduk Cirata (1); Toba Samosir (1); Danau Toba (1); Hutan (1); Kota Makassar (1)
+- **P9** Nama ADM2 (SRC-11) -> SRC-04: nilai unik kiri: 519; cocok ke referensi: 508 (97.9%); cakupan baris: 97.3%; referensi unik: 514 (setelah normalisasi 514) ; TIDAK cocok (11): Danau (4); Danau Toba (1); Hutan (1); Kepulauan Seribu (1); Kota Makassar (1); Mahakam Hulu (1); Maluku Tenggara Barat (1); Mamuju Utara (1); Toba Samosir (1); Waduk Cirata (1)
 - **P10** Provinsi BNPB -> SRC-04: nilai unik kiri: 40; cocok ke referensi: 40 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
 - **P11** Provinsi iklim -> SRC-04: nilai unik kiri: 34; cocok ke referensi: 34 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
 - **P12** Provinsi PoP ISP -> SRC-04: nilai unik kiri: 34; cocok ke referensi: 34 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
 - **P13** Provinsi IKLH -> SRC-04: nilai unik kiri: 38; cocok ke referensi: 38 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
 - **P14** Provinsi penduduk -> SRC-04: nilai unik kiri: 34; cocok ke referensi: 34 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
-- **P15** Provinsi ADM1 (SRC-11) -> SRC-04: nilai unik kiri: 34; cocok ke referensi: 34 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
+- **P15** Provinsi ADM1 (dari atribut ADM2, SRC-11) -> SRC-04: nilai unik kiri: 34; cocok ke referensi: 34 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
 
 ## SRC-01 - BMKG Earthquake Catalog 1998-2024
 - Sumber: https://data.mendeley.com/datasets/zmzywny59b/1
@@ -118,8 +117,8 @@ row,No,Event ID,Date,Time (UTC),Latitude,Longitude,Magnitude,Mag Type,Depth (km)
 - Pemeriksaan kolom yang diharapkan: tanggal: ADA; kabupaten/kota: ADA; provinsi: ADA; jenis bencana: ADA; korban: ADA
 
 ### SRC-02 / data_bencana.xlsx
-- Format: xlsx (reader: xlsx) | sheet Sheet1 | 1,661,845 byte
-- SHA-256: `d1823abb4081a3c3ca9b578506e5aa9f62b7e116bdf8ad87bb09d8a48cb50918`
+- Format: xlsx (reader: xlsx) | sheet Sheet1 | 2,011,818 byte
+- SHA-256: `6d0519e077f1a23c0b0e760ea81264f23272bb212f9ec34844598be825f2e225`
 - Baris: 28,773 | kolom: 12 | baris duplikat penuh: 329
 - Catatan: Sheet tersedia: Sheet1
 - Sebaran per tahun, kolom `date` (2018-01-01 s.d. 2024-05-21): 2018:3,522, 2019:3,874, 2020:4,949, 2021:6,235, 2022:3,724, 2023:5,615, 2024:854
@@ -165,7 +164,7 @@ row,city_id,date,disaster_type,city,province,cause,death,missing_person,injured_
 3,5103,2018-01-01 00:00:00,BANJIR,BADUNG,BALI,Tidak diketahui,0,0,0,0,3,0
 4,5106,2018-01-01 00:00:00,TANAH LONGSOR,BANGLI,BALI,Tidak diketahui,0,0,0,1,0,0
 22080,3508,2022-12-04 00:00:00,LETUSAN GUNUNG API,LUMAJANG,JAWA TIMUR,● Awan Panas Guguran (APG) dari PPGA Gunung Semeru di Pos Gunung Sawur,,,10,0,,3
-20336,1901,2022-05-26 00:00:00,PUTING BELIUNG,BANGKA,KEPULAUAN BANGKA BELITUNG,Dipicu oleh intensitas curah hujan yang cukup tinggi disertai angin ke,1.133333333333333,,1.883720930232558,2,,0
+18611,1174,2022-01-01 00:00:00,PUTING BELIUNG,KOTA LHOKSEUMAWE,ACEH,● Dipicu hujan dengan intensitas tinggi dan Angin kencang yang melanda,1.133333333333333,,1.883720930232558,1,,0
 22858,7206,2023-02-02 00:00:00,BANJIR,MOROWALI,SULAWESI TENGAH,Curah Hujan yang tinggi,0.2576139670223084,0.05444069143651897,1.723295230587308,15,164,0
 10231,7201,2020-06-23 00:00:00,BANJIR,BANGGAI,SULAWESI TENGAH,Intensitas hujan yang tinggi,0,0,0,0,194,1
 9698,3201,2020-05-01 00:00:00,TANAH LONGSOR,BOGOR,JAWA BARAT,• Akibat hujan dengan intensitas tinggi,0,0,0,0,0,1
@@ -246,8 +245,8 @@ row,date,Tn,Tx,Tavg,RH_avg,RR,ss,ff_x,ddd_x,ff_avg,ddd_car,station_id
 2,02-01-2010,21.0,29.6,25.7,95.0,24.0,0.2,6.0,90.0,4.0,E ,96001
 3,03-01-2010,20.2,26.8,24.5,98.0,63.0,0.0,5.0,90.0,4.0,E ,96001
 4,04-01-2010,21.0,29.2,25.8,90.0,0.0,0.1,4.0,225.0,3.0,SW,96001
-54374,20-02-2018,23.0,33.4,,,,,,,,,96077
-53472,13-04-2015,23.0,33.1,,,,,,,,,96077
+54373,16-02-2018,23.0,32.0,,,,,,,,,96077
+54484,10-08-2018,22.0,33.1,,,,,,,,,96077
 111416,02-11-2017,19.0,29.3,23.4,85.0,12.9,7.0,5.0,200.0,2.0,N ,96207
 95867,06-06-2017,24.0,,26.8,87.0,0.0,8.4,3.0,220.0,0.0,N ,96171
 29880,03-02-2017,,,26.1,88.0,0.0,8.1,5.0,340.0,2.0,N ,96035
@@ -290,7 +289,7 @@ row,province_id,province_name
 | 4 | latitude | latitude | numeric | numeric(10,7) | 0.0% | 187 | -10.76662 | 5.87655 | 5.87655; -8.7381; -5.14283 | Lintang stasiun | lintang |
 | 5 | longitude | longitude | numeric | numeric(10,7) | 0.0% | 188 | 95.296 | 140.72 | 95.33785; 115.1786; 119.45227 | Bujur stasiun | bujur |
 | 6 | region_id | region_id | integer | integer | 0.0% | 150 | 1 | 507 | 20; 272; 412 | ID wilayah internal dataset (bukan kode BPS) |  |
-| 7 | province_id | province_id | integer | integer | 0.0% | 34 | 1 | 34 | 32 (15); 19 (13); 30 (11); 15 (11); 2 (10); 20 (8); 26 (7); 1 (7) | ID provinsi internal dataset (FK ke province_detail; bukan kode BPS) |  |
+| 7 | province_id | province_id | integer | integer | 0.0% | 34 | 1 | 34 | 32 (15); 19 (13); 15 (11); 30 (11); 2 (10); 20 (8); 1 (7); 26 (7) | ID provinsi internal dataset (FK ke province_detail; bukan kode BPS) |  |
 
 Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
 
@@ -322,7 +321,7 @@ row,station_id,station_name,region_name,latitude,longitude,region_id,province_id
 | # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | column_name | column_name | text | text | 0.0% | 45 |  |  | bps_kabkota_code (1); kabkota_name (1); prov_name (1); shapeName (1);… |  | panjang 8-24; KANDIDAT KUNCI |
-| 2 | type_unit | type_unit | text | text | 0.0% | 16 |  |  | float, percent (14); boolean (7); categorical (3); text (3); float, m… |  | panjang 4-41 |
+| 2 | type_unit | type_unit | text | text | 0.0% | 16 |  |  | float, percent (14); boolean (7); text (3); categorical (3); float, m… |  | panjang 4-41 |
 | 3 | group | group_col | text | text | 0.0% | 12 |  |  | land cover (11); socioeconomic (6); data-quality flag (6); weather (5… |  | panjang 4-23 |
 | 4 | description | description | text | text | 0.0% | 43 |  |  | True if the zonal-statistics pull returned no valid pixels for this d… |  | panjang 28-323 |
 
@@ -436,49 +435,50 @@ row,bps_kabkota_code,kabkota_name,prov_name,shapeName,crosswalk_match_type,cross
 - Pemeriksaan kolom yang diharapkan: radio: ADA; mcc: ADA; net: ADA; area: ADA; cell: ADA; bujur: ADA; lintang: ADA
 
 ### SRC-05 / Cell Towers in Indonesia 510.csv
-- Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 5,189,809 byte
-- SHA-256: `1318b1445759e2301a4c706b7421475442e47e6766c87b7203841e14c50a1e4e`
-- Baris: 66,059 | kolom: 14 | baris duplikat penuh: 0
+- Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 5,071,041 byte
+- SHA-256: `cbbede29a721eb4cbccc3f4792b8a6492d062d4ee16cad0e1127cf530fed1fe8`
+- Baris: 64,534 | kolom: 14 | baris duplikat penuh: 0
 - Uji kunci (radio, net, area, cell): UNIK (0 duplikat, 0 baris ber-null)
-- Koordinat (lat, lon): 66,059 valid; 0 di luar bounding box Indonesia kasar; 0 kemungkinan tertukar
-- Sebaran per tahun, kolom `created` (2015-03-12T07:51:33 s.d. 2026-11-10T19:50:47): 2015:30, 2016:614, 2017:476, 2018:180, 2019:129, 2020:18, 2021:74, 2022:609, 2023:439, 2024:845, 2025:27,676, 2026:34,969
-- Sebaran per tahun, kolom `updated` (2025-05-11T08:35:25 s.d. 2026-11-10T19:50:47): 2025:24,268, 2026:41,791
+- Koordinat (lat, lon): 64,534 valid; 0 di luar bounding box Indonesia kasar; 0 kemungkinan tertukar
+- Catatan: File tanpa baris header; nama kolom standar OpenCelliD dipakai.
+- Sebaran per tahun, kolom `created` (2015-03-12T07:51:33 s.d. 2026-11-25T11:38:39): 2015:21, 2016:590, 2017:454, 2018:178, 2019:128, 2020:11, 2021:15, 2022:570, 2023:391, 2024:820, 2025:25,870, 2026:35,486
+- Sebaran per tahun, kolom `updated` (2025-05-27T01:45:00 s.d. 2026-11-25T11:38:39): 2025:22,152, 2026:42,382
 
 Aturan domain (USULAN; konfirmasi pemilik data) dan hasil pengukuran pada data:
 
 | Aturan | Kolom | Valid | Pelanggaran | % | Contoh pelanggaran |
 |---|---|---|---|---|---|
-| radius > 0 m: `1 <= range <= 100000` | range | 66,059 | 0 | 0.00% |  |
-| sampel >= 1: `1 <= samples <= +inf` | samples | 66,059 | 0 | 0.00% |  |
+| radius > 0 m: `1 <= range <= 100000` | range | 64,534 | 0 | 0.00% |  |
+| sampel >= 1: `1 <= samples <= +inf` | samples | 64,534 | 0 | 0.00% |  |
 
 | # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | radio | radio | text | text | 0.0% | 4 |  |  | LTE (61862); GSM (2331); UMTS (1863); NR (3) | Teknologi radio (GSM, UMTS, LTE, NR) | panjang 2-4 |
-| 2 | mcc | mcc | integer | integer | 0.0% | 1 | 510 | 510 | 510 (66059) | Mobile Country Code (510 = Indonesia) | kolom KONSTAN (selalu '510') |
-| 3 | net | net | integer | integer | 0.0% | 8 | 1 | 89 | 10 (31226); 1 (17492); 11 (13808); 89 (1676); 9 (1284); 21 (549); 22 … | Mobile Network Code (operator) |  |
-| 4 | area | area | integer | integer | 0.0% | 1,462 | 447 | 65272 | 41004; 41003; 51005 | Location/Tracking Area Code |  |
-| 5 | cell | cell | integer | integer | 0.0% | 63,770 | 1 | 268277260 | 104990981; 104991237; 104975110 | Cell ID |  |
-| 6 | unit | unit | integer | integer | 0.0% | 2 | -1 | 0 | -1 (59445); 0 (6614) | PSC/PCI (-1 = tidak ada) |  |
-| 7 | lon | lon | numeric | numeric(10,7) | 0.0% | 27,876 | 95.3638 | 140.7077 | 106.8322; 106.829; 106.8381 | Bujur perkiraan sel | bujur |
-| 8 | lat | lat | numeric | numeric(10,7) | 0.0% | 20,981 | -10.893 | 5.5869 | -6.1869; -6.188; -6.1823 | Lintang perkiraan sel | lintang |
-| 9 | range | range | integer | integer | 0.0% | 2,914 | 500 | 30714 | 7988; 768; 9950 | Radius perkiraan cakupan (meter) |  |
-| 10 | samples | samples | integer | integer | 0.0% | 51 | 1 | 51 | 50; 45; 46 | Jumlah pengukuran yang membentuk posisi |  |
-| 11 | changeable | changeable | integer | integer | 0.0% | 1 | 1 | 1 | 1 (66059) | 1 = posisi hasil perhitungan, 0 = posisi dari sumber langsung | kolom KONSTAN (selalu '1') |
-| 12 | created | created | epoch_seconds | timestamptz | 0.0% | 53,486 | 2015-03-12T07:51:33 | 2026-11-10T19:50:47 | 1446551984; 1447313858; 1447418083 | Waktu data pertama dibuat (epoch detik) | epoch detik; to_timestamp(kolom) |
-| 13 | updated | updated | epoch_seconds | timestamptz | 0.0% | 16,611 | 2025-05-11T08:35:25 | 2026-11-10T19:50:47 | 1747378621; 1747387201; 1747988701 | Waktu data terakhir diperbarui (epoch detik) | epoch detik; to_timestamp(kolom) |
-| 14 | averageSignal | averagesignal | integer | integer | 0.0% | 1 | 0 | 0 | 0 (66059) | Rata-rata kekuatan sinyal (0 = tidak ada) | kolom KONSTAN (selalu '0') |
+| 1 | radio | radio | text | text | 0.0% | 4 |  |  | LTE (60529); GSM (2139); UMTS (1863); NR (3) | Teknologi radio (GSM, UMTS, LTE, NR) | panjang 2-4 |
+| 2 | mcc | mcc | integer | integer | 0.0% | 1 | 510 | 510 | 510 (64534) | Mobile Country Code (510 = Indonesia) | kolom KONSTAN (selalu '510') |
+| 3 | net | net | integer | integer | 0.0% | 8 | 1 | 89 | 10 (30191); 1 (17410); 11 (13457); 89 (1733); 9 (1279); 21 (443); 28 … | Mobile Network Code (operator) |  |
+| 4 | area | area | integer | integer | 0.0% | 1,419 | 447 | 65272 | 41004; 41003; 51005 | Location/Tracking Area Code |  |
+| 5 | cell | cell | integer | integer | 0.0% | 62,458 | 1 | 268277260 | 104991236; 107547908; 107570693 | Cell ID |  |
+| 6 | unit | unit | integer | integer | 0.0% | 2 | -1 | 0 | -1 (58325); 0 (6209) | PSC/PCI (-1 = tidak ada) |  |
+| 7 | lon | lon | numeric | numeric(10,7) | 0.0% | 27,115 | 95.3205 | 140.7077 | 106.8303; 106.8178; 106.817 | Bujur perkiraan sel | bujur |
+| 8 | lat | lat | numeric | numeric(10,7) | 0.0% | 20,422 | -10.893 | 5.8861 | -6.187; -6.1543; -6.1504 | Lintang perkiraan sel | lintang |
+| 9 | range | range | integer | integer | 0.0% | 2,771 | 500 | 29535 | 3152; 717; 7953 | Radius perkiraan cakupan (meter) |  |
+| 10 | samples | samples | integer | integer | 0.0% | 51 | 1 | 51 | 45; 46; 50 | Jumlah pengukuran yang membentuk posisi |  |
+| 11 | changeable | changeable | integer | integer | 0.0% | 1 | 1 | 1 | 1 (64534) | 1 = posisi hasil perhitungan, 0 = posisi dari sumber langsung | kolom KONSTAN (selalu '1') |
+| 12 | created | created | epoch_seconds | timestamptz | 0.0% | 52,055 | 2015-03-12T07:51:33 | 2026-11-25T11:38:39 | 1446551984; 1447313858; 1447418083 | Waktu data pertama dibuat (epoch detik) | epoch detik; to_timestamp(kolom) |
+| 13 | updated | updated | epoch_seconds | timestamptz | 0.0% | 16,082 | 2025-05-27T01:45:00 | 2026-11-25T11:38:39 | 1754484241; 1755607261; 1754841182 | Waktu data terakhir diperbarui (epoch detik) | epoch detik; to_timestamp(kolom) |
+| 14 | averageSignal | averagesignal | integer | integer | 0.0% | 1 | 0 | 0 | 0 (64534) | Rata-rata kekuatan sinyal (0 = tidak ada) | kolom KONSTAN (selalu '0') |
 
 Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
 
 ```csv
 row,radio,mcc,net,area,cell,unit,lon,lat,range,samples,changeable,created,updated,averageSignal
-1,LTE,510,11,41004,104990981,0,106.8322,-6.1869,7988,50,1,1446551984,1747378621,0
-2,LTE,510,11,41004,104991237,0,106.829,-6.188,768,50,1,1446551984,1747387201,0
-3,LTE,510,11,41004,104975110,0,106.8381,-6.1823,9950,50,1,1446551984,1747988701,0
-4,LTE,510,11,41004,104991236,0,106.8303,-6.187,3152,45,1,1446551984,1754484241,0
-27670,LTE,510,11,61602,156232722,-1,115.1532,-8.8189,1000,13,1,1761820937,1761841504,0
-37148,LTE,510,1,43210,103631381,-1,108.224,-6.7048,1000,7,1,1775020014,1775063349,0
-27501,LTE,510,10,1237,111390987,-1,106.7245,-6.3181,1000,1,1,1761584471,1761584471,0
+1,LTE,510,11,41004,104991236,0,106.8303,-6.187,3152,45,1,1446551984,1754484241,0
+2,LTE,510,11,41003,107547908,0,106.8178,-6.1543,717,46,1,1447313858,1755607261,0
+3,LTE,510,11,41003,107570693,0,106.817,-6.1504,7953,50,1,1447313858,1754841182,0
+4,LTE,510,11,51005,130589958,0,107.6,-6.9456,7998,50,1,1447418083,1755407462,0
+28847,LTE,510,1,31206,79706951,-1,106.7387,-6.4064,1000,16,1,1768832240,1793305796,0
+12905,LTE,510,1,42068,128628769,-1,108.9271,-6.9071,1580,9,1,1753549831,1782132605,0
+50324,LTE,510,1,42124,129000520,-1,110.9204,-7.5582,1000,18,1,1786395278,1786548321,0
 ```
 
 ## SRC-06 - Ookla Open Data fixed tiles 2024 Q4 (Indonesia)
@@ -486,60 +486,60 @@ row,radio,mcc,net,area,cell,unit,lon,lat,range,samples,changeable,created,update
 - Lisensi: CC BY-NC-SA 4.0 (non-komersial, atribusi Ookla)
 - Grain: tile geografis zoom 16 per kuartal (quadkey)
 - Status kesiapan: **READY**
-  - (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.avg_lat_ms: NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 2..125
-  - (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.tests: NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..294
-  - (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.devices: NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..85
+  - (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.avg_lat_ms: NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 3..127
+  - (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.tests: NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..290
+  - (info) [ekstrem] ookla_fixed_2024q4_indonesia.csv.devices: NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..84
 - Pemeriksaan kolom yang diharapkan: quadkey: ADA; tile (WKT): ADA; kecepatan unduh: ADA; latensi: ADA; jumlah tes: ADA
 
 ### SRC-06 / ookla_fixed_2024q4_indonesia.csv
-- Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 70,046,037 byte
-- SHA-256: `ba287a289176479346c35099a145ebd27fddeae13d982ddbb301087bdb4e8bb8`
-- Baris: 229,305 | kolom: 16 | baris duplikat penuh: 0
+- Format: csv (reader: csv) | delimiter , | encoding utf-8-sig | 72,131,391 byte
+- SHA-256: `98fe8473199de1425e8f4e409097a82ed6e3bff09217ef06e702cf3a059673b0`
+- Baris: 236,268 | kolom: 16 | baris duplikat penuh: 0
 - Uji kunci (quadkey): UNIK (0 duplikat, 0 baris ber-null)
-- Koordinat (tile_y, tile_x): 229,305 valid; 0 di luar bounding box Indonesia kasar; 0 kemungkinan tertukar
-- Geometri WKT (tile): 0 dari 3,000 titik awal di luar bounding box Indonesia kasar
-- Sebaran per tahun, kolom `year` (2024 s.d. 2024): 2024:229,305
+- Koordinat (tile_y, tile_x): 236,268 valid; 0 di luar bounding box Indonesia kasar; 0 kemungkinan tertukar
+- Geometri WKT (tile): 17 dari 3,000 titik awal di luar bounding box Indonesia kasar
+- Sebaran per tahun, kolom `year` (2024 s.d. 2024): 2024:236,268
 
 Aturan domain (USULAN; konfirmasi pemilik data) dan hasil pengukuran pada data:
 
 | Aturan | Kolom | Valid | Pelanggaran | % | Contoh pelanggaran |
 |---|---|---|---|---|---|
-| kecepatan > 0: `1 <= avg_d_kbps <= +inf` | avg_d_kbps | 229,305 | 0 | 0.00% |  |
-| kecepatan > 0: `1 <= avg_u_kbps <= +inf` | avg_u_kbps | 229,305 | 0 | 0.00% |  |
-| jumlah >= 1: `1 <= tests <= +inf` | tests | 229,305 | 0 | 0.00% |  |
-| jumlah >= 1: `1 <= devices <= +inf` | devices | 229,305 | 0 | 0.00% |  |
-| latensi >= 0: `0 <= avg_lat_ms <= +inf` | avg_lat_ms | 229,305 | 0 | 0.00% |  |
+| kecepatan > 0: `1 <= avg_d_kbps <= +inf` | avg_d_kbps | 236,268 | 0 | 0.00% |  |
+| kecepatan > 0: `1 <= avg_u_kbps <= +inf` | avg_u_kbps | 236,268 | 0 | 0.00% |  |
+| jumlah >= 1: `1 <= tests <= +inf` | tests | 236,268 | 0 | 0.00% |  |
+| jumlah >= 1: `1 <= devices <= +inf` | devices | 236,268 | 0 | 0.00% |  |
+| latensi >= 0: `0 <= avg_lat_ms <= +inf` | avg_lat_ms | 236,268 | 0 | 0.00% |  |
 
 | # | Kolom sumber | Nama db | Tipe terdeteksi | Tipe PG (usulan) | Null % | Distinct | Min | Max | Contoh / teratas | Definisi | Catatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | quadkey | quadkey | text | text | 0.0% | 229,305 | 1322203332110310 | 3110032002211031 | 1322203332110310; 1322203332112331; 1322203332113221 | ID tile (quadkey zoom 16); WAJIB text | ID numerik 16 digit - simpan sebagai text (hindari kehilangan presisi); panjang 16-16; KANDIDAT KUNCI |
-| 2 | tile | tile | geometry_wkt | text | 0.0% | 229,305 |  |  | POLYGON((95.218505859375 5.94389957942559, 95.2239990234375 5.9438995… | Poligon tile (WKT, WGS84) | WKT; jadikan geometry(...,4326) di staging bila PostGIS aktif |
-| 3 | tile_x | tile_x | numeric | numeric | 0.0% | 6,835 | 95.2213 | 141.0013 | 95.22130000000001; 95.22670000000001; 95.2377 | Bujur centroid tile | maks 14 digit desimal |
-| 4 | tile_y | tile_y | numeric | numeric | 0.0% | 2,913 | -10.9385 | 5.995800000000001 | 5.9412; 5.8865; 5.8811 | Lintang centroid tile | maks 18 digit desimal |
-| 5 | avg_d_kbps | avg_d_kbps | integer | integer | 0.0% | 97,221 | 6 | 1065596 | 18472; 248239; 6331 | Rata-rata kecepatan unduh (kbps) |  |
-| 6 | avg_u_kbps | avg_u_kbps | integer | integer | 0.0% | 78,614 | 1 | 964945 | 7791; 16439; 1072 | Rata-rata kecepatan unggah (kbps) |  |
-| 7 | avg_lat_ms | avg_lat_ms | integer | integer | 0.0% | 608 | 0 | 1924 | 68; 207; 5 | Rata-rata latensi (ms) | NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 2..125 |
-| 8 | avg_lat_down_ms | avg_lat_down_ms | integer | integer | 0.7% | 3,766 | 2 | 9721 | 180; 477; 715 | Latensi saat unduh (ms) |  |
-| 9 | avg_lat_up_ms | avg_lat_up_ms | integer | integer | 0.6% | 5,160 | 2 | 9971 | 732; 465; 4851 | Latensi saat unggah (ms) |  |
-| 10 | tests | tests | integer | integer | 0.0% | 938 | 1 | 7284 | 1; 3; 2 | Jumlah pengujian | NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..294 |
-| 11 | devices | devices | integer | integer | 0.0% | 346 | 1 | 1207 | 1; 3; 2 | Jumlah perangkat unik | NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..85 |
-| 12 | quarter | quarter | integer | integer | 0.0% | 1 | 4 | 4 | 4 (229305) | Kuartal | kolom KONSTAN (selalu '4') |
-| 13 | type | type | text | text | 0.0% | 1 |  |  | fixed (229305) | Jenis layanan (fixed) | kolom KONSTAN (selalu 'fixed'); panjang 5-5 |
-| 14 | year | year | integer | integer | 0.0% | 1 | 2024 | 2024 | 2024 (229305) | Tahun | kolom KONSTAN (selalu '2024'); tahun |
-| 15 | lon | lon | numeric | numeric(10,7) | 0.0% | 6,835 | 95.218505859375 | 140.99853515625 | 95.218505859375; 95.2239990234375; 95.2349853515625 | Bujur sudut barat laut tile | bujur |
-| 16 | lat | lat | numeric | numeric(10,7) | 0.0% | 2,913 | -10.935798432254 | 5.99853317432933 | 5.94389957942559; 5.88926056013393; 5.88379636175571 | Lintang sudut barat laut tile | lintang |
+| 1 | quadkey | quadkey | text | text | 0.0% | 236,268 | 1322203331332002 | 3110032021000133 | 1322203331332002; 1322203332110310; 1322203332112331 | ID tile (quadkey zoom 16); WAJIB text | ID numerik 16 digit - simpan sebagai text (hindari kehilangan presisi); panjang 16-16; KANDIDAT KUNCI |
+| 2 | tile | tile | geometry_wkt | text | 0.0% | 236,268 |  |  | POLYGON((95.537109375 6.00399623358661, 95.5426025390625 6.0039962335… | Poligon tile (WKT, WGS84) | WKT; jadikan geometry(...,4326) di staging bila PostGIS aktif |
+| 3 | tile_x | tile_x | numeric | numeric | 0.0% | 6,871 | 95.2213 | 141.4352 | 95.5399; 95.22130000000001; 95.22670000000001 | Bujur centroid tile | maks 14 digit desimal |
+| 4 | tile_y | tile_y | numeric | numeric | 0.0% | 3,006 | -11.4073 | 6.4982 | 6.0013; 5.9412; 5.8865 | Lintang centroid tile | maks 18 digit desimal |
+| 5 | avg_d_kbps | avg_d_kbps | integer | integer | 0.0% | 101,244 | 6 | 1182832 | 3077; 18472; 248239 | Rata-rata kecepatan unduh (kbps) |  |
+| 6 | avg_u_kbps | avg_u_kbps | integer | integer | 0.0% | 81,277 | 1 | 995015 | 528; 7791; 16439 | Rata-rata kecepatan unggah (kbps) |  |
+| 7 | avg_lat_ms | avg_lat_ms | integer | integer | 0.0% | 618 | 0 | 1924 | 82; 68; 207 | Rata-rata latensi (ms) | NILAI EKSTREM: min 0 / maks 1924 vs p01-p99 = 3..127 |
+| 8 | avg_lat_down_ms | avg_lat_down_ms | integer | integer | 0.7% | 3,823 | 2 | 9991 | 1285; 180; 477 | Latensi saat unduh (ms) |  |
+| 9 | avg_lat_up_ms | avg_lat_up_ms | integer | integer | 0.6% | 5,190 | 2 | 9971 | 420; 732; 465 | Latensi saat unggah (ms) |  |
+| 10 | tests | tests | integer | integer | 0.0% | 938 | 1 | 7284 | 1; 3; 2 | Jumlah pengujian | NILAI EKSTREM: min 1 / maks 7284 vs p01-p99 = 1..290 |
+| 11 | devices | devices | integer | integer | 0.0% | 346 | 1 | 1207 | 1; 3; 2 | Jumlah perangkat unik | NILAI EKSTREM: min 1 / maks 1207 vs p01-p99 = 1..84 |
+| 12 | quarter | quarter | integer | integer | 0.0% | 1 | 4 | 4 | 4 (236268) | Kuartal | kolom KONSTAN (selalu '4') |
+| 13 | type | type | text | text | 0.0% | 1 |  |  | fixed (236268) | Jenis layanan (fixed) | kolom KONSTAN (selalu 'fixed'); panjang 5-5 |
+| 14 | year | year | integer | integer | 0.0% | 1 | 2024 | 2024 | 2024 (236268) | Tahun | kolom KONSTAN (selalu '2024'); tahun |
+| 15 | lon | lon | numeric | numeric(10,7) | 0.0% | 6,871 | 95.218505859375 | 141.432495117188 | 95.537109375; 95.218505859375; 95.2239990234375 | Bujur sudut barat laut tile | bujur |
+| 16 | lat | lat | numeric | numeric(10,7) | 0.0% | 3,006 | -11.4046488416185 | 6.50089913799596 | 6.00399623358661; 5.94389957942559; 5.88926056013393 | Lintang sudut barat laut tile | lintang |
 
 Contoh baris (4 pertama, 2 dengan null terbanyak, 3 acak):
 
 ```csv
 row,quadkey,tile,tile_x,tile_y,avg_d_kbps,avg_u_kbps,avg_lat_ms,avg_lat_down_ms,avg_lat_up_ms,tests,devices,quarter,type,year,lon,lat
-1,1322203332110310,"POLYGON((95.218505859375 5.94389957942559, 95.2239990234375 5.94389957",95.22130000000001,5.9412,18472,7791,68,180,732,1,1,4,fixed,2024,95.218505859375,5.94389957942559
-2,1322203332112331,"POLYGON((95.2239990234375 5.88926056013393, 95.2294921875 5.8892605601",95.22670000000001,5.8865,248239,16439,207,477,465,1,1,4,fixed,2024,95.2239990234375,5.88926056013393
-3,1322203332113221,"POLYGON((95.2349853515625 5.88926056013393, 95.240478515625 5.88926056",95.2377,5.8865,6331,1072,5,715,4851,1,1,4,fixed,2024,95.2349853515625,5.88926056013393
-4,1322203332113230,"POLYGON((95.240478515625 5.88926056013393, 95.2459716796875 5.88926056",95.2432,5.8865,21170,6679,11,707,894,3,3,4,fixed,2024,95.240478515625,5.88926056013393
-174496,3100131331223030,"POLYGON((112.203369140625 -8.02659484248956, 112.208862304688 -8.02659",112.20610000000002,-8.029300000000001,9920,3971,8,,,2,1,4,fixed,2024,112.203369140625,-8.02659484248956
-194660,3101013032330000,"POLYGON((121.904296875 -4.12728532324537, 121.909790039062 -4.12728532",121.90700000000001,-4.13,42913,16765,15,,,11,1,4,fixed,2024,121.904296875,-4.12728532324537
-111014,3100130123313223,"POLYGON((108.945922851562 -6.92097374155414, 108.951416015625 -6.92097",108.94869999999999,-6.923699999999999,9525,2135,13,223,126,1,1,4,fixed,2024,108.945922851562,-6.92097374155414
-49668,1323220113221002,"POLYGON((115.0048828125 4.99792208960985, 115.010375976562 4.997922089",115.0076,4.9952,334010,190639,4,252,88,27,10,4,fixed,2024,115.0048828125,4.99792208960985
-125835,3100130313301303,"POLYGON((109.583129882812 -7.56399200553307, 109.588623046875 -7.56399",109.5859,-7.5667,36260,37021,9,161,893,1,1,4,fixed,2024,109.583129882812,-7.56399200553307
+1,1322203331332002,"POLYGON((95.537109375 6.00399623358661, 95.5426025390625 6.00399623358",95.5399,6.0013,3077,528,82,1285,420,1,1,4,fixed,2024,95.537109375,6.00399623358661
+2,1322203332110310,"POLYGON((95.218505859375 5.94389957942559, 95.2239990234375 5.94389957",95.22130000000001,5.9412,18472,7791,68,180,732,1,1,4,fixed,2024,95.218505859375,5.94389957942559
+3,1322203332112331,"POLYGON((95.2239990234375 5.88926056013393, 95.2294921875 5.8892605601",95.22670000000001,5.8865,248239,16439,207,477,465,1,1,4,fixed,2024,95.2239990234375,5.88926056013393
+4,1322203332113221,"POLYGON((95.2349853515625 5.88926056013393, 95.240478515625 5.88926056",95.2377,5.8865,6331,1072,5,715,4851,1,1,4,fixed,2024,95.2349853515625,5.88926056013393
+67510,3100011101330332,"POLYGON((100.491943359375 -0.302122623346557, 100.497436523438 -0.3021",100.4947,-0.3049,30521,5427,13,,,1,1,4,fixed,2024,100.491943359375,-0.302122623346557
+201841,3101013122032001,"POLYGON((122.437133789062 -3.99578051296304, 122.442626953125 -3.99578",122.4399,-3.9985,979,80841,21,,,2,1,4,fixed,2024,122.437133789062,-3.99578051296304
+190642,3101001231320230,"POLYGON((116.553955078125 -2.40529905028678, 116.559448242188 -2.40529",116.5567,-2.4080000000000004,3310,233,67,913,389,1,1,4,fixed,2024,116.553955078125,-2.40529905028678
+122568,3100130211033100,"POLYGON((108.08349609375 -7.14449884964733, 108.088989257812 -7.144498",108.08619999999999,-7.147200000000001,77139,69530,18,122,540,9,4,4,fixed,2024,108.08349609375,-7.14449884964733
+30173,1322320223122011,"POLYGON((101.793823242188 3.03081212266438, 101.79931640625 3.03081212",101.7966,3.0281,98840,41262,5,563,785,9,5,4,fixed,2024,101.793823242188,3.03081212266438
 ```

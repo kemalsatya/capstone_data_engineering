@@ -1,10 +1,10 @@
 {
   "source_id": "SRC-09",
-  "rel": "sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv",
-  "file_name": "sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv",
+  "rel": "sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv",
+  "file_name": "sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv",
   "name": "sebaran_point_of_presence_po",
   "table_hint": "pop_isp",
-  "path": "/config/workspace/data/Sumber Data/SRC-09/sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-11-13.csv",
+  "path": "..\\..\\data\\Sumber Data\\SRC-09\\sebaran-point-of-presence-pop-layanan-jasa-internet-service-provider-isp_2026-12-01.csv",
   "size_bytes": 1842,
   "sha256": "dc50bd60bee47916822c5c8312e81ebe0eb97b293bd0a312595a4e5ab9985383",
   "total_rows": 34,
@@ -61,12 +61,12 @@
       "examples": [
         "13 (2)",
         "23 (2)",
-        "205 (1)",
         "45 (1)",
+        "205 (1)",
+        "362 (1)",
         "17 (1)",
         "489 (1)",
-        "49 (1)",
-        "362 (1)"
+        "49 (1)"
       ],
       "warnings": [],
       "candidate_key": false,
@@ -164,7 +164,7 @@
       "Tahun"
     ]
   ],
-  "elapsed": 0.0,
+  "elapsed": 0.1,
   "from_zip": null,
   "spec_defs": {
     "Provinsi": "Nama provinsi (34 provinsi; penamaan sebelum pemekaran Papua)",

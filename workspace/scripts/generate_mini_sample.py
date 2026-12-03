@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 generate_mini_sample.py
-Komponen 2 & 10: Menghasilkan paket mini-sample tersanitasi (< 2 MB) dari 15 tabel raw.*
+Komponen 2 & 10: Menghasilkan paket mini-sample tersanitasi (< 2 MB) dari 14 tabel raw.*
 ke workspace/sample-data/ agar reviewer dapat menguji ulang dari lingkungan bersih
 tanpa mengunduh 1,8 GB data mentah.
 """
@@ -28,7 +28,6 @@ RAW_TABLES = [
     ("src_08_osm_gardu", 100),
     ("src_09_pop_isp", 34),
     ("src_10_iklh_provinsi", 50),
-    ("src_11_adm1", 10),
     ("src_11_adm2", 25),
     ("src_12_penduduk_provinsi", 50),
 ]
@@ -101,11 +100,11 @@ def main():
     readme_lines = [
         "# Paket Mini-Sample Tersanitasi (DE Capstone)",
         "",
-        "Folder ini menyediakan cuplikan data tersanitasi dari seluruh **15 tabel `raw.*`** (12 sumber data `SRC-01` s.d. `SRC-12`) berukuran ringan untuk keperluan inspeksi struktur skema dan uji reproduksibilitas reviewer tanpa harus mengunduh 1,8 GB dataset mentah.",
+        f"Folder ini menyediakan cuplikan data tersanitasi dari seluruh **{len(RAW_TABLES)} tabel `raw.*`** (12 sumber data `SRC-01` s.d. `SRC-12`) berukuran ringan untuk keperluan inspeksi struktur skema dan uji reproduksibilitas reviewer tanpa harus mengunduh 1,8 GB dataset mentah.",
         "",
         "## Catatan Sanitasi & Lisensi",
         "- Kolom `_src_file` disanitasi menjadi `SAMPLE_<table>.csv` (tidak mengandung path direktori lokal).",
-        "- Geometri poligon resolusi tinggi pada `src_11_adm1` dan `src_11_adm2` disederhanakan menggunakan `ST_Envelope` PostGIS agar ukuran berkas ringan namun tetap berformat GeoJSON valid.",
+        "- Geometri poligon resolusi tinggi pada `src_11_adm2` disederhanakan menggunakan `ST_Envelope` PostGIS agar ukuran berkas ringan namun tetap berformat GeoJSON valid.",
         "- Tidak mengandung kredensial, data LABFIK non-sintetis, atau PII pribadi.",
         "- Sampel `SRC-06` (Ookla) tetap tunduk pada lisensi **CC BY-NC-SA 4.0 (Non-Commercial)**.",
         "",

@@ -12,8 +12,7 @@ Mengukur seberapa baik kunci dan nama wilayah dapat dihubungkan. Normalisasi nam
 - cakupan baris kiri yang ada di kanan: 100.0%; nilai unik kiri ada di kanan: 100.0%; unik kanan ada di kiri: 100.0%
 
 ## P3 - SRC-08: CSV atribut <-> GeoJSON (ID elemen OSM)
-- kiri: 2,821 nilai unik; kanan: 2,821; irisan: 2,821
-- cakupan baris kiri yang ada di kanan: 100.0%; nilai unik kiri ada di kanan: 100.0%; unik kanan ada di kiri: 100.0%
+- dilewati: salah satu file belum tersedia/terprofil
 
 ## P4 - Kode BPS (SRC-04) <-> pcode ADM2 tanpa awalan ID (SRC-11)
 - kiri: 514 nilai unik; kanan: 522; irisan: 488
@@ -34,7 +33,7 @@ Mengukur seberapa baik kunci dan nama wilayah dapat dihubungkan. Normalisasi nam
 
 ## P7 - Nama kab/kota BNPB -> SRC-04
 - nilai unik kiri: 538; cocok ke referensi: 525 (97.6%); cakupan baris: 99.4%; referensi unik: 514 (setelah normalisasi 514)
-- TIDAK cocok (13): PANGKAJENE KEPULAUAN (36); PASANGKAYU (29); KUTAI KERTANEGARA (25); KOTA MAKASSAR (16); SELAYAR (15); KOTA PADANG SIDEMPUAN (15); TOBA (12); KEPULAUAN SIAU TAGULANDANG BIARO (8); KEPULAUAN TANIMBAR (6); TOBA SAMOSIR (5)
+- TIDAK cocok (13): PANGKAJENE KEPULAUAN (36); PASANGKAYU (29); KUTAI KERTANEGARA (25); KOTA MAKASSAR (16); KOTA PADANG SIDEMPUAN (15); SELAYAR (15); TOBA (12); KEPULAUAN SIAU TAGULANDANG BIARO (8); KEPULAUAN TANIMBAR (6); TOBA SAMOSIR (5)
 
 ## P8 - Wilayah stasiun -> SRC-04
 - nilai unik kiri: 150; cocok ke referensi: 146 (97.3%); cakupan baris: 96.9%; referensi unik: 514 (setelah normalisasi 514)
@@ -42,7 +41,7 @@ Mengukur seberapa baik kunci dan nama wilayah dapat dihubungkan. Normalisasi nam
 
 ## P9 - Nama ADM2 (SRC-11) -> SRC-04
 - nilai unik kiri: 519; cocok ke referensi: 508 (97.9%); cakupan baris: 97.3%; referensi unik: 514 (setelah normalisasi 514)
-- TIDAK cocok (11): Danau (4); Mamuju Utara (1); Maluku Tenggara Barat (1); Mahakam Hulu (1); Wadung Kedungombo (1); Waduk Cirata (1); Toba Samosir (1); Danau Toba (1); Hutan (1); Kota Makassar (1)
+- TIDAK cocok (11): Danau (4); Danau Toba (1); Hutan (1); Kepulauan Seribu (1); Kota Makassar (1); Mahakam Hulu (1); Maluku Tenggara Barat (1); Mamuju Utara (1); Toba Samosir (1); Waduk Cirata (1)
 
 ## P10 - Provinsi BNPB -> SRC-04
 - nilai unik kiri: 40; cocok ke referensi: 40 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
@@ -59,6 +58,6 @@ Mengukur seberapa baik kunci dan nama wilayah dapat dihubungkan. Normalisasi nam
 ## P14 - Provinsi penduduk -> SRC-04
 - nilai unik kiri: 34; cocok ke referensi: 34 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
 
-## P15 - Provinsi ADM1 (SRC-11) -> SRC-04
+## P15 - Provinsi ADM1 (dari atribut ADM2, SRC-11) -> SRC-04
 - nilai unik kiri: 34; cocok ke referensi: 34 (100.0%); cakupan baris: 100.0%; referensi unik: 38 (setelah normalisasi 38)
 
