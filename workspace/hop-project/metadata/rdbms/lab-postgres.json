@@ -9,7 +9,7 @@
       "accessType": 0,
       "sshTunnelUsername": "",
       "hostname": "${LAB_DB_HOST}",
-      "password": "Encrypted 62333536376461333333613864616239346234336465623432316132396265318bae97ae5e9ec0d6fa41ab738b91ff8d",
+      "password" : "${LAB_DB_PASSWORD}",
       "pluginName": "PostgreSQL",
       "port": "${LAB_DB_PORT}",
       "sshTunnelHost": "",
